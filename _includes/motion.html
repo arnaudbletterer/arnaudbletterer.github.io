@@ -34,10 +34,10 @@
 <script>
   // Article drawings are still; one plays while you point at (or tab to) its entry.
   (function () {
-    var ENTRY = 'ul.grid > li, .lead, .next-card';
+    var ENTRY = 'ul.grid > li, .lead, .next-card, .story';
     function play(target, on) {
       var entry = target.closest && target.closest(ENTRY);
-      var img = entry && entry.querySelector('img[src*="/media/covers/"]:not(.article-art)');
+      var img = entry && entry.querySelector('img[src*="/media/covers/"]:not(.article-art), img[src*="/media/work/"]');
       if (!img) return null;
       var src = img.getAttribute('src').split('#')[0] + (on ? '#play' : '');
       if (img.getAttribute('src') !== src) img.setAttribute('src', src);
