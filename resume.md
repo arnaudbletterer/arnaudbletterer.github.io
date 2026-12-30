@@ -60,8 +60,7 @@ My core philosophy is that research and development must remain directly aligned
 
 <p class="cv-org"><a href="https://quantificare.com" target="_blank">QuantifiCare</a></p>
 
-* Validated and industrialized a 3D reconstruction algorithm robust to camera decalibration for daily clinical use.
-* Developed a fully autonomous face-stitching method that tolerated acquisition errors, reducing user constraints and securing consistent model delivery.
+* Developed, validated and industrialized fully autonomous 3D reconstruction (monocular and multiview) of human body parts for daily clinical use, robust to camera decalibration and acquisition errors, with fewer constraints on users.
 * Exchanged regularly with development teams to integrate innovative methods and ensure seamless coherence with final software deliverables.
 
 </div>
