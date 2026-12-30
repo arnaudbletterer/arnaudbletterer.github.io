@@ -196,6 +196,7 @@
     }
     {% include poster_styles.html %}
   </style>
+  {% include motion.html %}
 </head>
 <body>
 
@@ -313,7 +314,7 @@
 
     <section class="block wrap" aria-labelledby="about-title">
       <div class="about">
-        <img src="{{ '/profile.jpg' | relative_url }}" alt="Portrait of Arnaud Bletterer" />
+        <span class="portrait"><img src="{{ '/profile.jpg' | relative_url }}" alt="Portrait of Arnaud Bletterer" /></span>
         <div>
           <h2 class="block-title" id="about-title">About me</h2>
           <blockquote>Check the hypothesis first, then try the simplest thing that could work.</blockquote>
