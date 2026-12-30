@@ -13,7 +13,7 @@ background: mesh
 
 <At :x="96" :y="96" :w="760">
 
-#### Research Scientist & Team Leader
+#### Expert Research Engineer
 
 </At>
 
@@ -97,7 +97,7 @@ layout: stage
 <Stat value="12" label="years from research to product" />
 </At>
 <At :x="355" :y="250" :w="275" :h="380" frame bg="var(--nd-surface)" middle pad="0 16px" enter="up" :delay="520">
-<Stat value="7" label="research engineers in my largest team" :delay="150" />
+<Stat value="7" label="researchers at once, in my largest team" :delay="150" />
 </At>
 <At :x="650" :y="250" :w="275" :h="380" frame bg="var(--nd-surface)" middle pad="0 16px" enter="up" :delay="640">
 <Stat value="11" label="papers and a thesis published" :delay="300" />
@@ -398,7 +398,7 @@ layout: stage
 </At>
 
 <At :x="0" :y="460" :w="1280" :h="64">
-<Marquee :speed="44" gap="14px"><Chips :items="['The Architecture of Calibrated Autonomy', 'The Hubris of Expertise', 'Failing Fast, Failing Small', 'Shrink the Loop, Keep the Gate']" /></Marquee>
+<Marquee :speed="44" gap="14px"><Chips :items="['The Architecture of Calibrated Autonomy', 'The Hubris of Expertise', 'Failing Fast, Failing Small', 'Shrink the Loop, Keep the Gate', 'Specify the Need, Not the Solution']" /></Marquee>
 </At>
 
 <At :x="60" :y="646" :w="1100" enter="up" :delay="900">
