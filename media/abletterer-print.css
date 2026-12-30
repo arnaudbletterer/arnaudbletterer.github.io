@@ -50,7 +50,7 @@ body {
 }
 
 /* Hide interactive & web-only elements */
-#pdf-download, .pdf-link, #theme-toggle, #nav-toggle, #home-btn, #section-toc, .lightbox, .pub-demo-link, .site-footer {
+#pdf-download, .pdf-link, #theme-toggle, #nav-toggle, .site-header, #section-toc, .lightbox, .pub-demo-link, .site-footer {
 	display: none !important;
 	visibility: hidden !important;
 }

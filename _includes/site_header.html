@@ -1,0 +1,14 @@
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-name" href="{{ '/' | relative_url }}">Arnaud Bletterer</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="{{ '/' | relative_url }}#work">Work</a>
+      <a href="{{ '/articles.html' | relative_url }}"{% if include.current == 'articles' %} aria-current="page"{% endif %}>Articles</a>
+      <a href="{{ '/resume.html' | relative_url }}"{% if include.current == 'resume' %} aria-current="page"{% endif %}>Resume</a>
+    </nav>
+    <button type="button" class="site-theme-toggle" id="{{ include.toggle_id | default: 'theme-toggle' }}" aria-label="Toggle dark mode" title="Toggle theme">
+      <i class="fa-solid fa-sun sun-icon" aria-hidden="true"></i>
+      <i class="fa-solid fa-moon moon-icon" aria-hidden="true"></i>
+    </button>
+  </div>
+</header>

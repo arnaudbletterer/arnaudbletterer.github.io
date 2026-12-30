@@ -117,7 +117,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 6rem 1.5rem 4rem;
+      padding: 0;
       transition: background 0.3s, color 0.3s;
       line-height: 1.7;
     }
@@ -128,99 +128,6 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    #theme-toggle {
-      position: fixed;
-      top: 1.5rem;
-      right: 1.5rem;
-      width: 2.5rem;
-      height: 2.5rem;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--primary);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      transition: background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
-      z-index: 1000;
-      padding: 0;
-    }
-    #theme-toggle:hover {
-      background: var(--primary-soft);
-      color: var(--primary);
-      box-shadow: var(--shadow-hover);
-    }
-    #theme-toggle svg, #theme-toggle i { font-size: 1.1rem; }
-    .sun-icon, .moon-icon { display: none; }
-    [data-theme="dark"]  .sun-icon  { display: inline-block; }
-    [data-theme="dark"]  .moon-icon { display: none;  }
-    [data-theme="light"] .sun-icon  { display: none;  }
-    [data-theme="light"] .moon-icon { display: inline-block; }
-    :root:not([data-theme]) .moon-icon { display: inline-block; }
-
-    #home-btn,
-    .top-nav-bar {
-      position: fixed;
-      z-index: 1000;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.4rem 0.85rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--primary);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      transition: box-shadow 0.3s, background 0.3s, transform 0.2s;
-      top: 1.5rem;
-      left: 1.5rem;
-      text-decoration: none;
-    }
-    #home-btn {
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-    #home-btn:hover {
-      box-shadow: var(--shadow-hover);
-      background: var(--primary-soft);
-    }
-    #home-btn svg, #home-btn i {
-      font-size: 0.82rem;
-      flex-shrink: 0;
-    }
-
-    .top-nav-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.82rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-    .top-nav-link:hover {
-      color: var(--primary);
-    }
-    .top-nav-link.active,
-    .top-nav-link:last-child {
-      color: var(--primary);
-      font-weight: 600;
-    }
-    .top-nav-slash {
-      color: var(--border-focus);
-      font-size: 0.75rem;
-      user-select: none;
-      margin: 0 0.1rem;
-    }
-
-    /* ── Article Layout ─────────────────────────────────────────────────── */
     .article-container {
       width: 100%;
       max-width: 720px;
@@ -367,24 +274,8 @@
 
     .article-content hr {
       border: none;
-      height: 1px;
+      border-top: 1px solid var(--border);
       margin: 3.5rem 0;
-      background: linear-gradient(90deg, transparent 0%, var(--border) 15%, var(--border) 85%, transparent 100%);
-      position: relative;
-      overflow: visible;
-    }
-    .article-content hr::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--primary);
-      opacity: 0.6;
-      box-shadow: 0 0 8px var(--primary);
     }
 
     .article-content > h2,
@@ -789,25 +680,9 @@
     /* ── Post-Article Delimitation (Matches Internal Section Dividers) ─── */
     .article-end-divider {
       border: none;
-      height: 1px;
+      border-top: 1px solid var(--border);
       margin: 3.5rem 0 2rem;
       width: 100%;
-      background: linear-gradient(90deg, transparent 0%, var(--border) 15%, var(--border) 85%, transparent 100%);
-      position: relative;
-      overflow: visible;
-    }
-    .article-end-divider::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--primary);
-      opacity: 0.6;
-      box-shadow: 0 0 8px var(--primary);
     }
 
     /* ── Article Share Bar ────────────────────────────────────────────── */
@@ -936,24 +811,10 @@
     }
 
     /* ── Footer ─────────────────────────────────────────────────────────── */
-    .site-footer {
-      border-top: 1px solid var(--border);
-      padding-top: 2rem;
-      margin-top: 3.5rem;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      text-align: center;
-    }
- 
-    .site-footer a {
-      color: var(--primary);
-      text-decoration: none;
-    }
-    .site-footer a:hover { text-decoration: underline; }
 
     /* ── Responsive ─────────────────────────────────────────────────────── */
     @media (max-width: 768px) {
-      body { padding-top: 5rem; padding-left: 1.25rem; padding-right: 1.25rem; }
+      .article-container { padding-inline: 1.25rem; }
     }
     @media (max-width: 640px) {
       .article-content {
@@ -1006,25 +867,12 @@
       }
     }
     @media (max-width: 480px) {
-      body { padding-top: 4.5rem; padding-left: 1rem; padding-right: 1rem; }
-      #home-btn,
-      .top-nav-bar {
-        top: 1rem;
-        left: 1rem;
-        padding: 0.35rem 0.75rem;
-        font-size: 0.78rem;
-      }
+      .article-container { padding-inline: 1rem; padding-top: 2rem; }
       .mobile-toc-fab {
         bottom: 1rem;
         right: 1rem;
         padding: 0.35rem 0.75rem;
         font-size: 0.78rem;
-      }
-      #theme-toggle {
-        top: 1rem;
-        right: 1rem;
-        width: 2.1rem;
-        height: 2.1rem;
       }
     }
     /* ── Article Layout ─────────────────────────────────────────────────── */
@@ -1098,16 +946,50 @@
         font-size: 0.9rem;
       }
     }
+    {% include site_chrome_styles.html %}
+    /* Home page language: flat sections split by hairlines, mono labels,
+       plain underlined links. */
+    .article-layout-wrapper { flex: 1 0 auto; }
+    .article-container { padding-block: 3rem 1rem; }
+    .article-title { text-wrap: balance; letter-spacing: -0.02em; }
+    .article-meta-row, .article-date-read { font-size: 0.82rem; }
+    .article-meta-row i, .article-meta-row svg { display: none; }
+    .article-highlights-wrap { gap: 0.25rem 1rem; }
+    .article-highlights-wrap .highlight-pill {
+      background: none; border: 0; border-radius: 0; padding: 0; box-shadow: none;
+      font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; color: var(--primary);
+    }
+    .takeaways-card, .post-nav-card { box-shadow: none; }
+    .takeaways-header { background: none; }
+    .takeaways-header, .takeaways-header span { font-family: var(--font-mono); }
+    .takeaways-scan-pill { background: none; border: 0; color: var(--text-muted); }
+    .article-next, .article-share-section, .author-card {
+      background: none; border: 0; border-top: 1px solid var(--border);
+      border-radius: 0; box-shadow: none; padding: 1.75rem 0;
+    }
+    .article-next { border-top: 0; padding-top: 0; }
+    .author-avatar-ring { background: none; box-shadow: none; padding: 0; }
+    .author-card-avatar { border: 1px solid var(--border); }
+    .author-card-role {
+      font-family: var(--font-mono); text-transform: none; letter-spacing: 0;
+      font-weight: 500; font-size: 0.78rem;
+    }
+    .author-card-links { gap: 0.4rem 1.25rem; }
+    .author-card-links a.author-link-pill {
+      background: none; border: 0; padding: 0.25rem 0; box-shadow: none;
+      color: var(--primary); text-decoration: underline; text-underline-offset: 0.2em;
+    }
+    .author-card-links a.author-link-pill:hover { background: none; color: var(--primary); text-decoration-thickness: 2px; }
+    #reading-progress { box-shadow: none; }
   </style>
 </head>
 <body>
 
   <div id="reading-progress" aria-hidden="true"></div>
 
-  <button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
-    <i class="fa-solid fa-sun sun-icon"></i>
-    <i class="fa-solid fa-moon moon-icon"></i>
-  </button>
+  {% assign nav_current = '' %}
+  {% if page.date or page.url == '/articles.html' %}{% assign nav_current = 'articles' %}{% endif %}
+  {% include site_header.html current=nav_current %}
 
   {% if page.date %}
   <!-- ── Section Navigation (TOC) - Matches CV Layout ── -->
@@ -1122,22 +1004,6 @@
       <ul class="toc-list" id="toc-list" role="list"></ul>
     </div>
   </aside>
-  {% endif %}
-
-  {% if page.date %}
-  <div class="top-nav-bar" id="top-nav-bar">
-    <a class="top-nav-link" href="/" title="Home">
-      <i class="fa-solid fa-house" style="font-size:0.82rem;"></i>
-      Home
-    </a>
-    <span class="top-nav-slash" aria-hidden="true">/</span>
-    <a class="top-nav-link" href="/articles.html" title="All Articles">Articles</a>
-  </div>
-  {% else %}
-  <a id="home-btn" href="/">
-    <i class="fa-solid fa-arrow-left"></i>
-    Home
-  </a>
   {% endif %}
 
   <div class="article-layout-wrapper" id="article-layout-wrapper">
@@ -1486,7 +1352,7 @@ Read the full article by Arnaud Bletterer:
     function initHeadingAnchors() {
       const headings = document.querySelectorAll('.article-content h2, .article-content h3');
       headings.forEach(h => {
-        if (!h.id || h.querySelector('.heading-anchor')) return;
+        if (!h.id || h.closest('.no-anchors') || h.querySelector('.heading-anchor')) return;
         const a = document.createElement('a');
         a.className = 'heading-anchor';
         a.href = `#${h.id}`;

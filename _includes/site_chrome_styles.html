@@ -1,0 +1,90 @@
+/* Header, footer and focus ring shared by every page except the home page,
+   whose look they follow. */
+.site-header { width: 100%; }
+.site-header-inner {
+  width: min(1080px, 100% - 2.5rem);
+  margin-inline: auto;
+  padding-block: 1.25rem 1rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font);
+  line-height: 1.6;
+}
+.site-header a.site-name {
+  margin-right: auto;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-decoration: none;
+}
+.site-nav { display: flex; gap: 1.25rem; }
+.site-header .site-nav a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  padding-block: 0.35rem;
+}
+.site-header .site-nav a[aria-current="page"] { color: var(--text); text-decoration-thickness: 2px; }
+.site-theme-toggle {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow);
+  font-size: 1.1rem;
+}
+.site-theme-toggle:hover { background: var(--primary-soft); }
+.site-theme-toggle .sun-icon { display: none; }
+[data-theme="dark"] .site-theme-toggle .sun-icon { display: inline-block; }
+[data-theme="dark"] .site-theme-toggle .moon-icon { display: none; }
+@media (max-width: 480px) {
+  .site-header-inner { column-gap: 0.75rem; }
+  /* Name and toggle on the first row, links on their own row. */
+  .site-nav { order: 3; width: 100%; }
+}
+
+.site-footer {
+  border: 0;
+  margin: 0;
+  width: 100%;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 1.5rem 1rem 2.5rem;
+}
+.site-footer a { color: var(--primary); text-decoration: none; }
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* On narrow screens the contents button sits bottom right, clear of the header. */
+@media (max-width: 1279px) {
+  html #nav-toggle { top: auto; bottom: 1rem; right: 1rem; }
+}
+
+/* Start the contents sidebar below the header. */
+@media screen and (min-width: 1280px) {
+  html #section-toc { top: 6rem; }
+}
+
+@media print {
+  .site-header { display: none !important; }
+}
