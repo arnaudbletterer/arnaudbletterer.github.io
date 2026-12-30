@@ -1,22 +1,8 @@
-<!-- Motion: headlines rise in, sections appear on scroll, links answer the pointer.
-     Screen only and off under reduced motion. Nothing is hidden without JS.
-     Uses `translate` and `scale` so hover transforms elsewhere keep working. -->
+<!-- Motion: slow ambient movement and hover feedback. Content is never hidden or delayed.
+     Screen only and off under reduced motion. -->
 <style>
 @media screen and (prefers-reduced-motion: no-preference) {
-  @keyframes rise { from { opacity: 0; translate: 0 2rem; } }
-  @keyframes pop { from { opacity: 0; scale: 0.88; } }
   @keyframes orbit { to { rotate: 1turn; } }
-
-  /* Entrances: the first screen, one line after the other. */
-  .hero .eyebrow, .list-head h1, .article-topics, .cv-opening h1, .demo-head > * { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  .hero h1, .list-head p, .article-title, .cv-who { animation: rise 0.8s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  .hero .hero-lead, .toolbar, .article-subtitle, .cv-actions, .demo-head > :nth-child(2) { animation: rise 0.8s 0.22s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  .hero .hero-actions, .article-meta-row, .cv-facts, .demo-head > :nth-child(n+3), .demo-stage { animation: rise 0.8s 0.34s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  .hero .cloud, .article-art, .cv-strip { animation: pop 1s 0.2s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-
-  /* Scroll reveals, set by the script below. */
-  .reveal { opacity: 0; }
-  .reveal.is-in { animation: rise 0.7s var(--wait, 0s) cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 
   /* A slow ring of light behind the point cloud and around the portrait. */
   /* The turning box is wider on the diagonal: clip it, or the page scrolls sideways. */
@@ -45,33 +31,3 @@
 }
 .portrait { position: relative; display: block; isolation: isolate; align-self: start; justify-self: start; }
 </style>
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const targets = document.querySelectorAll([
-      'section.block > :not(article, div.about)', '.story', '.about', '.oss > li', '.play h2', '.play li', '.writing li',
-      '#articles-list > li', '.end > *', '.article-content > :is(h2, figure, pre, blockquote, .mermaid)', '.takeaways-card',
-      '.article-next', '.article-share-section', '.author-card', '.post-nav', '.cv-section', '.demo-end'
-    ].join());
-    const observer = new IntersectionObserver(entries => {
-      entries.filter(entry => entry.isIntersecting).forEach((entry, i) => {
-        const element = entry.target;
-        observer.unobserve(element);
-        element.style.setProperty('--wait', `${Math.min(i, 5) * 0.08}s`);
-        element.classList.add('is-in');
-        // Drop the classes once shown, so hover and filtering behave as before.
-        element.addEventListener('animationend', function done(event) {
-          if (event.target !== element) return;
-          element.classList.remove('reveal', 'is-in');
-          element.removeEventListener('animationend', done);
-        });
-      });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    targets.forEach(element => {
-      // Only what starts below the screen waits: the first view is never blank.
-      if (element.getBoundingClientRect().top < innerHeight) return;
-      element.classList.add('reveal');
-      observer.observe(element);
-    });
-  });
-</script>
