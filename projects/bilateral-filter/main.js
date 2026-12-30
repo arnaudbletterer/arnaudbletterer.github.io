@@ -431,16 +431,16 @@ function drawIntensityProfile() {
 
   // Draw light/dark labels
   ctxProfile.font = '500 10px Inter, sans-serif';
-  ctxProfile.fillStyle = 'var(--text-muted)';
-  ctxProfile.fillText('Light', 8, 14);
-  ctxProfile.fillText('Dark', 8, rect.height - 8);
+  ctxProfile.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text-muted');
+  ctxProfile.fillText('Light', 4, 9);
+  ctxProfile.fillText('Dark', 4, rect.height - 2);
   
   // Calculate horizontal scale mapping image width (150) to canvas width
   const scaleX = rect.width / (width - 1);
-  const scaleY = (rect.height - 12) / 255; // Margins top/bottom
+  const scaleY = (rect.height - 26) / 255; // Margins top/bottom
   
   // Helper to map pixel value to canvas y-coordinate
-  const getY = (val) => rect.height - 6 - (val * scaleY);
+  const getY = (val) => rect.height - 13 - (val * scaleY);
   
   // 1. Draw Noisy Input slice profile (Solid Red matching legend and input guide line)
   ctxProfile.strokeStyle = '#ef4444';
