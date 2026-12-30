@@ -108,7 +108,7 @@ steps:
 
   - title: "3. Partially Explored Domains & The Voronoi Basin"
     tab: "Certainty"
-    caption: "Colour marks what unseen points can never take. Click a cell: if its dashed circles stay out of the dark, the whole cell is final."
+    caption: "Colour marks what unseen points can never take. Click a cell: if its dashed circles stay inside the dashed outline, the whole cell is final."
     intuitive_title: "3. Fog of War & The Safety Bubble"
     description: >
       In physical domains (such as robotic mapping or partial sensor scans), we only know generator sites within a **known region** (the clear central region), while the surrounding space remains a completely **unknown region**.
@@ -117,13 +117,13 @@ steps:
 
       $$ \htmlClass{math-term-bsi math-color-1}{B(\mathbf{s}_i)} = \htmlClass{math-term-union math-color-2}{\bigcup}_{\htmlClass{math-term-vertices math-color-3}{v \in \text{vertices}(V_i)}} \htmlClass{math-term-disk math-color-4}{D(v, d(v, \mathbf{s}_i))} $$
     intuitive_description: >
-      In the real world, a robot or 3D scanner only sees what is currently in front of its sensors (the bright area in the center). The surrounding world is shrouded in unknown 'fog of war' (the dark border).
+      In the real world, a robot or 3D scanner only sees what is currently in front of its sensors (the area inside the dashed outline). The surrounding world is shrouded in unknown 'fog of war' (everything outside it).
 
-      How can a robot trust its local map without knowing what lies hidden in the dark?
+      How can a robot trust its local map without knowing what lies hidden out there?
 
-      This is the core insight of my doctoral work: we draw a 'safety bubble' (the Basin) around a cell. The cell is **provably correct when the safety envelope lies inside the known region**: whatever is lurking in the unseen darkness can never alter it!
+      This is the core insight of my doctoral work: we draw a 'safety bubble' (the Basin) around a cell. The cell is **provably correct when the safety envelope lies inside the known region**: whatever is lurking outside can never alter it!
     instruction: "Click on a cell in the central known region to view its Basin (dashed circles). The union of these disks forms a safety envelope."
-    intuitive_instruction: "Click on any cell in the bright center. Dashed green circles appear around its corners. If all circles stay inside the bright area, the cell is safe. If a red circle spills into the dark fog, unseen points outside could change its shape."
+    intuitive_instruction: "Click on any cell inside the dashed outline. Dashed green circles appear around its corners. If all circles stay inside the outline, the cell is safe. If a red circle crosses the outline, unseen points outside could change its shape."
     takeaway: "A cell's shape is **provably correct when the safety envelope** (Basin) **lies inside the known region**, regardless of what sites might exist in the unknown region."
     intuitive_takeaway: "You do not need to scan the entire world to trust your local map. The safety bubble proves when local information is already complete and final."
 

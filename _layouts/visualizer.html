@@ -299,29 +299,23 @@
         return;
       }
       
-      const count = insideWobbleOnly ? 10 : 20;
-      for (let i = 0; i < count; i++) {
-        let x, y;
-        if (insideWobbleOnly) {
-          do {
-            x = Math.random() * 400 + 100;
-            y = Math.random() * 360 + 70;
-          } while (!isInsideKnownDomain([x, y]));
-        } else {
-          x = Math.random() * 500 + 50;
-          y = Math.random() * 400 + 50;
-        }
-        
-        const chosen_color = chooseColorHSL(Math.floor(Math.random()*1000+1), 1000);
-        sites.push([x, y]);
-        sites_color.push(chosen_color);
-        sites_mobility.push(true);
-        sitesAll.push([x, y]);
-        sitesAll_color.push(chosen_color);
+      // Fixed seeds, so every visit opens on the same picture as the demo card.
+      // [x, y, colour], colours chosen so that neighbouring cells differ
+      const seeds = [
+        [232, 172, 1], [355, 160, 3], [205, 238, 4], [298, 240, 0], [398, 228, 5], [232, 320, 1], [318, 325, 3], [388, 312, 2], [302, 140, 2],
+        [70, 80, 4], [190, 55, 0], [330, 45, 4], [470, 75, 0], [545, 215, 1], [520, 390, 0], [390, 450, 5], [220, 455, 2], [80, 385, 3], [55, 225, 5]
+      ];
+      seeds.forEach(function(seed) {
+        sitesAll.push([seed[0], seed[1]]);
+        sitesAll_color.push(chooseColorHSL(2 * seed[2] + 1, 12));
         sitesAll_mobility.push(true);
-      }
+      });
+      sites = sitesAll.slice();
+      sites_color = sitesAll_color.slice();
+      sites_mobility = sitesAll_mobility.slice();
       activeToAll = d3.range(sites.length);
-      recomputeCellColors();
+      if (insideWobbleOnly) ensureInitialSites(true);
+      else recomputeCellColors();
     }
 
     // Didactic Guide Steps Content (Loaded from markdown front-matter variables via Jekyll Liquid)
