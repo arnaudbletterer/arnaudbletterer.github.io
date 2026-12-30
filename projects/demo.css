@@ -23,8 +23,7 @@ body.demo-page { margin: 0; background: var(--bg); color: var(--text); font: 1re
 .canvas-wrap > svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
 
 /* The one obvious move, sitting on the canvas. */
-.stage-actions { position: absolute; left: 0.5rem; right: 0.5rem; bottom: 0.75rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; pointer-events: none; }
-.stage-actions > * { pointer-events: auto; }
+.stage-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 0.5rem; }
 
 .control-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem 1.25rem; margin-top: 0.75rem; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 2.75rem; padding: 0.5rem 1.1rem; border: 1px solid rgba(238, 243, 255, 0.35); border-radius: 999px; background: rgba(10, 16, 32, 0.88); color: var(--text); font: 600 0.95rem var(--font-title); cursor: pointer; }
@@ -65,7 +64,7 @@ body.demo-page { margin: 0; background: var(--bg); color: var(--text); font: 1re
 
 /* Bilateral: the two images side by side, kernel and line profile below. */
 .canvas-wrap.wide { width: 100%; }
-.stage-actions.compare { position: static; justify-content: flex-start; margin-bottom: 0.75rem; }
+.stage-actions.compare { justify-content: flex-start; margin: 0 0 0.75rem; }
 .bilateral-canvases-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
 .canvas-label { margin-bottom: 0.25rem; font: 600 0.9rem var(--font-title); }
 .canvas-container canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; touch-action: pan-y pinch-zoom; }
@@ -74,6 +73,8 @@ body.demo-page { margin: 0; background: var(--bg); color: var(--text); font: 1re
 .profile-legend { color: var(--text-muted); font-weight: 500; }
 .profile-legend i { display: inline-block; width: 0.7rem; height: 0.2rem; margin: 0 0.3rem 0.2rem 0.6rem; }
 #canvas-profile { display: block; width: 100%; height: 180px; }
+/* Wide screens: the near-square stage leaves room below it for its buttons */
+@media (min-width: 901px) { .canvas-wrap.tall { width: min(100%, max(440px, (100vh - 430px) * 1.2)); } }
 /* Wide screens: the three images share one row, so they fit the fold with the sliders */
 @media (min-width: 901px) {
   .bilateral-canvases-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: max(600px, (100vh - 665px) * 3.6); margin-inline: auto; }
@@ -95,7 +96,6 @@ body.demo-page { margin: 0; background: var(--bg); color: var(--text); font: 1re
   .step-tabs { flex-wrap: nowrap; justify-content: space-between; gap: 0.5rem; }
   .step-tabs button { flex-direction: column; gap: 0.2rem; font-size: 0.8rem; }
   #stage-caption { font-size: 1rem; }
-  .stage-actions { position: static; margin-top: 0.75rem; }
 }
 @media (prefers-reduced-motion: reduce) { .demo-page *, .demo-page *::before { transition: none !important; animation: none !important; } }
 
