@@ -811,6 +811,14 @@
     }
 
     /* ── Article Share Bar ────────────────────────────────────────────── */
+    .article-next { margin-bottom: 1.5rem; }
+    .article-next-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--primary); margin: 0 0 0.4rem; }
+    .article-next-title { font-family: var(--font-title); font-size: 1.25rem; font-weight: 700; line-height: 1.3; color: var(--text); text-decoration: none; }
+    .article-next-title:hover { color: var(--primary); }
+    .article-next-desc { font-size: 0.9rem; color: var(--text-muted); margin: 0.4rem 0 0; }
+    .article-next-contact { margin: 1.25rem 0 0; }
+    .article-next-contact a { color: var(--primary); font-weight: 600; }
+
     .article-share-section {
       display: flex;
       align-items: center;
@@ -1193,6 +1201,22 @@
 
     {% if page.date or page.url == '/articles.html' %}
     <div class="article-end-divider" aria-hidden="true"></div>
+    {% endif %}
+
+    {% if page.date %}
+    <!-- ── Related reading and contact ──────────────────────────────────── -->
+    {% assign related_url = site.data.related[page.slug] %}
+    {% assign related = site.posts | where: "url", related_url | first %}
+    {% unless related %}{% assign related = site.pages | where: "url", related_url | first %}{% endunless %}
+    <aside class="article-next" aria-label="Related reading">
+      {% if related %}
+      <p class="article-next-label">{% if related.date %}Read next{% else %}Play with it{% endif %}</p>
+      <a class="article-next-title" href="{{ related.url | relative_url }}">{{ related.title | remove: "Didactic Guide: " }}</a>
+      {% if related.description %}<p class="article-next-desc">{{ related.description }}</p>{% endif %}
+      {% endif %}
+      <p class="article-next-contact">Agree, or think I got it wrong?
+        <a href="mailto:arnaud.bletterer@gmail.com?subject={{ page.title | url_encode | replace: '+', '%20' }}">Write to me</a>.</p>
+    </aside>
     {% endif %}
 
     {% if page.date %}
