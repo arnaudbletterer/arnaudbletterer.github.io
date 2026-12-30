@@ -116,16 +116,7 @@ How do we implement this philosophy at the team level without grinding sprint de
 
 Instead of assigning individual backlog tickets to isolated engineers who prompt their tools in private, high-performing industrial R&D teams are organizing around **Human-Agent Pods**:
 
-```mermaid
-flowchart TD
-    A["<b>Senior Architect</b><br/><small>System Invariants & Taste</small>"]
-    J["<b>Apprentice Engineer</b><br/><small>Contract Design & Verification</small>"]
-    P["<b>Autonomous Agent Pool</b><br/><small>Scaffolding & Boilerplate</small>"]
-
-    A <-->|"Socratic Guidance & Editorial Review"| J
-    J <-->|"Prompt Steering & Invariant Gates"| P
-    P -.->|"Synthesized Artifacts"| A
-```
+{% include diagrams/mentorship.html %}
 
 Within this pod structure, the roles are sharply differentiated and complementary.
 

@@ -44,18 +44,7 @@ Two costs did not move. Verifying that the result is correct still takes as long
 
 The structure that works is small enough to fit in one diagram:
 
-```mermaid
-flowchart LR
-    I["<b>Intent</b><br/><small>One clear, small outcome</small>"]
-    A["<b>Agent Draft</b><br/><small>Minutes, not days</small>"]
-    G{"<b>Fixed Gate</b><br/><small>Tests, oracle, review</small>"}
-    M["<b>Merge</b><br/><small>Small, reversible</small>"]
-    I --> A
-    A --> G
-    G -->|"pass"| M
-    G -->|"fail"| A
-    M -.->|"next intent"| I
-```
+{% include diagrams/shrink-loop.html %}
 
 Everything left of the gate is allowed to speed up as much as the tools permit. The gate itself is defined once, in advance, and does not bend to the pace: deterministic tests, golden datasets, and a human sign-off on anything irreversible. If the loop is fast and the gate is fixed, a wrong draft costs a few minutes. If the loop is fast and the gate is soft, a wrong draft costs a release.
 

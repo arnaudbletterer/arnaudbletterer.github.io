@@ -57,31 +57,7 @@ Trust in engineering is never binary; it is calibrated. When onboarding a new co
 
 Autonomy cannot be captured on a simplistic two-dimensional chart or reduced to an all-or-nothing toggle. It is an operational envelope determined by **three orthogonal dimensions**. High autonomy is only granted when all three conditions align. If even a single dimension is constrained, whether because the blast radius is dangerous or test coverage is non-existent, human oversight must immediately scale up.
 
-```mermaid
-flowchart TD
-    subgraph Dimensions["<b>The Three Calibration Dimensions</b>"]
-        D1["<b>1. Blast Radius & Reversibility</b><br/><small>Leaf utilities vs. core shared state</small>"]
-        D2["<b>2. Task Determinism</b><br/><small>Binary pass/fail vs. fuzzy exploration</small>"]
-        D3["<b>3. Harness Maturity</b><br/><small>Exhaustive test benches vs. fragile baselines</small>"]
-    end
-
-    Dimensions --> Gate{"<b>Autonomy Gate</b>"}
-    
-    Gate -->|"All Dimensions Favorable<br/>(Low blast + Deterministic + Mature suite)"| High["<b>Headless Delegation</b><br/><small>Autonomous execution in isolated Git worktrees</small>"]
-    Gate -->|"Any Dimension Constrained<br/>(High blast OR Fuzzy OR Missing tests)"| Low["<b>Supervised Collaboration</b><br/><small>Socratic plan review & human-in-the-loop pairing</small>"]
-
-    style Dimensions fill:#3b82f6,fill-opacity:0.04,stroke:#3b82f6,stroke-width:1.5px,stroke-dasharray:4 4
-
-    classDef dimNode fill:#3b82f6,fill-opacity:0.10,stroke:#3b82f6,stroke-width:1.5px
-    classDef gateNode fill:#f59e0b,fill-opacity:0.14,stroke:#f59e0b,stroke-width:2px
-    classDef highNode fill:#10b981,fill-opacity:0.14,stroke:#10b981,stroke-width:2px
-    classDef lowNode fill:#8b5cf6,fill-opacity:0.14,stroke:#8b5cf6,stroke-width:2px
-
-    class D1,D2,D3 dimNode
-    class Gate gateNode
-    class High highNode
-    class Low lowNode
-```
+{% include diagrams/autonomy-gate.html %}
 
 1. **Blast Radius and Reversibility:** Always evaluate the cost of being wrong. Tasks located at the leaves of your dependency tree (file format parsers, serialization helpers, offline data converters, and automated test generators) have a tiny blast radius. If the implementation has a flaw, it cannot corrupt central application state, and reverting it is trivial. Conversely, core stateful orchestrators, persistent database schemas, and shared memory managers carry an enormous blast radius and demand close, hands-on architectural supervision.
 2. **Task Determinism:** Grant high autonomy to tasks with clear, binary, and measurable success criteria. Optimizing an inner loop to hit a microsecond benchmark, porting an algorithm to pass a golden reference dataset, or reproducing and fixing a specific failing test are highly deterministic problems. The agent either succeeds or fails, and automated benchmarks provide immediate proof. By contrast, fuzzy, exploratory tasks (such as designing an open-ended user interaction model or deciding high-level business abstractions) require continuous human course correction.
@@ -111,27 +87,7 @@ In classical software design, Bertrand Meyer introduced *Design by Contract*: th
 
 When orchestrating autonomous agents, the upfront contract established between the human architect and the agent is the single most decisive factor determining success or failure. Without this contract, autonomy degenerates into guesswork.
 
-```mermaid
-flowchart LR
-    H["<b>Human Architect</b><br/><small>Domain Intent</small>"]
-    C["<b>Upfront Contract</b><br/><small>Deliverable Specs & Invariants</small>"]
-    S["<b>Supervisor Agent</b><br/><small>Strategy & Delegation</small>"]
-    O["<b>Verification Oracle</b><br/><small>Deterministic Gatekeeper</small>"]
-    
-    H -->|"Defines Bounds"| C
-    C -->|"Guides"| S
-    S -->|"Submits Deliverables"| O
-    O -.->|"Pass / Fail (Exit 0 or 1)"| S
-    S -.->|"Verified Delivery"| H
-
-    classDef humanNode fill:#8b5cf6,fill-opacity:0.12,stroke:#8b5cf6,stroke-width:2px
-    classDef supervisorNode fill:#3b82f6,fill-opacity:0.12,stroke:#3b82f6,stroke-width:2px
-    classDef oracleNode fill:#f59e0b,fill-opacity:0.12,stroke:#f59e0b,stroke-width:2px
-
-    class H,C humanNode
-    class S supervisorNode
-    class O oracleNode
-```
+{% include diagrams/contract.html %}
 
 Before delegating any multi-step task to an agent, the human architect must define three explicit contractual elements:
 
@@ -217,56 +173,7 @@ A common anti-pattern in agentic design is the monolithic generalist: assigning 
 
 A far more robust architecture mirrors classical distributed systems and supervisor trees (such as those pioneered in telecommunications and Erlang OTP): **decoupling strategic orchestration from tactical execution**.
 
-```mermaid
-flowchart TD
-    subgraph HumanBoundary["<b>Human Boundary</b>"]
-        HA["<b>Human Engineer</b>"]
-        UC["<b>Upfront Contract</b>"]
-    end
-
-    subgraph OrchestrationLayer["<b>Orchestration Layer</b>"]
-        SA["<b>Supervisor Agent</b><br/><small>Maintains Goal & State Machine</small>"]
-    end
-
-    subgraph WorkerPool["<b>Specialist Worker Pool</b>"]
-        SW1["<b>Scout / Researcher</b><br/><small>Read-only codebase mapper</small>"]
-        SW2["<b>Builder / Implementer</b><br/><small>Surgical edits in isolated sandbox</small>"]
-        SW3["<b>Verifier / Adversary</b><br/><small>Compiles, runs tests, benchmarks</small>"]
-    end
-
-    subgraph VerificationGate["<b>Verification Gate</b>"]
-        VO["<b>Deterministic Oracle</b><br/><small>Compilers, Golden Suites, Linters</small>"]
-    end
-
-    HA -->|"Defines"| UC
-    UC -->|"Constrains"| SA
-    
-    SA -->|"Dispatches Task 1"| SW1
-    SW1 -.->|"Returns Interface Map"| SA
-    
-    SA -->|"Dispatches Task 2"| SW2
-    SW2 -->|"Applies Patch"| VO
-    VO -->|"Reports Diagnostics"| SA
-    
-    SA -->|"Dispatches Task 3"| SW3
-    SW3 -->|"Validates Invariants"| VO
-    VO -.->|"Exit Code 0"| SA
-
-    style HumanBoundary fill:#8b5cf6,fill-opacity:0.06,stroke:#8b5cf6,stroke-width:1.5px,stroke-dasharray:4 4
-    style OrchestrationLayer fill:#3b82f6,fill-opacity:0.06,stroke:#3b82f6,stroke-width:1.5px,stroke-dasharray:4 4
-    style WorkerPool fill:#10b981,fill-opacity:0.06,stroke:#10b981,stroke-width:1.5px,stroke-dasharray:4 4
-    style VerificationGate fill:#f59e0b,fill-opacity:0.06,stroke:#f59e0b,stroke-width:1.5px,stroke-dasharray:4 4
-
-    classDef humanNode fill:#8b5cf6,fill-opacity:0.12,stroke:#8b5cf6,stroke-width:2px
-    classDef supervisorNode fill:#3b82f6,fill-opacity:0.12,stroke:#3b82f6,stroke-width:2px
-    classDef workerNode fill:#10b981,fill-opacity:0.12,stroke:#10b981,stroke-width:2px
-    classDef oracleNode fill:#f59e0b,fill-opacity:0.12,stroke:#f59e0b,stroke-width:2px
-
-    class HA,UC humanNode
-    class SA supervisorNode
-    class SW1,SW2,SW3 workerNode
-    class VO oracleNode
-```
+{% include diagrams/orchestration.html %}
 
 In this model, the system is organized across four clearly differentiated layers:
 

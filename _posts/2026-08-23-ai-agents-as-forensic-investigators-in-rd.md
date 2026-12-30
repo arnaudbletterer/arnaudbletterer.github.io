@@ -49,13 +49,7 @@ To use an AI agent effectively for debugging without getting sidetracked by hall
 
 Instead, engineering teams should follow a structured **Forensic Investigation Loop**:
 
-```mermaid
-flowchart TD
-    A["<b>1. Human Engineer</b><br/><small>Isolates minimal reproducer & logs</small>"] -->|"Failing Case + Source Code"| B["<b>2. AI Investigator</b><br/><small>Traces code paths & forms hypotheses</small>"]
-    B -->|"Candidate Root Causes"| C["<b>3. Human Judgment</b><br/><small>Filters leads with domain context</small>"]
-    C -->|"Confirmed Root Cause"| D["<b>4. Targeted Fix & Tests</b><br/><small>Drafts minimal patch & regression suite</small>"]
-    D -->|"Automated Verification"| A
-```
+{% include diagrams/forensic.html %}
 
 ### Step 1: Human Builds a Minimal Reproducer and Captures Logs
 The human engineer starts by isolating the problem into a minimal reproducible test case. This means capturing deterministic logs, memory snapshots, or a standalone script that triggers the issue. The quality of the agent's investigation depends directly on how cleanly this reproduction harness is defined.

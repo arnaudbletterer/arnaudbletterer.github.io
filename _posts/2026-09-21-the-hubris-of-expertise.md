@@ -42,45 +42,7 @@ These mental models are essential. They allow experienced professionals to triag
 
 When an expert says *"the problem has to be X"*, they are rarely observing the current reality with fresh eyes. Instead, their brain is instantly pattern-matching against memories of past battles. They assume that because a certain failure mode occurred in three previous projects, it must be the culprit today.
 
-```mermaid
-flowchart TD
-    Trigger["<b>The Triggering Event</b><br/><small>A drop in performance, an unexplained failure, or an urgent roadblock</small>"]
-
-    Fork{"<b>The Epistemic Fork</b><br/><small>How do we treat our initial intuition?</small>"}
-
-    Trigger --> Fork
-
-    subgraph EgoPath["<b>The Speculative Hubris Loop (The Expensive Trap)</b>"]
-        E1["<b>1. The Intuitive Leap</b><br/><small>'I have seen this a dozen times; I already know the cause'</small>"]
-        E2["<b>2. Skip the Reality Check</b><br/><small>Assume the premise is true without inspecting raw baseline data</small>"]
-        E3["<b>3. Launch the Elaborate Initiative</b><br/><small>Weeks or months spent on grand rewrites, policies, or restructurings</small>"]
-        E4["<b>4. The Negligible Outcome</b><br/><small>Enormous effort spent for a 2% contribution to the real problem</small>"]
-        E1 --> E2 --> E3 --> E4
-    end
-
-    subgraph EmpiricalPath["<b>The Disciplined Empirical Loop (The Resilient Habit)</b>"]
-        M1["<b>1. The Falsifiable Hypothesis</b><br/><small>'This is my working hunch, but let us verify it before doing any work'</small>"]
-        M2["<b>2. The Five-Minute Sanity Check</b><br/><small>Look directly at raw measurements, baseline logs, and ground truth</small>"]
-        M3["<b>3. The Mundane Discovery</b><br/><small>Expose the real root cause, often surprisingly simple and localized</small>"]
-        M4["<b>4. The Minimal Direct Action</b><br/><small>Solve the verified problem with the smallest possible intervention</small>"]
-        M1 --> M2 --> M3 --> M4
-    end
-
-    Fork -->|"<b>The Voice of Hubris</b><br/><i>'We do not need to check, let us get to work'</i>"| E1
-    Fork -->|"<b>The Voice of Humility</b><br/><i>'Let us test the hypothesis first'</i>"| M1
-
-    style Trigger fill:#3b82f6,fill-opacity:0.12,stroke:#3b82f6,stroke-width:2px
-    style Fork fill:#f59e0b,fill-opacity:0.12,stroke:#f59e0b,stroke-width:2px
-
-    style EgoPath fill:#ef4444,fill-opacity:0.04,stroke:#ef4444,stroke-width:1.5px,stroke-dasharray:4 4
-    style EmpiricalPath fill:#10b981,fill-opacity:0.04,stroke:#10b981,stroke-width:1.5px,stroke-dasharray:4 4
-
-    classDef egoNode fill:#ef4444,fill-opacity:0.12,stroke:#ef4444,stroke-width:2px
-    classDef empNode fill:#10b981,fill-opacity:0.12,stroke:#10b981,stroke-width:2px
-
-    class E1,E2,E3,E4 egoNode
-    class M1,M2,M3,M4 empNode
-```
+{% include diagrams/hubris-fork.html %}
 
 ### The Anatomy of the Two Paths
 
