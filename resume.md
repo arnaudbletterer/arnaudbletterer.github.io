@@ -173,7 +173,7 @@ Since 2024 I have also published on image processing and machine learning of med
       <div class="pub-year"><code>2018</code></div>
       <div class="pub-title">Out-of-core Resampling of Gigantic Point Clouds</div>
       <div class="pub-authors"><ins>Arnaud Bletterer</ins>, Frédéric Payan, Marc Antonini, and Anis Meftah</div>
-      <div class="pub-venue">SGP</div>
+      <div class="pub-venue">SGP (poster)</div>
     </div>
   </div>
 
