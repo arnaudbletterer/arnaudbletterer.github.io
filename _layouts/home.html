@@ -87,7 +87,15 @@
     {% include theme_tokens.html %}
     {% include site_chrome_styles.html %}
     {% include stage_styles.html %}
-    .play { margin-top: 4rem; }
+    .oss { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2rem 1.5rem; }
+.oss a { display: block; color: var(--text); text-decoration: none; }
+.oss img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); }
+.oss h3 { font-size: 1.15rem; margin: 0.9rem 0 0.35rem; }
+.oss a:hover h3 { text-decoration: underline; text-underline-offset: 0.2em; }
+.oss p { margin: 0; color: var(--text-muted); }
+.oss .oss-meta { margin-top: 0.5rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--primary); }
+.oss-more { margin-top: 2rem; color: var(--text-muted); }
+.play { margin-top: 4rem; }
     .play h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 0.5rem; }
     .play .stage-inner > p { color: var(--text-muted); margin: 0 0 2rem; }
     .play ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem; }
@@ -294,6 +302,38 @@
           <li><a href="{{ '/projects/normal-estimation/' | relative_url }}"><img src="{{ '/media/normals_teaser.jpg' | relative_url }}" alt="" loading="lazy"><span>Point Cloud Normal Estimation</span></a></li>
         </ul>
       </div>
+    </section>
+
+    <section class="block wrap" id="open-source" aria-labelledby="oss-title">
+      <h2 class="block-title" id="oss-title">Open source</h2>
+      <p class="block-intro">Tools I build on my own time, in the open.</p>
+      <ul class="oss">
+          <li>
+            <a href="https://github.com/arnaudbletterer/nimbledeck" target="_blank" rel="noopener">
+              <img src="{{ '/media/oss/nimbledeck.jpg' | relative_url }}" alt="My resume deck, built with nimbledeck" loading="lazy">
+              <h3>nimbledeck</h3>
+            </a>
+            <p>Markdown slide decks that run things: live animation, 3D, Python and video, built on Slidev.</p>
+            <p class="oss-meta">JavaScript &middot; MIT license</p>
+          </li>
+          <li>
+            <a href="https://github.com/arnaudbletterer/lazygitlab" target="_blank" rel="noopener">
+              <img src="{{ '/media/oss/lazygitlab.jpg' | relative_url }}" alt="Reviewing a merge request in lazygitlab" loading="lazy">
+              <h3>lazygitlab</h3>
+            </a>
+            <p>A keyboard-driven terminal interface for GitLab: review merge requests, watch pipelines and manage issues.</p>
+            <p class="oss-meta">Rust &middot; MIT license</p>
+          </li>
+          <li>
+            <a href="https://github.com/arnaudbletterer/universcan" target="_blank" rel="noopener">
+              <img src="{{ '/media/oss/universcan.jpg' | relative_url }}" alt="The UniverScan main screen" loading="lazy">
+              <h3>UniverScan</h3>
+            </a>
+            <p>A simple document scanner app for network scanners, running entirely on your own computer.</p>
+            <p class="oss-meta">Go &middot; MIT license</p>
+          </li>
+      </ul>
+      <p class="oss-more">I also contribute to other projects, for instance <a href="https://github.com/nikok6/herdr-mirror/pulls?q=author%3Aarnaudbletterer" target="_blank" rel="noopener">native Windows support for herdr-mirror</a> (pull request open). <a href="https://github.com/arnaudbletterer" target="_blank" rel="noopener">All my repositories on GitHub</a>.</p>
     </section>
 
     <section class="block wrap" aria-labelledby="about-title">
