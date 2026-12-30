@@ -689,10 +689,16 @@
 
     /* ── Article Share Bar ────────────────────────────────────────────── */
     .article-next { margin-bottom: 1.5rem; }
-    .article-next-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--primary); margin: 0 0 0.4rem; }
-    .article-next-title { font-family: var(--font-title); font-size: 1.25rem; font-weight: 700; line-height: 1.3; color: var(--text); text-decoration: none; }
-    .article-next-title:hover { color: var(--primary); }
-    .article-next-desc { font-size: 0.9rem; color: var(--text-muted); margin: 0.4rem 0 0; }
+    .article-next-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--primary); margin: 0 0 0.6rem; }
+    .next-card { display: grid; grid-template-columns: 160px 1fr; gap: 1.1rem; align-items: center; padding: 0.75rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+    .next-card:hover { border-color: var(--primary); }
+    .next-card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 8px; margin: 0; }
+    .next-card img.is-demo { background: #fff; }
+    .next-text { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+    .article-next-title { font-family: var(--font-title); font-size: 1.1rem; font-weight: 700; line-height: 1.3; color: var(--text); }
+    .next-card:hover .article-next-title { color: var(--primary); }
+    .article-next-desc { font-size: 0.85rem; line-height: 1.5; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    @media (max-width: 560px) { .next-card { grid-template-columns: 96px 1fr; gap: 0.75rem; } .article-next-desc { display: none; } }
     .article-next-contact { margin: 1.25rem 0 0; }
     .article-next-contact a { color: var(--primary); font-weight: 600; }
 
@@ -887,15 +893,13 @@
     {% include toc_styles.html %}
 
     {% include stage_styles.html %}
-    header.article-header.stage { position: relative; border: 0; padding: 0; margin: 0; overflow: hidden; }
+    header.article-header.stage { position: relative; border: 0; padding: 0 1.25rem; margin: 0; overflow: hidden; }
     .article-header.stage { display: flex; flex-direction: row-reverse; justify-content: center; align-items: center; gap: 2rem; padding-inline: 1.25rem; }
-    .article-art { flex: 0 1 360px; min-width: 0; height: auto; }
+    .article-art { flex: 0 1 400px; min-width: 0; height: auto; border-radius: 14px; border: 1px solid rgba(96,165,250,0.35); box-shadow: 16px 16px 0 #16254a; }
     .article-header.stage .stage-inner { flex: 0 1 680px; margin: 0; width: auto; }
     .article-header.stage .article-title { font-size: clamp(2.2rem, 6vw, 3.4rem); margin: 0.75rem 0 1rem; }
     .article-topics, .article-header.stage .article-meta-row { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0.4rem 1.25rem; margin: 0; font-size: 0.9rem; color: var(--text-muted); }
     .article-header.stage .article-meta-row { margin-top: 1.5rem; }
-    .article-next > a > .cover { margin-bottom: 1.25rem; border: 1px solid var(--border); }
-    .article-next .cover { background: var(--stage); }
     #section-toc.behind-hero { visibility: hidden; }
     @media (max-width: 860px) { .article-header.stage { flex-direction: column; gap: 0; padding-top: 1.5rem; } .article-art { flex: none; width: min(320px, 100%); } .article-header.stage .stage-inner { flex: none; width: 100%; } }
 
@@ -1083,10 +1087,19 @@
     {% unless related %}{% assign related = site.pages | where: "url", related_url | first %}{% endunless %}
     <aside class="article-next" aria-label="Related reading">
       {% if related %}
-      {% if related.date %}<a href="{{ related.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include post_cover.html post=related %}</a>{% endif %}
-      <p class="article-next-label">{% if related.date %}Read next{% else %}Play with it{% endif %}</p>
-      <a class="article-next-title" href="{{ related.url | relative_url }}">{{ related.title | remove: "Didactic Guide: " }}</a>
-      {% if related.description %}<p class="article-next-desc">{{ related.description }}</p>{% endif %}
+      {% if related.date %}
+        {% assign thumb = '/media/covers/' | append: related.slug | append: '.svg' %}
+      {% elsif related.url contains 'voronoi' %}{% assign thumb = '/media/voronoi_teaser.png' %}
+      {% elsif related.url contains 'bilateral' %}{% assign thumb = '/media/bilateral_teaser.jpg' %}
+      {% else %}{% assign thumb = '/media/normals_teaser.jpg' %}{% endif %}
+      <p class="article-next-label">{% if related.date %}Read next: another article{% else %}Play with it: interactive demo{% endif %}</p>
+      <a class="next-card" href="{{ related.url | relative_url }}">
+        <img src="{{ thumb | relative_url }}" width="160" height="120" alt="" loading="lazy"{% unless related.date %} class="is-demo"{% endunless %}>
+        <span class="next-text">
+          <span class="article-next-title">{{ related.title | remove: "Didactic Guide: " }}</span>
+          {% if related.description %}<span class="article-next-desc">{{ related.description }}</span>{% endif %}
+        </span>
+      </a>
       {% endif %}
       <p class="article-next-contact">Agree, or think I got it wrong?
         <a href="mailto:arnaud.bletterer@gmail.com?subject={{ page.title | url_encode | replace: '+', '%20' }}">Write to me</a>.</p>
