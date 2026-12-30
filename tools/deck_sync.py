@@ -92,6 +92,12 @@ def picture(path):
     return "/" + path
 
 
+# The slides import these, so they are copied next to them rather than kept twice.
+for source in ("profile.jpg", "media/bilateral_teaser.jpg", "media/normals_teaser.jpg", "media/voronoi_teaser.png",
+               "media/scan-scales.webp"):
+    (ROOT / "deck/assets").mkdir(exist_ok=True)
+    shutil.copyfile(ROOT / source, ROOT / "deck/assets" / pathlib.Path(source).name)
+
 # Jekyll leaves out posts dated in the future, so the deck does too.
 today = datetime.date.today().isoformat()
 posts = [p for p in map(pathlib.Path, sorted(glob.glob(str(ROOT / "_posts" / "*.md")), reverse=True))

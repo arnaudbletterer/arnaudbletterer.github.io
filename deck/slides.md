@@ -111,7 +111,7 @@ layout: full
 </div>
 
 <script setup>
-import scales from './assets/scan-scales.jpg'
+import scales from './assets/scan-scales.webp'
 </script>
 
 ---
