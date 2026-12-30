@@ -157,7 +157,20 @@
     }
 
     // Generate path definition for wobbly boundary
-    function getBoundaryPathString() {
+    // Shortest distance from a point to the drawn border.
+        function distanceToBorder(p) {
+            const n = 360;
+            const at = i => {
+                const angle = (i * 2 * Math.PI) / n;
+                const r = 160 + 18 * Math.sin(6 * angle) + 12 * Math.cos(4 * angle);
+                return [300 + r * Math.cos(angle), 250 + r * Math.sin(angle)];
+            };
+            let best = Infinity;
+            for (let i = 0; i < n; ++i) best = Math.min(best, Math.hypot(p[0] - at(i)[0], p[1] - at(i)[1]));
+            return best;
+        }
+
+        function getBoundaryPathString() {
       const n_points = 72;
       let points = [];
       for (let i = 0; i < n_points; ++i) {
@@ -759,7 +772,9 @@
       // Compute standard Voronoi diagram on known sites
       // If wobbly boundary clipping is active, include virtual wobbly perimeter sites
       var diagramSites = sites;
-      if (enableBoundaryClipping) {
+      // Step 3 draws the cells of the known sites alone, so the basin circles sit on the
+            // corners you see. From step 4 on, the border also acts as a wall.
+            if (currentStep >= 4) {
         diagramSites = sites.concat(line_sites_only);
       }
       var diagramKnown = d3.voronoi().extent([[-1, -1], [601, 501]])(diagramSites);
@@ -910,17 +925,8 @@
         var dy = site_pos[1] - vertex[1];
         var radius = Math.sqrt(dx*dx + dy*dy);
         
-        var vx = vertex[0];
-        var vy = vertex[1];
-        var cdx = vx - 300;
-        var cdy = vy - 250;
-        var angle = Math.atan2(cdy, cdx);
-        var r_boundary = 160 + 18 * Math.sin(6 * angle) + 12 * Math.cos(4 * angle);
-        var bx = 300 + r_boundary * Math.cos(angle);
-        var by = 250 + r_boundary * Math.sin(angle);
-        var distToBoundary = Math.sqrt((vx - bx) * (vx - bx) + (vy - by) * (vy - by));
-        var intersects = radius > distToBoundary;
-        if (intersects) anyIntersects = true;
+        var intersects = !isInsideKnownDomain(vertex) || radius > distanceToBorder(vertex);
+                if (intersects) anyIntersects = true;
         diskData.push({ vertex: vertex, radius: radius, intersects: intersects });
       }
       
