@@ -63,7 +63,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet" />
 
   {% if site.umami_id %}
   <script defer src="https://cloud.umami.is/script.js" data-website-id="{{ site.umami_id }}"></script>
@@ -84,211 +84,109 @@
   </script>
 
   <style>
-    /* ── Design Tokens ─────────────────────────────────────────────────── */
     {% include theme_tokens.html %}
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { font-size: 16px; scroll-behavior: smooth; }
-
-    body {
-      font-family: var(--font);
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem 1.5rem;
-      transition: background 0.3s, color 0.3s;
+    :root {
+      --cell-1: #0041aa; --cell-2: #d9480f; --cell-3: #0b8a6a;
+      --cell-4: #8b3fc4; --cell-5: #a66a00; --cell-6: #c2255c;
     }
+    [data-theme="dark"] {
+      --cell-1: #60a5fa; --cell-2: #fb923c; --cell-3: #34d399;
+      --cell-4: #c084fc; --cell-5: #fbbf24; --cell-6: #f472b6;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.6; transition: background 0.3s, color 0.3s; }
+    img { display: block; max-width: 100%; }
+    a { color: var(--primary); text-underline-offset: 0.2em; }
+    h1, h2, h3 { font-family: var(--font-title); letter-spacing: -0.02em; line-height: 1.2; text-wrap: balance; }
 
     #theme-toggle {
-      position: fixed;
-      top: 1.5rem;
-      right: 1.5rem;
-      width: 2.5rem;
-      height: 2.5rem;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--primary);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      transition: background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
-      z-index: 1000;
-      padding: 0;
+      position: absolute; top: 1.25rem; right: 1.25rem; z-index: 10;
+      width: 2.5rem; height: 2.5rem; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--primary);
+      cursor: pointer; box-shadow: var(--shadow); font-size: 1.1rem;
     }
-    #theme-toggle:hover {
-      background: var(--primary-soft);
-      color: var(--primary);
-      box-shadow: var(--shadow-hover);
-    }
-    #theme-toggle svg, #theme-toggle i { font-size: 1.1rem; }
-    .sun-icon, .moon-icon { display: none; }
-    [data-theme="dark"]  .sun-icon  { display: inline-block; }
-    [data-theme="dark"]  .moon-icon { display: none;  }
-    [data-theme="light"] .sun-icon  { display: none;  }
-    [data-theme="light"] .moon-icon { display: inline-block; }
-    :root:not([data-theme]) .moon-icon { display: inline-block; }
+    .sun-icon { display: none; }
+    [data-theme="dark"] .sun-icon { display: inline-block; }
+    [data-theme="dark"] .moon-icon { display: none; }
 
-    /* ── Main Container ─────────────────────────────────────────────────── */
-    .home-wrapper {
-      width: 100%;
-      max-width: 860px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3rem;
-    }
+    .wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
 
-    /* ── Hero ───────────────────────────────────────────────────────────── */
-    .hero {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 1.5rem;
+    /* ── Hero ── */
+    .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 1.5rem; min-height: min(92vh, 820px); padding-block: 3.5rem 2rem; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.78rem; color: var(--primary); margin-bottom: 1.25rem; }
+    .hero h1 { font-size: clamp(2rem, 4.4vw, 3.35rem); margin-bottom: 1.25rem; }
+    .hero-lead { font-size: 1.1rem; color: var(--text-muted); max-width: 34rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 2rem; }
+    .hero-actions .primary { background: var(--primary); color: var(--bg); padding: 0.7rem 1.35rem; border-radius: 999px; font-weight: 600; text-decoration: none; }
+    .hero-actions .primary:hover { box-shadow: var(--shadow-hover-btn); }
+    .hero-actions a:not(.primary) { font-weight: 500; }
+    .cloud { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+    #hero-cloud { width: 100%; height: min(66vh, 600px); touch-action: pan-y; cursor: crosshair; }
+    .cloud-note { font-size: 0.82rem; color: var(--text-muted); text-align: center; }
+    .cloud-controls { display: flex; justify-content: center; gap: 0.5rem; }
+    .cloud-controls button {
+      font: 500 0.8rem var(--font); color: var(--primary); background: var(--primary-soft);
+      border: 1px solid var(--border); border-radius: 999px; padding: 0.35rem 0.9rem; cursor: pointer;
     }
+    .cloud-controls button:hover { border-color: var(--primary); }
 
-    .avatar-ring {
-      position: relative;
-      width: 148px;
-      height: 148px;
-      border-radius: 50%;
-      padding: 3px;
-      background: linear-gradient(135deg, var(--primary) 0%, rgba(96, 165, 250, 0.5) 100%);
-      box-shadow: var(--shadow-hover);
-    }
-    .avatar-ring img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-      background: var(--bg-card);
-    }
+    /* ── Sections ── */
+    section.block { padding-block: 4.5rem; border-top: 1px solid var(--border); }
+    .block-title { font-size: clamp(1.5rem, 3vw, 2.1rem); margin-bottom: 0.5rem; }
+    .block-intro { color: var(--text-muted); max-width: 40rem; }
 
-    /* Subtle animated glow ring */
-    .avatar-ring::before {
-      content: '';
-      position: absolute;
-      inset: -4px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--primary), transparent);
-      opacity: 0.25;
-      animation: spin-glow 6s linear infinite;
-      z-index: -1;
-    }
-    @keyframes spin-glow {
-      from { transform: rotate(0deg); }
-      to   { transform: rotate(360deg); }
-    }
+    .story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: center; margin-top: 4rem; }
+    .story:nth-of-type(even) figure { order: 2; }
+    .story figure { min-width: 0; }
+    .story figure img { width: 100%; height: 340px; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); object-fit: cover; }
+    .story figure img.on-white { object-fit: contain; background: #fff; padding: 0.75rem; }
+    .story figure img.whole { height: auto; aspect-ratio: 2; }
+    .story figcaption { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.6rem; }
+    .story-tag { font-family: var(--font-mono); font-size: 0.75rem; color: var(--primary); }
+    .story h3 { font-size: 1.45rem; margin: 0.4rem 0 1.25rem; }
+    .story dl { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.75rem 1rem; }
+    .story dt { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); padding-top: 0.25rem; }
+    .story-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin-top: 1.25rem; font-size: 0.9rem; font-weight: 600; }
+    .also { margin-top: 3.5rem; color: var(--text-muted); }
 
-    .hero-name {
-      font-size: clamp(2rem, 5vw, 3rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      color: var(--text);
+    .about { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+    .about img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; object-position: center top; border: 1px solid var(--border); box-shadow: var(--shadow-hover); }
+    .about p { max-width: 42rem; margin-top: 0.9rem; }
+    .about blockquote { font-family: var(--font-title); font-size: clamp(1.25rem, 2.5vw, 1.7rem); font-weight: 600; line-height: 1.35; color: var(--primary); margin-top: 1.5rem; }
+
+    .writing { list-style: none; margin: 1.5rem 0; }
+    .writing li { border-bottom: 1px solid var(--border); }
+    .writing a { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.25rem 1.5rem; padding-block: 1.1rem; text-decoration: none; color: inherit; }
+    .writing time { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); padding-top: 0.2rem; }
+    .writing strong { display: block; font-size: 1.05rem; }
+    .writing a:hover strong { color: var(--primary); }
+    .writing span span { font-size: 0.88rem; color: var(--text-muted); }
+
+    .contact p { max-width: 36rem; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin-top: 1rem; font-size: 0.88rem; }
+
+    .site-footer { font-size: 0.78rem; color: var(--text-muted); text-align: center; padding: 1.5rem 1rem 2.5rem; }
+    .site-footer a { color: var(--primary); text-decoration: none; }
+
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: 3.5rem 3rem; }
+      .cloud { order: -1; }
+      #hero-cloud { height: 40vh; }
+      section.block { padding-block: 3rem; }
+      .story { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 3rem; }
+      .story:nth-of-type(even) figure { order: 0; }
+      .story figure img { height: 240px; }
+      .story figure img.whole { height: auto; }
+      .about { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+      .about img { width: 112px; height: 112px; }
     }
-
-    .hero-title {
-      font-size: 1rem;
-      font-weight: 500;
-      color: var(--primary);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .hero-tagline {
-      font-size: 1rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-      max-width: 650px;
-    }
-
-    .hero-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      justify-content: center;
-      margin-top: 0.25rem;
-    }
-
-    /* ── Section Divider ────────────────────────────────────────────────── */
-    .section-label {
-      width: 100%;
-      text-align: center;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-    .section-label::before,
-    .section-label::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-
-    /* ── Section Cards Grid ─────────────────────────────────────────────── */
-    .cards-grid, .articles-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.5rem;
-      width: 100%;
-    }
-
-    {% include card_styles.html %}
-
-    @media (min-width: 800px) { .work-grid { grid-template-columns: repeat(3, 1fr); } }
-    .work-grid .card-desc { display: block; -webkit-line-clamp: unset; }
-    .hero-link.hero-link-primary { background: var(--primary); border-color: var(--primary); color: var(--bg); }
-
-    /* ── Footer ─────────────────────────────────────────────────────────── */
-    .site-footer {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      text-align: center;
-      line-height: 1.6;
-    }
-    .site-footer a {
-      color: var(--primary);
-      text-decoration: none;
-    }
-    .site-footer a:hover { text-decoration: underline; }
-
-    /* ── Fade-in on load ────────────────────────────────────────────────── */
-    @media screen {
-      .hero       { animation: fadein 0.6s ease both; }
-      .section-label { animation: fadein 0.6s 0.15s ease both; }
-      .home-footer { animation: fadein 0.6s 0.45s ease both; }
-
-      /* Page fade-in */
-      @keyframes page-fade-in {
-        from { opacity: 0; transform: translateY(12px); }
-        to   { opacity: 1; transform: translateY(0); }
-      }
-      .home-wrapper { animation: page-fade-in 0.4s ease both; }
-    }
-
-    /* ── Responsive ─────────────────────────────────────────────────────── */
-    @media (max-width: 600px) {
-      body { padding: 2rem 1rem; }
-      .cards-grid { grid-template-columns: 1fr; }
+    @media (max-width: 500px) {
+      .story dl { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+      .story dd { margin-bottom: 0.75rem; }
+      .writing a { grid-template-columns: minmax(0, 1fr); }
     }
   </style>
 </head>
@@ -299,183 +197,140 @@
     <i class="fa-solid fa-moon moon-icon"></i>
   </button>
 
-  <main class="home-wrapper" role="main">
-
-    <!-- ── Hero ── -->
-    <section class="hero" aria-label="Profile">
-      <div class="avatar-ring">
-        <img src="{{ page.profile_image | default: 'profile.jpg' }}" alt="Portrait of Arnaud Bletterer" />
-      </div>
+  <main>
+    <section class="hero wrap" aria-label="Introduction">
       <div>
-        <h1 class="hero-name">Arnaud Bletterer</h1>
-        <p class="hero-title">Research Scientist &amp; Team Leader</p>
+        <p class="eyebrow">Arnaud Bletterer, research scientist and team leader</p>
+        <h1>I turn 3D geometry and vision research into software that ships.</h1>
+        <p class="hero-lead">From algorithms for gigantic LiDAR point clouds to 3D reconstruction used daily in clinics.</p>
+        <nav class="hero-actions" aria-label="Main">
+          <a href="#work" class="primary">See the work</a>
+          <a href="{{ '/articles.html' | relative_url }}">Articles</a>
+          <a href="{{ '/resume.html' | relative_url }}">Resume</a>
+        </nav>
       </div>
-      <p class="hero-tagline">
-        I turn computer vision and 3D geometry research into software that ships:
-        from algorithms for gigantic point clouds to 3D reconstruction used daily in clinics.
-      </p>
-      <nav class="hero-links" aria-label="Contact links">
-        <a href="mailto:arnaud.bletterer@gmail.com" class="hero-link hero-link-primary">
-          <i class="fa-regular fa-envelope" style="font-size:0.85rem;"></i>
-          Get in touch
-        </a>
-        <a href="resume.html" class="hero-link">
-          <i class="fa-regular fa-file-lines" style="font-size:0.85rem;"></i>
-          Resume
-        </a>
-        <a href="https://www.linkedin.com/in/arnaud-bletterer-5635b671/" class="hero-link" target="_blank">
-          <i class="fa-brands fa-linkedin" style="font-size:0.85rem;"></i>
-          LinkedIn
-        </a>
-        <a href="https://scholar.google.com/citations?user=fEbApYQAAAAJ" class="hero-link" target="_blank">
-          <i class="fa-solid fa-graduation-cap" style="font-size:0.85rem;"></i>
-          Scholar
-        </a>
-        <a href="https://github.com/arnaudbletterer" class="hero-link" target="_blank">
-          <i class="fa-brands fa-github" style="font-size:0.85rem;"></i>
-          GitHub
-        </a>
-        <a href="https://twitter.com/abletterer" class="hero-link" target="_blank">
-          <i class="fa-brands fa-x-twitter" style="font-size:0.85rem;"></i>
-          X (Twitter)
-        </a>
-        <a href="https://ko-fi.com/abletterer" class="hero-link" target="_blank">
-          <i class="fa-solid fa-mug-hot" style="font-size:0.85rem;"></i>
-          Ko-fi
-        </a>
-      </nav>
+      <div class="cloud">
+        <canvas id="hero-cloud" role="img" aria-label="Rotating point cloud of an arch on two columns, split into coloured cells that grow along its surface"></canvas>
+        <p class="cloud-note">A synthetic scan. Tap it to drop a seed and watch cells grow along the surface, drag to turn it.
+          It is a small cousin of my <a href="{{ '/resume.html' | relative_url }}#publications">work on Voronoi diagrams over point clouds</a>.</p>
+        <div class="cloud-controls">
+          <button type="button" id="cloud-add">Add a seed</button>
+          <button type="button" id="cloud-reset">Reset</button>
+        </div>
+      </div>
     </section>
 
-    <!-- ── Selected Work ── -->
-    <p class="section-label" id="work-section">Selected Work</p>
+    <section class="block wrap" id="work" aria-labelledby="work-title">
+      <h2 class="block-title" id="work-title">Three problems I have worked on</h2>
+      <p class="block-intro">What was hard, what I did about it, and where it ended up.</p>
 
-    <div class="cards-grid work-grid">
-      <a href="resume.html#employment" class="section-card">
-        <div class="card-body">
-          <span class="card-tag">3D Reconstruction</span>
-          <h2 class="card-title">Multi-view 3D in daily clinical use</h2>
-          <p class="card-desc">Industrialized a reconstruction algorithm robust to camera decalibration, and built autonomous face stitching.</p>
-          <span class="card-cta">See the role <i class="fa-solid fa-arrow-right"></i></span>
+      <article class="story">
+        <figure>
+          <img class="on-white" src="{{ '/media/resampling-figure.jpg' | relative_url }}" alt="Statue of an angel holding a bird, its surface covered with evenly spread sample points" loading="lazy" />
+          <figcaption>Figure from the paper on out-of-core resampling.</figcaption>
+        </figure>
+        <div>
+          <p class="story-tag">PhD, 2014 to 2018</p>
+          <h3>Point clouds too large to hold in memory</h3>
+          <dl>
+            <dt>Problem</dt><dd>Terrestrial LiDAR acquisitions produce massive point clouds that are hard to store and to process.</dd>
+            <dt>Approach</dt><dd>A local graph-based structure over the acquisitions, with algorithms to compress and resample them out of core.</dd>
+            <dt>Result</dt><dd>A thesis, and papers at SGP (2018) and in IEEE TVCG (2020).</dd>
+          </dl>
+          <p class="story-links">
+            <a href="https://theses.hal.science/tel-02099777" target="_blank" rel="noopener">Read the thesis</a>
+            <a href="{{ '/resume.html' | relative_url }}#publications">Publications</a>
+          </p>
         </div>
-      </a>
-      <a href="https://theses.hal.science/tel-02099777" class="section-card" target="_blank">
-        <div class="card-body">
-          <span class="card-tag">Point Clouds</span>
-          <h2 class="card-title">Processing gigantic LiDAR scans</h2>
-          <p class="card-desc">Graph-based compression and out-of-core resampling of massive terrestrial LiDAR point clouds. PhD work, published at SGP and in IEEE TVCG.</p>
-          <span class="card-cta">Read the thesis <i class="fa-solid fa-arrow-right"></i></span>
+      </article>
+
+      <article class="story">
+        <figure>
+          <img src="{{ '/media/voronoi_teaser.png' | relative_url }}" alt="Coloured Voronoi cells inside a wavy domain" loading="lazy" />
+          <figcaption>From the partial Voronoi diagrams demo on this site.</figcaption>
+        </figure>
+        <div>
+          <p class="story-tag">Eurographics, 2022</p>
+          <h3>Dividing a surface that only exists as points</h3>
+          <dl>
+            <dt>Problem</dt><dd>Voronoi diagrams split a space into territories. A large point-based surface has no mesh to measure distances on.</dd>
+            <dt>Approach</dt><dd>Compute the diagrams on a graph built over the points, so distances follow the surface.</dd>
+            <dt>Result</dt><dd>Published at Eurographics with Frédéric Payan and Marc Antonini.</dd>
+          </dl>
+          <p class="story-links">
+            <a href="{{ '/projects/partial-voronoi/' | relative_url }}">Play with the demo</a>
+          </p>
         </div>
-      </a>
-      <a href="resume.html#employment" class="section-card">
-        <div class="card-body">
-          <span class="card-tag">Leadership</span>
-          <h2 class="card-title">Leading a research team</h2>
-          <p class="card-desc">Led and mentored up to 7 researchers, tied their work to production deliverables and introduced automated validation pipelines for image processing and AI.</p>
-          <span class="card-cta">See the role <i class="fa-solid fa-arrow-right"></i></span>
+      </article>
+
+      <article class="story">
+        <figure>
+          <img class="whole" src="{{ '/media/normals_teaser.jpg' | relative_url }}" alt="Noisy points along a curve, then the same points with their estimated normals" loading="lazy" />
+          <figcaption>A building block of 3D reconstruction, from the normal estimation demo on this site.</figcaption>
+        </figure>
+        <div>
+          <p class="story-tag">QuantifiCare, from 2018</p>
+          <h3>3D reconstruction that survives a real clinic</h3>
+          <dl>
+            <dt>Problem</dt><dd>Cameras drift out of calibration and acquisitions come with errors.</dd>
+            <dt>Approach</dt><dd>Validate and industrialize a reconstruction algorithm robust to decalibration, and develop a fully autonomous face stitching method that tolerates acquisition errors.</dd>
+            <dt>Result</dt><dd>Daily clinical use, with fewer constraints on the people doing the capture.</dd>
+          </dl>
+          <p class="story-links">
+            <a href="{{ '/projects/normal-estimation/' | relative_url }}">Play with the demo</a>
+            <a href="{{ '/resume.html' | relative_url }}#employment">The role</a>
+          </p>
         </div>
-      </a>
-    </div>
+      </article>
 
-    <!-- ── Visual Demonstrations (Interactive Guides) ── -->
-    <p class="section-label" id="visual-demonstrations-section">Visual Demonstrations</p>
+      <p class="also">Also on this site: an interactive guide to <a href="{{ '/projects/bilateral-filter/' | relative_url }}">the bilateral filter</a>, or how to remove noise without blurring edges.</p>
+    </section>
 
-    <div class="cards-grid" role="list">
-      <!-- Voronoi Demo Card -->
-      <a href="projects/partial-voronoi/" class="section-card" role="listitem" id="card-voronoi">
-        <img class="card-thumb" src="media/voronoi_teaser.png" alt="Partial Voronoi diagram visualization" />
-        <div class="card-body">
-          <span class="card-tag">Geometry Processing</span>
-          <h2 class="card-title">Partial Voronoi Diagrams</h2>
-          <p class="card-desc">An interactive guide to Voronoi partitioning on partially known domains. Visualize Voronoi diagrams, Lloyd's relaxation (CVT) and local safety envelope basins for local Voronoi diagrams computations.</p>
-          <span class="card-cta">
-            Open demo
-            <i class="fa-solid fa-arrow-right"></i>
-          </span>
+    <section class="block wrap" aria-labelledby="about-title">
+      <div class="about">
+        <img src="{{ '/profile.jpg' | relative_url }}" alt="Portrait of Arnaud Bletterer" />
+        <div>
+          <h2 class="block-title" id="about-title">About me</h2>
+          <blockquote>Check the hypothesis first, then try the simplest thing that could work.</blockquote>
+          <p>I have spent 12 years between exploration and industrialization, as a PhD student, a research engineer and a research team leader, leading and mentoring up to 7 researchers (I wrote about <a href="{{ '/2026/08/03/leading-rd-teams-without-losing-technical-edge.html' | relative_url }}">staying technical while doing it</a>). I like Occam's razor, and I like research that ends up in software people use.</p>
+          <p>Away from that I take <a href="https://www.instagram.com/sceyonara/" target="_blank" rel="noopener">photographs</a>, render scenes in Blender, program for fun and play bass guitar.</p>
         </div>
-      </a>
+      </div>
+    </section>
 
-      <!-- Bilateral Filter Card -->
-      <a href="projects/bilateral-filter/" class="section-card" role="listitem" id="card-bilateral">
-        <img class="card-thumb" src="media/bilateral_teaser.jpg" alt="Bilateral filter explanation" />
-        <div class="card-body">
-          <span class="card-tag">Image Processing</span>
-          <h2 class="card-title">The Bilateral Filter</h2>
-          <p class="card-desc">An interactive guide to edge-preserving smoothing. Visualize how spatial closeness and color similarity combine to filter noise while keeping boundaries sharp.</p>
-          <span class="card-cta">
-            Open demo
-            <i class="fa-solid fa-arrow-right"></i>
-          </span>
-        </div>
-      </a>
+    <section class="block wrap" aria-labelledby="writing-title">
+      <h2 class="block-title" id="writing-title">Recent writing</h2>
+      <p class="block-intro">Notes on research, engineering and leading teams.</p>
+      <ul class="writing">
+        {% for post in site.posts limit: 4 %}
+        <li>
+          <a href="{{ post.url | relative_url }}">
+            <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %d, %Y" }}</time>
+            <span><strong>{{ post.title }}</strong><span>{{ post.description }}</span></span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+      <a href="{{ '/articles.html' | relative_url }}">All {{ site.posts.size }} articles</a>
+    </section>
 
-      <!-- Normal Estimation Card -->
-      <a href="projects/normal-estimation/" class="section-card" role="listitem" id="card-normals">
-        <img class="card-thumb" src="media/normals_teaser.jpg" alt="Point cloud normal estimation explanation" />
-        <div class="card-body">
-          <span class="card-tag">Geometry Processing</span>
-          <h2 class="card-title">Point Cloud Normal Estimation</h2>
-          <p class="card-desc">An interactive guide to normal estimation on point clouds. Visualize neighborhood graph computation, covariance PCA ellipse mapping, and orientation propagation via Minimum Spanning Trees.</p>
-          <span class="card-cta">
-            Open demo
-            <i class="fa-solid fa-arrow-right"></i>
-          </span>
-        </div>
-      </a>
-    </div>
-
-    <!-- ── Articles ── -->
-    <p class="section-label" id="articles-section">Articles</p>
-    
-    <div class="articles-grid">
-      {% for post in site.posts limit: 4 %}
-      <a href="{{ post.url | relative_url }}" class="section-card">
-        <div class="card-body">
-          <span class="card-tag">Article</span>
-          <h3 class="card-title">{{ post.title }}</h3>
-          <div class="card-meta">
-            <i class="fa-regular fa-calendar" style="font-size:0.82rem;"></i>
-            {{ post.date | date: "%b %d, %Y" }}
-            <span>&middot;</span>
-            <i class="fa-regular fa-clock" style="font-size:0.82rem;"></i>
-            {% assign words = post.content | strip_html | number_of_words %}
-            {% assign read_time = words | divided_by: 200 | at_least: 1 %}
-            {{ read_time }} min read
-          </div>
-          <p class="card-desc">{{ post.description }}</p>
-          {% if post.highlights %}
-          <div class="card-highlights">
-            {% for highlight in post.highlights %}
-            <span class="highlight-pill">{{ highlight }}</span>
-            {% endfor %}
-          </div>
-          {% endif %}
-          <span class="card-cta">
-            Read article
-            <i class="fa-solid fa-arrow-right"></i>
-          </span>
-        </div>
-      </a>
-      {% endfor %}
-    </div>
-
-    {% if site.posts.size > 4 %}
-    <a href="articles.html" class="hero-link" style="align-self: center; margin-top: 2rem; padding: 0.5rem 1.25rem;">
-      See all articles ({{ site.posts.size }}) →
-    </a>
-    {% endif %}
-
-    <!-- ── Contact ── -->
-    <p class="section-label" id="contact-section">Contact</p>
-    <p class="hero-tagline" style="text-align:center;">
-      Stuck on a vision or 3D geometry problem, or simply want to compare notes?
-      <a href="mailto:arnaud.bletterer@gmail.com" style="color:var(--primary);">Write to me</a>.
-    </p>
-
-    <!-- ── Footer ── -->
-    {% include footer.html %}
-
+    <section class="block wrap contact" id="contact" aria-labelledby="contact-title">
+      <h2 class="block-title" id="contact-title">Compare notes</h2>
+      <p>If a point cloud is misbehaving, or you think one of these articles gets something wrong, I would enjoy hearing about it.
+        <a href="mailto:arnaud.bletterer@gmail.com">Write to me</a>.</p>
+      <p class="contact-links">
+        <a href="https://www.linkedin.com/in/arnaud-bletterer-5635b671/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://scholar.google.com/citations?user=fEbApYQAAAAJ" target="_blank" rel="noopener">Scholar</a>
+        <a href="https://github.com/arnaudbletterer" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://twitter.com/abletterer" target="_blank" rel="noopener">X (Twitter)</a>
+        <a href="https://ko-fi.com/abletterer" target="_blank" rel="noopener">Ko-fi</a>
+      </p>
+    </section>
   </main>
 
+  {% include footer.html %}
+
+  <script defer src="{{ '/media/hero-cloud.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   <script>
 
     document.getElementById('theme-toggle').addEventListener('click', () => {
