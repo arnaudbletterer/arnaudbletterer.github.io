@@ -6,7 +6,7 @@ real_world_context:
   badge: "Autonomous Vehicles & 3D LiDAR Perception"
   icon: "fa-solid fa-car"
   title: "Why this matters in daily life"
-  summary: "Self-driving cars shoot millions of laser dots every second to map their surroundings. But raw laser scans are just isolated dots floating in space. How does the car know which way the road tilts, where a wall stands, or what is solid obstacle versus open sky? This is the surface normal problem."
+  summary: "Self-driving cars shoot millions of laser dots every second to map their surroundings. But raw laser scans are just isolated dots floating in space. How does the car know which way the road tilts, where a wall stands, or what is a solid obstacle, and what is open sky? This is the surface normal problem."
 custom_scripts:
   - "https://d3js.org/d3.v4.min.js"
   - "main.js"

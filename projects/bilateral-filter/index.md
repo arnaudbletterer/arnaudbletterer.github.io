@@ -11,6 +11,7 @@ real_world_context:
 custom_scripts:
   - "main.js"
 lede: "Remove the noise from an image without blurring its edges."
+further: 'I built this demo. <a href="/#work">See more of my work</a>.'
 next_demo:
   url: "/projects/partial-voronoi/"
   title: "Partial Voronoi Diagrams"
