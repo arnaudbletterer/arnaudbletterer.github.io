@@ -62,6 +62,7 @@ jobs:
           git clone --depth 1 --branch "$NIMBLEDECK_REF" https://github.com/arnaudbletterer/nimbledeck.git ../nimbledeck
           npm ci --prefix ../nimbledeck
           npm ci --prefix deck
+          python tools/deck_sync.py
           npm run build --prefix deck
           cp -R deck/dist _site/resume-deck
       - name: Upload artifact
