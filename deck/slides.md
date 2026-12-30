@@ -26,7 +26,7 @@ class: ab-stage
 <li><b>12 years</b>bridging exploration and industrialization</li>
 <li><b>Team of up to 7</b>researchers led and mentored at once</li>
 <li><b>PhD</b>in Automatic, Signal and Image Processing, 2018</li>
-<li><b>Daily clinical use</b>of an industrialized 3D reconstruction</li>
+<li><b>Clinical studies</b>using an industrialized 3D reconstruction</li>
 </ul>
 </div>
 
@@ -83,7 +83,7 @@ layout: full
 <div class="page">
 <header><div class="title">Employment</div></header>
 <main>
-<section class="role"><div class="role-head"><b>Research Engineer</b><span class="when">December 2018 - March 2023</span></div><p class="org">QuantifiCare</p><ul><li>Developed, validated and industrialized fully autonomous 3D reconstruction of human body parts for daily clinical use, robust to camera decalibration and acquisition errors, with fewer constraints on users.</li><li>Exchanged regularly with development teams to integrate innovative methods and ensure seamless coherence with final software deliverables.</li></ul></section><section class="role"><div class="role-head"><b>Ph.D Student</b><span class="when">October 2014 - December 2018</span></div><p class="org">I3S Laboratory / Cintoo</p><ul><li>Researched and developed novel algorithms for the compression and out-of-core resampling of massive terrestrial LiDAR point clouds.</li><li>Author of the thesis: <a href="https://theses.hal.science/tel-02099777" target="_blank">A graph-based approach for modeling and processing gigantic point clouds from terrestrial LiDAR acquisitions</a>.</li></ul></section>
+<section class="role"><div class="role-head"><b>Research Engineer</b><span class="when">December 2018 - March 2023</span></div><p class="org">QuantifiCare</p><ul><li>Developed, validated and industrialized automated 3D reconstruction of human body parts for use in clinical studies, robust to camera decalibration and acquisition errors, with fewer constraints on users.</li><li>Exchanged regularly with development teams to integrate innovative methods and ensure seamless coherence with final software deliverables.</li></ul></section><section class="role"><div class="role-head"><b>Ph.D Student</b><span class="when">October 2014 - December 2018</span></div><p class="org">I3S Laboratory / Cintoo</p><ul><li>Researched and developed novel algorithms for the compression and out-of-core resampling of massive terrestrial LiDAR point clouds.</li><li>Author of the thesis: <a href="https://theses.hal.science/tel-02099777" target="_blank">A graph-based approach for modeling and processing gigantic point clouds from terrestrial LiDAR acquisitions</a>.</li></ul></section>
 </main>
 </div>
 
