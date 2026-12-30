@@ -71,7 +71,7 @@ description: "Articles on computer graphics, 3D geometry processing, research me
   <p id="result-count" class="meta" role="status"></p>
   <ul class="grid" id="articles-list">
     {% for post in site.posts %}
-    <li data-text="{{ post.title | append: ' ' | append: post.description | append: ' ' | append: post.highlights | downcase | escape }}" data-topics="{% for h in post.highlights %}{{ h | split: ' ' | last | downcase }} {% endfor %}">
+    <li data-topic="{{ post.highlights.first | split: ' ' | last | downcase }}" data-text="{{ post.title | append: ' ' | append: post.description | append: ' ' | append: post.highlights | downcase | escape }}" data-topics="{% for h in post.highlights %}{{ h | split: ' ' | last | downcase }} {% endfor %}">
       {% include post_cover.html post=post %}
       <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
       <p>{{ post.subtitle | default: post.description }}</p>

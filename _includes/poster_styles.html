@@ -87,26 +87,50 @@
 
   /* ── Articles list ── */
   html main > .wrap { width: auto; padding-inline: var(--gutter); }
-  html .list-head { padding-top: 1rem; }
-  html .list-head h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; margin: 0 0 0.25rem; }
-  html .list-head p { margin: 0; color: var(--text-muted); }
+  html .list-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.5rem 2rem; padding-top: 1rem; }
+  html .list-head h1 { font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 700; line-height: 0.95; letter-spacing: -0.04em; margin: 0; }
+  html .list-head p { margin: 0; color: var(--text-muted); font-size: 1.1rem; }
   html .toolbar { padding-block: 1.25rem 0.75rem; }
-  html .picks-line { margin: 0 0 1rem; color: var(--text-muted); }
+  html .picks-line { margin: 0 0 1.25rem; color: var(--text-muted); }
   html .picks-line a { color: var(--primary); margin-left: 0.75rem; }
-  html ul.grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 30rem), 1fr)); gap: 0 2.5rem; }
+
+  /* Every tile is a small poster: the drawing melts into the tile colour. */
+  html ul.grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
   html ul.grid > li:not([hidden]) {
-    display: grid;
-    grid-template-columns: 9rem minmax(0, 1fr);
-    grid-template-rows: auto auto 1fr;
-    column-gap: 1.25rem;
-    align-content: start;
-    border-top: 2px solid var(--rule);
-    padding-block: 1rem;
+    --tile: color-mix(in srgb, var(--topic, #60a5fa) 9%, #101a33);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0 0 1.1rem;
+    border: 0;
+    border-bottom: 4px solid var(--topic, var(--primary));
+    border-radius: 0;
+    overflow: hidden;
+    background: var(--tile);
+    color: #eef3ff;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
-  html ul.grid > li > .cover { grid-area: 1 / 1 / -1 / 2; align-self: start; border-radius: 0; }
-  html ul.grid > li > h3 { grid-area: 1 / 2; margin: 0 0 0.25rem; font-size: 1.25rem; line-height: 1.25; }
-  html ul.grid > li > p { grid-area: 2 / 2; margin: 0 0 0.25rem; font-size: 0.95rem; -webkit-line-clamp: 2; }
-  html ul.grid > li > .meta { grid-area: 3 / 2; align-self: end; font-size: 0.85rem; }
+  html ul.grid > li:first-child:not([hidden]) { grid-column: span 2; }
+  html ul.grid > li > .cover { flex: none; width: 100%; aspect-ratio: 4 / 3; margin: 0; border-radius: 0; background: var(--tile); }
+  html ul.grid > li:first-child > .cover { aspect-ratio: 8 / 3; }
+  html ul.grid > li > .cover img { mix-blend-mode: lighten; transition: transform 0.4s ease; }
+  html ul.grid > li > h3 { margin: 0; padding-inline: 1.1rem; font-size: clamp(1.15rem, 1.5vw, 1.4rem); font-weight: 700; line-height: 1.18; letter-spacing: -0.02em; }
+  html ul.grid > li:first-child > h3 { font-size: clamp(1.6rem, 2.6vw, 2.4rem); }
+  html ul.grid > li > h3 a { color: #eef3ff; }
+  html ul.grid > li > p { display: none; margin: 0; padding-inline: 1.1rem; color: #a7b4cc; }
+  html ul.grid > li:first-child > p { display: block; }
+  html ul.grid > li > .meta { margin-top: auto; padding-inline: 1.1rem; font-size: 0.85rem; color: #a7b4cc; }
+  html ul.grid > li .topic { color: #cdd8ee; }
+  html ul.grid > li:hover, html ul.grid > li:focus-within { transform: translateY(-4px); box-shadow: 0 14px 40px -12px var(--topic, #60a5fa); }
+  html ul.grid > li:hover > .cover img, html ul.grid > li:focus-within > .cover img { transform: scale(1.06); }
+  @media (max-width: 1100px) {
+    html ul.grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html ul.grid > li, html ul.grid > li > .cover img { transition: none; }
+    html ul.grid > li:hover, html ul.grid > li:focus-within, html ul.grid > li:hover > .cover img, html ul.grid > li:focus-within > .cover img { transform: none; }
+  }
   html .section-title, html .end h2 { font-size: clamp(2rem, 4.5vw, 3.5rem); }
 
   /* ── Home ── */
@@ -174,9 +198,13 @@
 
     html .toolbar .chips { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: 0.25rem; }
     html .toolbar .chips button { flex: none; }
-    html ul.grid > li:not([hidden]) { grid-template-columns: 6rem minmax(0, 1fr); column-gap: 0.9rem; }
-    html ul.grid > li > h3 { font-size: 1.1rem; }
-    html ul.grid > li > p { display: none; }
+    html ul.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+    html ul.grid > li:not([hidden]) { gap: 0.5rem; padding-bottom: 0.75rem; }
+    html ul.grid > li:first-child > .cover { aspect-ratio: 4 / 3; }
+    html ul.grid > li > h3 { padding-inline: 0.65rem; font-size: 0.98rem; overflow-wrap: anywhere; hyphens: auto; }
+    html ul.grid > li:first-child > h3 { font-size: 1.5rem; }
+    html ul.grid > li > p, html ul.grid > li > .meta { padding-inline: 0.65rem; }
+    html ul.grid > li > .meta { font-size: 0.75rem; flex-wrap: wrap; }
   }
   @media (max-width: 600px) {
     html .article-next .next-card { grid-template-columns: minmax(0, 1fr); }
