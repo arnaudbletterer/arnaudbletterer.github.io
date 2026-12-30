@@ -79,7 +79,7 @@ steps:
 
   - title: "2. Principal Component Analysis (PCA)"
     tab: "Direction"
-    caption: "Each dot can find the surface direction, but not which side is out, so the arrows disagree."
+    caption: "Each dot can find the surface direction, but not which side is out: blue arrows point outward, orange ones the wrong way."
     intuitive_title: "2. Balancing a Flat Coin"
     description: >
       For each point $\mathbf{p}_i$, we analyze the spatial layout of its neighborhood $\mathcal{N}(\mathbf{p}_i)$ by computing the symmetric covariance matrix $\htmlClass{math-term-ci math-color-1}{\mathbf{C}_i}$ relative to the neighborhood's centroid $\htmlClass{math-term-centroid math-color-2}{\bar{\mathbf{p}}_i}$:
@@ -94,13 +94,13 @@ steps:
 
       However, mathematics has a blind spot: the math only knows the coin's orientation, not which side is up or down. Half of your arrows might point out into the sky, while the other half mistakenly point down into the ground!
     instruction: 'Move over points. The colored ellipse shows the local covariance PCA distribution, and the line shows the estimated normal. Notice that the normal direction ($\pm\mathbf{n}$) is mathematically ambiguous.'
-    intuitive_instruction: "Move your pointer or finger over points along the wave. The colored oval shows how the neighbor cluster spreads, and the line shows the estimated tilt. Notice how arrows on adjacent points often point in opposite directions!"
+    intuitive_instruction: "Move your pointer or finger over points along the outline. The colored oval shows how the neighbor cluster spreads, and the line shows the estimated tilt. Notice how arrows on adjacent points often point in opposite directions!"
     takeaway: "Standard PCA only gives a normal *line*, not a *vector*. Normals estimated independently at each point are randomly oriented inward or outward."
     intuitive_takeaway: "Independent estimates only give you a tilt line, not a definitive outward arrow. Raw 3D scans start with a chaotic mix of inward and outward pointing vectors."
 
   - title: "3. Minimum Spanning Tree (MST) Orientation Propagation"
     tab: "Agree"
-    caption: "Press Make the arrows agree: each dot copies its neighbour until all arrows point the same way."
+    caption: "Press Make the arrows agree: each dot copies its neighbour until every orange arrow has flipped to blue."
     intuitive_title: "3. The Stadium Wave"
     description: >
       To align all normals consistently, we construct a Riemannian graph connecting adjacent neighbors. We weight each edge $\{i, j\}$ by the alignment of their tangent plane normals:
@@ -139,7 +139,8 @@ steps:
   <div class="field" id="group-slider-noise"><label for="slider-noise">Point noise</label><input type="range" id="slider-noise" min="0" max="20" value="8"><span class="val" id="val-noise">Medium</span></div>
   <div class="field">
     <select id="shape-select" aria-label="Shape">
-      <option value="sinusoid">Wavy Sine Surface</option>
+      <option value="blob">Closed Shape</option>
+          <option value="sinusoid">Wavy Sine Surface</option>
       <option value="circle">Closed Circle (Loop)</option>
       <option value="corner">Sharp 90° Corner</option>
     </select>

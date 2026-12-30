@@ -102,8 +102,8 @@ steps:
       Imagine trying to paint a wall with a massive paint roller. Standard blur acts just like that roller: it mixes every nearby pixel together indiscriminately to wipe out grainy sensor noise.
 
       The problem? The roller does not know where the wall ends and the window frame begins. As a result, sharp silhouettes, text, and edges get completely smeared into a muddy haze.
-    instruction: "Move your pointer or finger over the noisy step-edge image in the canvas. Observe the circular shape of the spatial kernel weight in the kernel image."
-    intuitive_instruction: "Move your pointer or finger across the noisy line in the noisy input image. Look at the kernel image: the blur circle is a simple round spot that treats every neighbor equally, blindly crossing the border."
+    instruction: "Move your pointer or finger over the noisy landscape. Observe the circular shape of the spatial kernel weight in the kernel image."
+    intuitive_instruction: "Move your pointer or finger across a mountain ridge in the noisy input image. Look at the kernel image: the blur circle is a simple round spot that treats every neighbor equally, blindly crossing the border."
     takeaway: "Standard spatial filtering is **intensity-blind**. It treats all pixels in the neighborhood equally, regardless of whether they cross boundaries/edges."
     intuitive_takeaway: "Blurring pixels by spatial distance alone is **color-blind**. It removes noise, but at the costly expense of destroying all crisp outlines."
 
@@ -121,8 +121,8 @@ steps:
       To protect our outlines, we need a bouncer at the door. Instead of blindly blending with every nearby pixel, the algorithm asks: *'Do you actually look like me?'*
 
       If a neighbor has a radically different brightness or color (like the dark side of a sharp shadow), the bouncer rejects it. Its influence drops to zero, stopping the blur dead in its tracks at the border.
-    instruction: "Move your pointer or finger across the boundary line. Notice how the range kernel weight dynamically splits, excluding pixels on the opposite color side."
-    intuitive_instruction: "Move your pointer or finger directly over the boundary line. Look at the kernel image: every pixel that looks like the one under your pointer lights up, however far away, and the other side of the edge stays dark. The filter refuses to invite pixels from the other side of the fence."
+    instruction: "Move your pointer or finger across a mountain ridge. Notice how the range kernel weight dynamically splits, excluding pixels on the opposite color side."
+    intuitive_instruction: "Move your pointer or finger directly over a mountain ridge. Look at the kernel image: every pixel that looks like the one under your pointer lights up, however far away, and the other side of the edge stays dark. The filter refuses to invite pixels from the other side of the fence."
     takeaway: "The range kernel is **spatially blind**. It only cares about color similarity. Combined with the spatial kernel, it allows local edge preservation."
     intuitive_takeaway: "This check is **distance-blind** and focuses solely on color agreement. By ignoring neighbors that look too different, it respects natural object boundaries."
 
@@ -142,8 +142,8 @@ steps:
       2. *'Do you share a similar color to me?'* (Color tolerance)
 
       Pixels only blend if they pass **both** tests. Flat areas (like cheeks or skies) become silky smooth, while sharp boundaries (like eyelashes or building edges) stay razor-sharp.
-    instruction: "Adjust the sliders to control spatial reach ($\\sigma_s$) and edge sensitivity ($\\sigma_r$). Watch the noisy image become smooth while the boundary stays razor-sharp."
-    intuitive_instruction: "Look at the 'Filtered output' image and the graph. Adjust the **Spatial Size** and **Color Similarity Tolerance** sliders. Notice how the rough red line on the graph flattens out while the vertical step remains intact!"
+    instruction: "Adjust the sliders to control spatial reach ($\\sigma_s$) and edge sensitivity ($\\sigma_r$). Watch the noisy image become smooth while the ridge lines stay razor-sharp."
+    intuitive_instruction: "Look at the 'Filtered output' image and the graph. Adjust the **Spatial size** and **Colour tolerance** sliders. Notice how the rough red line on the graph flattens out while the sharp jumps at the edges stay intact!"
     takeaway: "By decoupling spatial proximity and color similarity, the bilateral filter achieves edge-preserving smoothing, making it ideal for denoising medical scans or skin tones."
     intuitive_takeaway: "By filtering texture while respecting edges, this technique revolutionized computational photography, medical imaging (MRI/CT scans), and real-time video games."
 ---
@@ -205,6 +205,7 @@ steps:
   <div class="field" id="group-slider-r"><label for="slider-sigma-r">Colour tolerance ($\sigma_r$)</label><input type="range" id="slider-sigma-r" min="10" max="100" value="30"><span class="val" id="val-sigma-r">30</span></div>
   <div class="field">
     <select id="preset-select" aria-label="Image" onchange="onPresetChange(this.value)">
+      <option value="landscape">Sunset Landscape</option>
       <option value="edge">Synthetic Step-Edge</option>
       <option value="face">3D-Shaded Sphere</option>
       <option value="circles">Mathematical Ripple Grid</option>

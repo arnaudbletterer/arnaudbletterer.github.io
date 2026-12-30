@@ -3,7 +3,7 @@ let activeFilterStep = 1;
 let sigmaS = 6;
 let sigmaR = 30;
 let hasNoise = true;
-let currentPreset = 'edge'; // 'edge', 'face', 'circles'
+let currentPreset = 'landscape'; // 'landscape', 'edge', 'face', 'circles'
 
 const width = 150;
 const height = 125;
@@ -26,12 +26,37 @@ let filteredPixels = new Uint8ClampedArray(width * height * 4);
 
 // Mouse probe position
 let mouseX = width / 2;
-let mouseY = height / 2;
+let mouseY = height * 0.32;
 let isHovering = false;
 
 // Generate images based on active preset (now in full color RGB)
 function generatePresetImage() {
-  if (currentPreset === 'edge') {
+  if (currentPreset === 'landscape') {
+    // A sunset landscape: flat colour areas separated by sharp edges
+    const ridges = [ // [base, height, frequency, phase, colour], as fractions of the canvas
+      [0.60, 0.19, 8.5, 0.4, [120, 80, 170]],
+      [0.72, 0.13, 12.5, 2.2, [52, 70, 150]],
+      [0.86, 0.11, 7.0, 4.0, [14, 26, 62]]
+    ];
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        const idx = (y * width + x) * 4;
+        const u = x / width, v = y / height;
+        let rgb = [28 + 227 * v, 42 + 108 * v, 92 - 2 * v];
+        if (Math.hypot(x - 0.68 * width, y - 0.30 * height) < 0.15 * height) rgb = [255, 224, 130];
+        for (const [base, amp, f, phase, colour] of ridges) {
+          if (v > base - amp * Math.abs(Math.sin(u * f + phase))) rgb = colour;
+        }
+        for (let c = 0; c < 3; c++) {
+          cleanPixels[idx + c] = rgb[c];
+          const noise = (Math.random() + Math.random() + Math.random() - 1.5) * 45;
+          noisyPixels[idx + c] = Math.max(0, Math.min(255, rgb[c] + noise));
+        }
+        cleanPixels[idx + 3] = 255;
+        noisyPixels[idx + 3] = 255;
+      }
+    }
+  } else if (currentPreset === 'edge') {
     // 1. Synthetic Step-Edge: Orange/Coral on left, Teal/Cyan on right
     for (let y = 0; y < height; y++) {
       for (let x = 0; x < width; x++) {
@@ -518,7 +543,7 @@ function drawIntensityProfile() {
 
 function resetAll() {
   mouseX = width / 2;
-  mouseY = height / 2;
+  mouseY = height * 0.32;
   
   // Reset slider state parameters
   sigmaS = 6;
@@ -537,8 +562,8 @@ function resetAll() {
   if (valR) valR.innerText = 30;
   
   if (presetSelect) {
-    presetSelect.value = 'edge';
-    currentPreset = 'edge';
+    presetSelect.value = 'landscape';
+    currentPreset = 'landscape';
     generatePresetImage();
   } else {
     applyBilateralFilter();

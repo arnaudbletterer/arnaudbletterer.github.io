@@ -3,7 +3,7 @@
 let activeStep = 1;
 let searchRadius = 45;
 let noiseLevel = 8;
-let currentShape = 'sinusoid'; // 'sinusoid', 'circle', 'corner'
+let currentShape = 'blob'; // 'blob', 'sinusoid', 'circle', 'corner'
 
 let rawPoints = []; // Base coordinates [ {id, baseX, baseY, x, y, nx, ny, ...} ]
 
@@ -62,7 +62,26 @@ function generateShapePoints() {
   rawPoints = [];
   let id = 0;
   
-  if (currentShape === 'sinusoid') {
+  if (currentShape === 'blob') {
+    // Smooth closed outline, evenly spaced along its length
+    const outline = [];
+    for (let i = 0; i <= 720; i++) {
+      const t = (i * Math.PI) / 360;
+      const r = 135 * (1 + 0.17 * Math.cos(3 * t + 0.6) + 0.07 * Math.sin(2 * t));
+      outline.push([300 + 1.3 * r * Math.cos(t), 250 + r * Math.sin(t)]);
+    }
+    const length = [0];
+    for (let i = 1; i < outline.length; i++) {
+      length.push(length[i - 1] + Math.hypot(outline[i][0] - outline[i - 1][0], outline[i][1] - outline[i - 1][1]));
+    }
+    const N = 60;
+    let j = 0;
+    for (let i = 0; i < N; i++) {
+      while (length[j] < (i * length[length.length - 1]) / N) j++;
+      const [bx, by] = outline[j];
+      rawPoints.push({ id: id++, baseX: bx, baseY: by, x: bx, y: by, nx: 0, ny: -1, tx: 1, ty: 0, lambda0: 0, lambda1: 0, oriented: false, mstParent: null });
+    }
+  } else if (currentShape === 'sinusoid') {
     const N = 40;
     const startX = 60;
     const endX = 540;
@@ -332,11 +351,11 @@ function resetPoints() {
 
 // Restore the default shape and parameters
 function resetDemo() {
-  const defaults = { "shape-select": "sinusoid", "slider-epsilon": 45, "slider-noise": 8 };
+  const defaults = { "shape-select": "blob", "slider-epsilon": 45, "slider-noise": 8 };
   Object.entries(defaults).forEach(([id, value]) => {
     document.getElementById(id).value = value;
   });
-  currentShape = "sinusoid";
+  currentShape = "blob";
   searchRadius = 45;
   noiseLevel = 8;
   document.getElementById("val-epsilon").innerText = "45px";
@@ -430,25 +449,13 @@ function preparePropagationSteps() {
     }
   });
 
-  // Calculate Point Cloud Centroid to align the initial root outward
-  let sumX = 0, sumY = 0;
-  rawPoints.forEach(p => { sumX += p.x; sumY += p.y; });
-  const Gx = sumX / N;
-  const Gy = sumY / N;
-
   const queue = [root];
   visited[root] = true;
-  
-  // Check if root normal points outward (away from centroid)
-  const rootPoint = rawPoints[root];
-  const outX = rootPoint.x - Gx;
-  const outY = rootPoint.y - Gy;
-  const dotRoot = rootPoint.nx * outX + rootPoint.ny * outY;
   
   propagationSteps.push({
     parent: null,
     child: root,
-    shouldFlip: dotRoot < 0
+    shouldFlip: pointsWrongWay(rawPoints[root])
   });
 
   // Loop over BFS queue
@@ -496,6 +503,14 @@ function preparePropagationSteps() {
       }
     }
   }
+}
+
+// The side an arrow should point to: out of a closed shape, up for the wave, away from the inside of the corner
+function pointsWrongWay(p) {
+  if (currentShape === 'sinusoid') return p.ny > 0;
+  if (currentShape === 'corner') return p.nx + p.ny < 0;
+  const gx = d3.mean(rawPoints, q => q.x), gy = d3.mean(rawPoints, q => q.y);
+  return p.nx * (p.x - gx) + p.ny * (p.y - gy) < 0;
 }
 
 // Stop any running propagation animation
@@ -578,10 +593,10 @@ function runMSTPropagation() {
 
 // Main visual drawing system using D3
 function redraw() {
-  // The stage is dark in both themes
   const activeColor = "var(--cell-1)";
-  const normalColor = "#e2e8f0";
-  const edgeColor = "rgba(96, 165, 250, 0.25)";
+  const normalColor = "var(--stage-text)";
+  const edgeColor = "rgba(96, 130, 200, 0.55)";
+  const arrowColor = d => hoveredPoint !== null && d.id === hoveredPoint.id ? "var(--cell-1)" : pointsWrongWay(d) ? "#ff6c0a" : "#1e90ff";
 
   // 1. Draw Neighborhood Edges (Step 1)
   if (activeStep === 1) {
@@ -733,16 +748,8 @@ function redraw() {
       .attr("y1", d => d.y)
       .attr("x2", d => d.x + d.nx * 24)
       .attr("y2", d => d.y + d.ny * 24)
-      .attr("stroke", d => {
-        if (activeStep === 3) {
-          if (d.oriented) return "#00d68f"; // Oriented = green
-          return "var(--cell-6)"; // Unoriented
-        }
-        if (hoveredPoint !== null && d.id === hoveredPoint.id) {
-          return "var(--cell-1)";
-        }
-        return normalColor;
-      })
+      .attr("stroke", d => arrowColor(d))
+      .style("color", d => arrowColor(d)) // the arrow head follows the line
       .attr("stroke-width", d => {
         if (hoveredPoint !== null && d.id === hoveredPoint.id) return 3.2;
         return 1.8;
@@ -771,10 +778,6 @@ function redraw() {
     })
     .attr("fill", d => {
       if (hoveredPoint !== null && d.id === hoveredPoint.id) return "var(--cell-1)";
-      if (activeStep === 3) {
-        if (d.oriented) return "#00d68f"; // Oriented = green
-        return "var(--cell-6)"; // Unoriented
-      }
       return normalColor;
     })
     .attr("stroke", "var(--stage)")
