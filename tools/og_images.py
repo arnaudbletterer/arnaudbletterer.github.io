@@ -7,6 +7,8 @@ Needs `pip install playwright` and an installed Google Chrome.
 
 import base64
 import html
+import math
+import random
 import re
 from pathlib import Path
 
@@ -14,7 +16,9 @@ from playwright.sync_api import sync_playwright
 
 OUT = Path("media/og")
 HOME = "Arnaud Bletterer"
-ROLE = "Research Scientist & Team Leader"
+ROLE = "Expert Research Engineer"
+# The site's cell colours (_includes/theme_tokens.html).
+CELLS = ["#1e90ff", "#ff6a00", "#00d68f", "#b14dff", "#ffd000", "#ff2d75"]
 
 
 def data_uri(path, mime):
@@ -30,6 +34,7 @@ def card_first(front):
 def cards():
     yield "home", HOME
     yield "resume", "Resume"
+    yield "articles", "Articles"
     yield "partial-voronoi", "Partial Voronoi Diagrams"
     yield "bilateral-filter", "The Bilateral Filter"
     yield "normal-estimation", "Point Cloud Normal Estimation"
@@ -43,18 +48,32 @@ def cards():
         yield path.stem[11:], title
 
 
+def cloud():
+    """A point cloud split into colour cells, like the article covers."""
+    rng = random.Random(3)
+    seeds = [(rng.uniform(0, 340), 630 * (i + .5) / len(CELLS)) for i in range(len(CELLS))]
+    dots = []
+    for x in range(8, 340, 17):
+        for y in range(8, 630, 17):
+            px, py = x + rng.uniform(-5, 5), y + rng.uniform(-5, 5)
+            near = min(range(len(seeds)), key=lambda i: math.dist((px, py), seeds[i]))
+            dots.append(f'<circle cx="{px:.0f}" cy="{py:.0f}" r="4.5" fill="{CELLS[near]}"/>')
+    return f'<svg width="340" height="630">{"".join(dots)}</svg>'
+
+
 def page():
     font = data_uri("media/fonts/Montserrat-ExtraBold.ttf", "font/ttf")
     return f"""<style>
 @font-face {{ font-family: T; src: url({font}); }}
-body {{ margin: 0; width: 1200px; height: 630px; display: flex; font-family: T; background: #fff; }}
-#box {{ width: 860px; height: 630px; box-sizing: border-box; padding: 48px 36px 40px 64px; background: rgb(0, 65, 170); color: #fff; display: flex; flex-direction: column; }}
+body {{ margin: 0; width: 1200px; height: 630px; display: flex; font-family: T; background: #0a1020; }}
+#box {{ width: 860px; height: 630px; box-sizing: border-box; padding: 48px 36px 40px 64px; color: #fff; display: flex; flex-direction: column; }}
 #title {{ flex: 1; min-height: 0; display: flex; align-items: center; }}
 footer {{ border-top: 2px solid rgba(255, 255, 255, .4); padding-top: 22px; font-size: 34px; }}
 h1 {{ margin: 0; width: 100%; line-height: 1.12; letter-spacing: -1px; text-wrap: balance; }}
-#side {{ width: 340px; display: flex; align-items: center; justify-content: center; }}
-img {{ width: 280px; height: 280px; border-radius: 50%; object-fit: cover; }}
-</style><div id="box"><div id="title"><h1></h1></div><footer></footer></div><div id="side"><img src="{data_uri('profile.jpg', 'image/jpeg')}"></div>"""
+#side {{ position: relative; width: 340px; display: flex; align-items: center; justify-content: center; }}
+svg {{ position: absolute; inset: 0; }}
+img {{ position: relative; width: 270px; height: 270px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 16px #0a1020, 0 0 0 20px #fff; }}
+</style><div id="box"><div id="title"><h1></h1></div><footer></footer></div><div id="side">{cloud()}<img src="{data_uri('profile.jpg', 'image/jpeg')}"></div>"""
 
 
 # Largest size at which the title fits the blue panel without breaking a word.
