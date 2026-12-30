@@ -699,8 +699,6 @@
     .next-card:hover .article-next-title { color: var(--primary); }
     .article-next-desc { font-size: 0.85rem; line-height: 1.5; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     @media (max-width: 560px) { .next-card { grid-template-columns: 96px 1fr; gap: 0.75rem; } .article-next-desc { display: none; } }
-    .article-next-contact { margin: 1.25rem 0 0; }
-    .article-next-contact a { color: var(--primary); font-weight: 600; }
 
     .article-share-section {
       display: flex;
@@ -986,7 +984,8 @@
       background: none; border: 0; border-top: 1px solid var(--border);
       border-radius: 0; box-shadow: none; padding: 1.75rem 0;
     }
-    .article-next { border-top: 0; padding-top: 0; }
+    .article-next { margin-top: 2.5rem; padding-bottom: 0; border-top-width: 3px; }
+    .article-end-divider + .article-share-section { border-top: 0; padding-top: 0; }
     .author-avatar-ring { background: none; box-shadow: none; padding: 0; }
     .author-card-avatar { border: 1px solid var(--border); }
     .author-card-role {
@@ -1078,32 +1077,6 @@
 
     {% if page.date or page.url == '/articles.html' %}
     <div class="article-end-divider" aria-hidden="true"></div>
-    {% endif %}
-
-    {% if page.date %}
-    <!-- ── Related reading and contact ──────────────────────────────────── -->
-    {% assign related_url = site.data.related[page.slug] %}
-    {% assign related = site.posts | where: "url", related_url | first %}
-    {% unless related %}{% assign related = site.pages | where: "url", related_url | first %}{% endunless %}
-    <aside class="article-next" aria-label="Related reading">
-      {% if related %}
-      {% if related.date %}
-        {% assign thumb = '/media/covers/' | append: related.slug | append: '.svg' %}
-      {% elsif related.url contains 'voronoi' %}{% assign thumb = '/media/voronoi_teaser.png' %}
-      {% elsif related.url contains 'bilateral' %}{% assign thumb = '/media/bilateral_teaser.jpg' %}
-      {% else %}{% assign thumb = '/media/normals_teaser.jpg' %}{% endif %}
-      <p class="article-next-label">{% if related.date %}Read next: another article{% else %}Play with it: interactive demo{% endif %}</p>
-      <a class="next-card" href="{{ related.url | relative_url }}">
-        <img src="{{ thumb | relative_url }}" width="160" height="120" alt="" loading="lazy"{% unless related.date %} class="is-demo"{% endunless %}>
-        <span class="next-text">
-          <span class="article-next-title">{{ related.title | remove: "Didactic Guide: " }}</span>
-          {% if related.description %}<span class="article-next-desc">{{ related.description }}</span>{% endif %}
-        </span>
-      </a>
-      {% endif %}
-      <p class="article-next-contact">Agree, or think I got it wrong?
-        <a href="mailto:arnaud.bletterer@gmail.com?subject={{ page.title | url_encode | replace: '+', '%20' }}">Write to me</a>.</p>
-    </aside>
     {% endif %}
 
     {% if page.date %}
@@ -1212,6 +1185,30 @@ Read the full article by Arnaud Bletterer:
         </div>
       </div>
     </div>
+    {% endif %}
+
+    {% if page.date %}
+    <!-- ── Elsewhere on the site: after everything about this article ──────────────────────────────────── -->
+    {% assign related_url = site.data.related[page.slug] %}
+    {% assign related = site.posts | where: "url", related_url | first %}
+    {% unless related %}{% assign related = site.pages | where: "url", related_url | first %}{% endunless %}
+    <aside class="article-next" aria-label="Related reading">
+      {% if related %}
+      {% if related.date %}
+        {% assign thumb = '/media/covers/' | append: related.slug | append: '.svg' %}
+      {% elsif related.url contains 'voronoi' %}{% assign thumb = '/media/voronoi_teaser.png' %}
+      {% elsif related.url contains 'bilateral' %}{% assign thumb = '/media/bilateral_teaser.jpg' %}
+      {% else %}{% assign thumb = '/media/normals_teaser.jpg' %}{% endif %}
+      <p class="article-next-label">{% if related.date %}Read next: another article{% else %}Play with it: interactive demo{% endif %}</p>
+      <a class="next-card" href="{{ related.url | relative_url }}">
+        <img src="{{ thumb | relative_url }}" width="160" height="120" alt="" loading="lazy"{% unless related.date %} class="is-demo"{% endunless %}>
+        <span class="next-text">
+          <span class="article-next-title">{{ related.title | remove: "Didactic Guide: " }}</span>
+          {% if related.description %}<span class="article-next-desc">{{ related.description }}</span>{% endif %}
+        </span>
+      </a>
+      {% endif %}
+    </aside>
     {% endif %}
 
     {% include footer.html %}
