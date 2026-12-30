@@ -148,6 +148,10 @@ steps:
 ---
 
 <p id="stage-caption" aria-live="polite"></p>
+<div class="stage-actions compare" role="group" aria-label="Compare filters">
+  <button type="button" class="btn" id="btn-blur" onclick="setStep(1)">Plain blur</button>
+  <button type="button" class="btn" id="btn-bilateral" onclick="setStep(3)">Bilateral filter</button>
+</div>
 <div class="canvas-wrap wide">
 <div class="bilateral-canvases-grid">
     <div id="col-canvas-input" class="bilateral-col">
@@ -193,10 +197,6 @@ steps:
       </div>
       <canvas id="canvas-profile" role="img" aria-label="Intensity profile along the probe row"></canvas>
     </div>
-</div>
-<div class="stage-actions compare" role="group" aria-label="Compare filters">
-  <button type="button" class="btn" id="btn-blur" onclick="setStep(1)">Plain blur</button>
-  <button type="button" class="btn" id="btn-bilateral" onclick="setStep(3)">Bilateral filter</button>
 </div>
 </div>
 <div class="control-bar">
