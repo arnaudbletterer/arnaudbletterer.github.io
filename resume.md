@@ -29,7 +29,7 @@ My core philosophy is that **research and development** must remain directly ali
 
 <h2 id="employment"><i class="fa-solid fa-briefcase"></i> Employment</h2>
 
-<div class="cv-item-card" markdown="1">
+<div class="cv-item-card" id="job-1" markdown="1">
 
 `Since July 2026`
 **Expert Research Engineer** at [Quartier Latin](https://qlatin.com){:target="_blank"}
@@ -39,7 +39,7 @@ My core philosophy is that **research and development** must remain directly ali
 
 </div>
 
-<div class="cv-item-card" markdown="1">
+<div class="cv-item-card" id="job-2" markdown="1">
 
 `March 2023 - June 2026`
 **Research Team Leader** & **Research Engineer** at [Quartier Latin](https://qlatin.com){:target="_blank"} *(Since Jan 2026, spin-off)* & [QuantifiCare](https://quantificare.com){:target="_blank"} *(Mar 2023 - Dec 2025)*
@@ -50,7 +50,7 @@ My core philosophy is that **research and development** must remain directly ali
 
 </div>
 
-<div class="cv-item-card" markdown="1">
+<div class="cv-item-card" id="job-3" markdown="1">
 
 `December 2018 - March 2023`
 **Research Engineer** at [QuantifiCare](https://quantificare.com){:target="_blank"}
@@ -61,7 +61,7 @@ My core philosophy is that **research and development** must remain directly ali
 
 </div>
 
-<div class="cv-item-card" markdown="1">
+<div class="cv-item-card" id="job-4" markdown="1">
 
 `October 2014 - December 2018`
 **Ph.D Student** at [I3S Laboratory](https://www.i3s.unice.fr/en/){:target="_blank"} / [Cintoo](https://www.cintoo.com){:target="_blank"}

@@ -1,124 +1,137 @@
 ---
-layout: page
+layout: list
 title: "All Articles"
-subtitle: "Thoughts on computer graphics, research, and engineering."
-description: "Articles, technical notes, and essays on computer graphics, point cloud processing, industrial R&D principles, and algorithm engineering by Arnaud Bletterer."
+description: "Articles on computer graphics, 3D geometry processing, research methodology and engineering leadership by Arnaud Bletterer."
 ---
-
+{% assign latest = site.posts.first %}
 <style>
-  /* The index uses the home page's width and its hairline writing list. */
-  .article-container { max-width: 1120px; padding-inline: 1.25rem; }
-  .search-wrapper { display: flex; align-items: center; gap: 1.25rem; width: 100%; margin-bottom: 0.5rem; }
-  .search-input {
-    flex: 1; min-width: 0; max-width: 32rem; height: 2.75rem; padding: 0 1rem;
-    font: inherit; font-size: 0.95rem; color: var(--text); background: var(--bg-card);
-    border: 1px solid var(--text-muted); border-radius: 0.5rem;
-  }
-  .article-content .search-wrapper a.rss-btn { font-size: 0.88rem; white-space: nowrap; color: var(--primary); }
-  .start-here { margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
-  .article-content .start-here h2 { margin-top: 0; }
-  .start-here ol { margin: 0; padding-left: 1.25rem; max-width: 40rem; }
-  .start-here li { margin-bottom: 0.75rem; }
-  .start-here li::marker { color: var(--primary); font-family: var(--font-mono); }
-  .start-here a { font-weight: 600; }
-  .start-here p { margin: 0.15rem 0 0; font-size: 0.88rem; color: var(--text-muted); }
-
-  #articles-list { list-style: none; margin: 0; padding: 0; }
-  #articles-list li { margin: 0; border-bottom: 1px solid var(--border); }
-  #articles-list li[hidden] { display: none; }
-  #articles-list a {
-    display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.25rem 1.25rem;
-    padding: 1.1rem 0; margin: 0; background: none; border: 0; border-radius: 0;
-    color: var(--text); font-weight: 400; text-decoration: none; line-height: 1.55;
-  }
-  #articles-list a:hover strong { color: var(--primary); text-decoration: underline; text-underline-offset: 0.2em; }
-  .writing-date, .writing-meta { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); }
-  .writing-body { display: block; min-width: 0; }
-  .writing-body strong { display: block; font-size: 1.05rem; line-height: 1.4; }
-  .writing-desc { display: block; margin: 0.2rem 0 0.35rem; font-size: 0.88rem; color: var(--text-muted); max-width: 48rem; }
-  .writing-meta { display: block; font-size: 0.72rem; }
-  @media (max-width: 500px) {
-    #articles-list a { grid-template-columns: 1fr; }
-  }
+  .lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
+  .lead-page h1 { font-size: 1rem; margin: 0; }
+  .lead-page p { margin: 0 0 1.75rem; color: var(--text-muted); }
+  .lead h2 { font-size: clamp(2rem, 4.5vw, 3.1rem); margin: 0.6rem 0 1rem; }
+  .lead h2 a { color: var(--text); text-decoration: none; }
+  .lead h2 a:hover { text-decoration: underline; }
+  .lead-desc { color: var(--text-muted); font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.9rem; color: var(--text-muted); }
+  .button { display: inline-block; margin-top: 1.5rem; padding: 0.75rem 1.4rem; border-radius: 999px; background: var(--primary); color: #0a1020; font-weight: 600; text-decoration: none; }
+  .lead .cover { aspect-ratio: 4 / 3; border: 1px solid var(--border); background: var(--bg-card); --bg-card: #1b2440; }
+  .wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; padding-block: 2rem 1.5rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; }
+  .chips button { font: 500 0.95rem var(--font); padding: 0.5rem 0.95rem; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text); cursor: pointer; }
+  .chips button[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+  .toolbar input { flex: 1 1 14rem; min-width: 0; font: 1rem var(--font); padding: 0.55rem 1rem; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text); }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 2.5rem 1.5rem; }
+  .grid li { position: relative; }
+  .grid li[hidden] { display: none; }
+  .grid h3 { font-family: var(--font-title); font-size: 1.3rem; line-height: 1.3; letter-spacing: -0.015em; margin: 0.6rem 0 0.4rem; }
+  .grid h3 a { color: var(--text); text-decoration: none; }
+  /* The whole card follows the title link. */
+  .grid h3 a::after { content: ""; position: absolute; inset: 0; }
+  .grid li:hover h3 a { text-decoration: underline; text-underline-offset: 0.2em; }
+  .grid .cover { transition: transform 0.2s ease; }
+  .grid li:hover .cover { transform: translateY(-4px); }
+  .grid p { margin: 0 0 0.5rem; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .section-title { font-family: var(--font-title); font-size: 1.6rem; margin: 0 0 1rem; }
+  .picks { padding: 0; margin: 0 0 3rem; list-style: none; border-top: 1px solid var(--border); counter-reset: pick; }
+  .picks a { display: flex; gap: 1rem; padding-block: 0.9rem; border-bottom: 1px solid var(--border); color: var(--text); text-decoration: none; font: 600 1.1rem var(--font-title); }
+  .picks a::before { counter-increment: pick; content: counter(pick); color: var(--primary); }
+  .picks a:hover { color: var(--primary); }
+  .end { margin-top: 4rem; }
+  .end h2 { font-size: 1.6rem; margin: 0 0 1rem; }
+  .end ul { list-style: none; padding: 0; margin: 0 0 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; }
+  .end a { color: var(--primary); }
+  @media (max-width: 760px) { .lead { grid-template-columns: minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { .grid .cover { transition: none; } .grid li:hover .cover { transform: none; } }
 </style>
 
-<section id="start-here" class="start-here no-anchors" aria-labelledby="start-here-title">
-  <h2 id="start-here-title">Start here</h2>
-  <ol>
-    {% assign picks = "the-translation-problem,the-hubris-of-expertise,shrink-the-loop-keep-the-gate" | split: "," %}
-    {% for pick in picks %}
-    {% assign post = site.posts | where_exp: "p", "p.url contains pick" | first %}
-    <li>
-      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-      <p>{{ post.description }}</p>
-    </li>
-    {% endfor %}
-  </ol>
+<section class="stage" aria-label="Latest article">
+  <div class="stage-inner">
+    <div class="lead-page">
+      <h1>{{ page.title }}</h1>
+      <p>Notes on research, engineering and leading teams.</p>
+    </div>
+    <div class="lead">
+      <div>
+        <span class="meta"><span class="topic" data-topic="{{ latest.highlights.first | split: ' ' | last | downcase }}">{{ latest.highlights.first | split: ' ' | last }}</span><span>{{ latest.date | date: "%B %-d, %Y" }}</span><span>{{ latest.content | number_of_words | divided_by: 200 | at_least: 1 }} min read</span></span>
+        <h2><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h2>
+        <p class="lead-desc">{{ latest.subtitle | default: latest.description }}</p>
+        <a class="button" href="{{ latest.url | relative_url }}" tabindex="-1" aria-hidden="true">Read the latest</a>
+      </div>
+      {% include post_cover.html post=latest %}
+    </div>
+  </div>
 </section>
 
-<div class="search-wrapper">
-  <input type="search" id="search-input" class="search-input" aria-label="Search articles" placeholder="Search articles" />
-  <a href="{{ '/feed.xml' | relative_url }}" class="rss-btn" title="Subscribe via RSS Feed" target="_blank" rel="noopener">RSS feed</a>
-</div>
+<div class="wrap">
+  <div class="toolbar">
+    <div class="chips" role="group" aria-label="Filter by topic">
+      <button type="button" data-filter="" aria-pressed="true">All {{ site.posts.size }}</button>
+      {% assign names = "Methodology,Leadership,Engineering,Philosophy,Strategy,Architecture" | split: "," %}
+      {% for name in names %}
+      <button type="button" class="topic" data-filter="{{ name | downcase }}" data-topic="{{ name | downcase }}" aria-pressed="false">{{ name }}</button>
+      {% endfor %}
+    </div>
+    <input type="search" id="search-input" placeholder="Search articles" aria-label="Search articles">
+  </div>
 
-<ul id="articles-list">
-  {% for post in site.posts %}
-  {% assign words = post.content | strip_html | number_of_words %}
-  {% assign read_time = words | divided_by: 200 | at_least: 1 %}
-  <li data-title="{{ post.title | escape }}" data-description="{{ post.description | escape }}" data-tags="{{ post.highlights | join: ',' | escape }}">
-    <a href="{{ post.url | relative_url }}">
-      <span class="writing-date">{{ post.date | date: "%b %d, %Y" }}</span>
-      <span class="writing-body">
-        <strong>{{ post.title }}</strong>
-        <span class="writing-desc">{{ post.description }}</span>
-        <span class="writing-meta">{{ read_time }} min read{% for highlight in post.highlights %} &middot; {{ highlight }}{% endfor %}</span>
-      </span>
-    </a>
-  </li>
-  {% endfor %}
-</ul>
+  <div id="start-here">
+    <h2 class="section-title">Start here</h2>
+    <ol class="picks">
+      {% assign picks = "the-translation-problem,the-hubris-of-expertise,shrink-the-loop-keep-the-gate" | split: "," %}
+      {% for pick in picks %}{% assign p = site.posts | where_exp: "p", "p.url contains pick" | first %}{% if p %}
+      <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>
+      {% endif %}{% endfor %}
+    </ol>
+  </div>
 
-<div id="no-results" role="status" style="display: none; text-align: center; color: var(--text-muted); margin-top: 3rem; font-style: italic;">
-  No articles found matching your search.
+  <p id="result-count" class="meta" role="status"></p>
+  <ul class="grid" id="articles-list">
+    {% for post in site.posts %}
+    <li data-text="{{ post.title | append: ' ' | append: post.description | append: ' ' | append: post.highlights | downcase | escape }}" data-topics="{% for h in post.highlights %}{{ h | split: ' ' | last | downcase }} {% endfor %}"{% if forloop.first %} data-latest hidden{% endif %}>
+      <div class="cover stage"><canvas data-cover="{{ post.slug }}" data-topics="{% for h in post.highlights %}{{ h | split: ' ' | last | downcase }} {% endfor %}" aria-hidden="true"></canvas></div>
+      <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+      <p>{{ post.subtitle | default: post.description }}</p>
+      <span class="meta"><span class="topic" data-topic="{{ post.highlights.first | split: ' ' | last | downcase }}">{{ post.highlights.first | split: ' ' | last }}</span><span>{{ post.content | number_of_words | divided_by: 200 | at_least: 1 }} min</span></span>
+    </li>
+    {% endfor %}
+  </ul>
+
+  <div class="end">
+    <h2>Rather play than read?</h2>
+    <ul>
+      <li><a href="{{ '/projects/partial-voronoi/' | relative_url }}">Partial Voronoi diagrams</a></li>
+      <li><a href="{{ '/projects/bilateral-filter/' | relative_url }}">The bilateral filter</a></li>
+      <li><a href="{{ '/projects/normal-estimation/' | relative_url }}">Point cloud normal estimation</a></li>
+    </ul>
+    <p>Something to discuss? <a href="mailto:arnaud.bletterer@gmail.com">Write to me</a>. New articles are in the <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a>.</p>
+  </div>
 </div>
 
 <script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const searchInput = document.getElementById('search-input');
-    const articlesList = document.getElementById('articles-list');
-    const cards = articlesList.getElementsByTagName('li');
-    const noResults = document.getElementById('no-results');
-
-    searchInput.addEventListener('input', (e) => {
-      const query = e.target.value.toLowerCase().trim();
-      document.getElementById('start-here').hidden = query !== '';
-      let visibleCount = 0;
-
-      for (let i = 0; i < cards.length; i++) {
-        const card = cards[i];
-        const title = card.getAttribute('data-title').toLowerCase();
-        const desc = card.getAttribute('data-description').toLowerCase();
-        const tags = card.getAttribute('data-tags').toLowerCase();
-
-        // Match all words in query (fuzzy-like substring match)
-        const terms = query.split(/\s+/).filter(t => t.length > 0);
-        const matchesAllTerms = terms.every(term => 
-          title.includes(term) || desc.includes(term) || tags.includes(term)
-        );
-
-        if (matchesAllTerms) {
-          card.hidden = false;
-          visibleCount++;
-        } else {
-          card.hidden = true;
-        }
+  (() => {
+    const cards = [...document.querySelectorAll('#articles-list > li')];
+    const chips = [...document.querySelectorAll('[data-filter]')];
+    const input = document.getElementById('search-input');
+    let topic = '';
+    const apply = () => {
+      const terms = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      const filtering = topic !== '' || terms.length > 0;
+      let shown = 0;
+      for (const card of cards) {
+        const match = (!topic || card.dataset.topics.split(' ').includes(topic)) && terms.every((t) => card.dataset.text.includes(t));
+        // The latest article already leads the page until a filter is on.
+        card.hidden = !match || (!filtering && 'latest' in card.dataset);
+        if (match) shown++;
       }
-
-      if (visibleCount === 0) {
-        noResults.style.display = 'block';
-      } else {
-        noResults.style.display = 'none';
-      }
-    });
-  });
+      document.getElementById('start-here').hidden = filtering;
+      document.getElementById('result-count').textContent = !filtering ? '' : shown ? `${shown} article${shown > 1 ? 's' : ''}` : 'No matching article. Try another search or topic.';
+    };
+    chips.forEach((chip) => chip.addEventListener('click', () => {
+      topic = chip.dataset.filter;
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      apply();
+    }));
+    input.addEventListener('input', apply);
+  })();
 </script>

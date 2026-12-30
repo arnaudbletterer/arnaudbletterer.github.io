@@ -24,7 +24,7 @@
   <meta name="twitter:image" content="{{ site.url }}/media/og/resume.png?v=2" />
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="{{ site.url }}/profile.jpg" />
+  <link rel="icon" type="image/png" href="{{ '/profile.jpg' | relative_url }}" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -35,11 +35,16 @@
     {% include theme_tokens.html %}
     {% include site_chrome_styles.html %}
   </style>
-  <link href="media/{{ site.style }}-screen.css" type="text/css" rel="stylesheet">
+  <link href="media/{{ site.style }}-screen.css" type="text/css" rel="stylesheet" media="print">
   <link href="media/{{ site.style }}-print.css" type="text/css" rel="stylesheet" media="print">
   <!-- Font Awesome 6 Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style media="screen">
+    {% include stage_styles.html %}
+    {% include resume_screen.html %}
+  </style>
+  <style media="print">.screen-only { display: none !important; }</style>
   <style>
     html { scroll-behavior: smooth; }
     @media (prefers-reduced-motion: reduce) {
@@ -315,28 +320,22 @@
   {% endif %}
 </head>
 <body>
-  <button id="nav-toggle" type="button" aria-expanded="false" aria-controls="section-toc" aria-label="Open navigation menu">
-    <span class="nav-toggle-bar"></span>
-    <span class="nav-toggle-bar"></span>
-    <span class="nav-toggle-bar"></span>
-  </button>
-  <aside id="section-toc" data-state="closed" aria-label="On this page">
-    <div class="toc-inner">
-      <ul class="toc-list" role="list">
-        <li class="toc-top-item"><a href="#top" class="toc-link toc-link-top" id="toc-top-link"><i class="fa-solid fa-user" style="font-size:0.75rem;"></i>Profile</a></li>
-        <li><a href="#employment" class="toc-link"><i class="fa-solid fa-briefcase" style="font-size:0.75rem;"></i>Employment</a></li>
-        <li><a href="#education" class="toc-link"><i class="fa-solid fa-graduation-cap" style="font-size:0.75rem;"></i>Education</a></li>
-        <li><a href="#skills" class="toc-link"><i class="fa-solid fa-layer-group" style="font-size:0.75rem;"></i>Skills</a></li>
-        <li><a href="#miscellaneous" class="toc-link"><i class="fa-solid fa-shapes" style="font-size:0.75rem;"></i>Miscellaneous</a></li>
-        <li><a href="#publications" class="toc-link"><i class="fa-solid fa-book-open" style="font-size:0.75rem;"></i>Publications</a></li>
-      </ul>
-    </div>
-  </aside>
   {% include site_header.html current="resume" %}
+  {% include resume_opening.html %}
   <div id="main">
     <div id="content">
     {{ content }}
     </div>
+    <aside class="screen-only resume-end">
+      <h2>See the work in motion</h2>
+      <ul>
+        <li><a href="{{ '/projects/partial-voronoi/' | relative_url }}">Partial Voronoi diagrams</a></li>
+        <li><a href="{{ '/projects/bilateral-filter/' | relative_url }}">The bilateral filter</a></li>
+        <li><a href="{{ '/projects/normal-estimation/' | relative_url }}">Point cloud normal estimation</a></li>
+        <li><a href="{{ '/articles.html' | relative_url }}">All articles</a></li>
+      </ul>
+      <p>Something to discuss? <a href="mailto:arnaud.bletterer@gmail.com">Write to me</a>.</p>
+    </aside>
     {% include footer.html %}
   </div>
   <script>
@@ -376,162 +375,6 @@
       document.body.style.transform = 'translateY(-8px)';
       setTimeout(() => { window.location.href = href; }, 260);
     });
-  </script>
-  <script>
-    (function() {
-      const toc = document.getElementById('section-toc');
-      const toggle = document.getElementById('nav-toggle');
-      if (!toc || !toggle) return;
-      const links = toc.querySelectorAll('.toc-link');
-      const headings = Array.from(document.querySelectorAll('h2[id]'));
-      if (!headings.length) return;
-
-      const linkById = new Map();
-      links.forEach(link => {
-        const id = link.getAttribute('href').slice(1);
-        linkById.set(id, link);
-      });
-
-      let currentActiveId = null;
-      function setActive(id) {
-        if (id === currentActiveId) return;
-        currentActiveId = id;
-        // Use a fresh querySelectorAll to avoid any stale NodeList issues
-        const allLinks = toc.querySelectorAll('.toc-link');
-        allLinks.forEach(l => {
-          l.classList.remove('is-active');
-          l.removeAttribute('aria-current');
-        });
-        const active = linkById.get(id);
-        if (active) {
-          active.classList.add('is-active');
-          active.setAttribute('aria-current', 'location');
-        }
-      }
-
-      function clearActive() {
-        if (currentActiveId === null) return;
-        currentActiveId = null;
-        const allLinks = toc.querySelectorAll('.toc-link');
-        allLinks.forEach(l => {
-          l.classList.remove('is-active');
-          l.removeAttribute('aria-current');
-        });
-      }
-
-      function isMobile() {
-        return window.matchMedia('(max-width: 1279px)').matches;
-      }
-
-      function setMenuOpen(open) {
-        toc.setAttribute('data-state', open ? 'open' : 'closed');
-        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-        if (isMobile()) {
-          document.body.style.overflow = open ? 'hidden' : '';
-        }
-      }
-
-      toggle.addEventListener('click', () => {
-        const isOpen = toc.getAttribute('data-state') === 'open';
-        setMenuOpen(!isOpen);
-      });
-
-      links.forEach(link => {
-        link.addEventListener('click', () => {
-          // Don't set active immediately — let the scroll-spy progressively
-          // highlight sections as the page smooth-scrolls to the destination
-          if (isMobile()) {
-            setMenuOpen(false);
-          }
-        });
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && toc.getAttribute('data-state') === 'open') {
-          setMenuOpen(false);
-          toggle.focus();
-        }
-      });
-
-      window.addEventListener('resize', () => {
-        if (!isMobile() && toc.getAttribute('data-state') === 'open') {
-          setMenuOpen(false);
-        }
-      });
-
-      // Scroll-spy: find the last heading whose top is at or above the trigger line
-      function updateActiveOnScroll() {
-        const triggerY = window.innerHeight * 0.2;
-        let activeId = null;
-        for (let i = 0; i < headings.length; i++) {
-          const rect = headings[i].getBoundingClientRect();
-          if (rect.top <= triggerY) {
-            activeId = headings[i].id;
-          } else {
-            break;
-          }
-        }
-        if (activeId) {
-          setActive(activeId);
-        } else {
-          clearActive();
-        }
-      }
-
-      // Scroll-spy: use IntersectionObserver for reliable detection across all scroll methods
-      function updateActiveOnScroll() {
-        const triggerY = window.innerHeight * 0.2;
-        // Default to 'top' so the Profile link is highlighted when the user
-        // is above all section headings
-        let activeId = 'top';
-        for (let i = 0; i < headings.length; i++) {
-          const rect = headings[i].getBoundingClientRect();
-          if (rect.top <= triggerY) {
-            activeId = headings[i].id;
-          } else {
-            break;
-          }
-        }
-        setActive(activeId);
-      }
-
-      // Handle "Top" link click
-      const topLink = document.getElementById('toc-top-link');
-      if (topLink) {
-        topLink.addEventListener('click', (e) => {
-          e.preventDefault();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          setActive('top');
-          if (isMobile()) {
-            setMenuOpen(false);
-          }
-        });
-      }
-
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(() => {
-          // Double rAF ensures layout is fully updated before reading positions
-          requestAnimationFrame(() => {
-            requestAnimationFrame(updateActiveOnScroll);
-          });
-        }, {
-          rootMargin: '0px 0px -80% 0px',
-          threshold: [0, 0.25, 0.5, 0.75, 1]
-        });
-        headings.forEach(h => observer.observe(h));
-      } else {
-        // Fallback for older browsers
-        window.addEventListener('scroll', updateActiveOnScroll, { passive: true });
-      }
-
-      // Also update on resize and on initial load
-      window.addEventListener('resize', updateActiveOnScroll, { passive: true });
-      updateActiveOnScroll();
-
-      // Initial call
-      updateActiveOnScroll();
-    })();
   </script>
 </body>
 </html>
