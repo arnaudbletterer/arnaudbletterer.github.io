@@ -102,12 +102,11 @@ li::marker { color: var(--primary); }
 
 #content #skills { margin-top: 0; }
 
-/* The closing quote */
+/* The guiding quote */
 blockquote {
 	margin: 1rem 0 0;
 	padding-left: 0.8rem;
-	border-left: 3px solid var(--border);
-	color: var(--text-muted);
+	border-left: 3px solid var(--ramp-2);
 	font-size: 0.9rem;
 	font-style: italic;
 	break-inside: avoid;

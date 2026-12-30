@@ -24,6 +24,9 @@ I am a curious research engineer and leader with a 12-year track record of bridg
 
 My core philosophy is that research and development must remain directly aligned with final software deliverables, ensuring a seamless and rapid transition from innovation to commercial implementation.
 
+> *Bernard of Chartres used to compare us to dwarfs perched on the shoulders of giants. He pointed out that we see more and farther than our predecessors, not because we have keener vision or greater height, but because we are lifted up and borne aloft on their gigantic stature.*
+> <cite>— Bernard of Chartres (recorded by John of Salisbury in <em>Metalogicon</em>, 1159)</cite>
+
 <section class="cv-section" markdown="1">
 
 <h2 id="employment">Employment</h2>
@@ -201,6 +204,3 @@ I love spending my free time:
 * playing bass guitar
 
 </section>
-
-> *Bernard of Chartres used to compare us to dwarfs perched on the shoulders of giants. He pointed out that we see more and farther than our predecessors, not because we have keener vision or greater height, but because we are lifted up and borne aloft on their gigantic stature.*
-> <cite>— Bernard of Chartres (recorded by John of Salisbury in <em>Metalogicon</em>, 1159)</cite>
