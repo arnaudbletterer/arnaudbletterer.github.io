@@ -11,6 +11,7 @@ custom_scripts:
   - "https://d3js.org/d3.v4.min.js"
   - "main.js"
 lede: "A scan is only dots. Find the surface they came from, and which side of it is out."
+further: 'I built this demo. <a href="/#work">See more of my work</a>.'
 next_demo:
   url: "/projects/bilateral-filter/"
   title: "The Bilateral Filter"
