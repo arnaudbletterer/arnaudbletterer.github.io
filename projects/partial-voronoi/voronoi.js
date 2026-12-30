@@ -667,14 +667,9 @@ function drawVoronoiEdgesFromCheckbox()
 
 function drawVoronoiSitesFromCheckbox()
 {
-	if(d3.select('input[id="voronoi_sites_checkbox"]:checked').node())	
-	{
-		d3.selectAll(".sites").attr("visibility", "visible");
-	}
-	else
-	{
-		d3.selectAll(".sites").attr("visibility", "hidden");
-	}
+	// Sites show unless a checkbox exists and is unchecked
+	const box = d3.select('input[id="voronoi_sites_checkbox"]').node();
+	d3.selectAll(".sites").attr("visibility", box && !box.checked ? "hidden" : "visible");
 }
 
 function exportMainSVG()
