@@ -121,7 +121,28 @@ description: "Articles, technical notes, and essays on computer graphics, point 
       height: 1rem;
     }
   }
+  .start-here { margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+  .start-here h2 { margin-top: 0; }
+  .start-here ol { margin: 0; padding-left: 1.25rem; }
+  .start-here li { margin-bottom: 0.75rem; }
+  .start-here li::marker { color: var(--primary); font-family: var(--font-mono); }
+  .start-here a { font-weight: 600; }
+  .start-here p { margin: 0.15rem 0 0; font-size: 0.88rem; color: var(--text-muted); }
 </style>
+
+<section id="start-here" class="start-here" aria-labelledby="start-here-title">
+  <h2 id="start-here-title">Start here</h2>
+  <ol>
+    {% assign picks = "the-translation-problem,the-hubris-of-expertise,shrink-the-loop-keep-the-gate" | split: "," %}
+    {% for pick in picks %}
+    {% assign post = site.posts | where_exp: "p", "p.url contains pick" | first %}
+    <li>
+      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      <p>{{ post.description }}</p>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
 
 <div class="search-wrapper">
   <div class="search-container">
@@ -179,6 +200,7 @@ description: "Articles, technical notes, and essays on computer graphics, point 
 
     searchInput.addEventListener('input', (e) => {
       const query = e.target.value.toLowerCase().trim();
+      document.getElementById('start-here').hidden = query !== '';
       let visibleCount = 0;
 
       for (let i = 0; i < cards.length; i++) {
