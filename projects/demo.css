@@ -53,13 +53,14 @@ body.demo-page { margin: 0; background: var(--bg); color: var(--text); font: 1re
 .demo-end p { margin: 0 0 1rem; max-width: 62ch; }
 .demo-end h2 { margin: 0 0 0.5rem; font: 700 1.2rem var(--font-title); }
 .demo-end a { color: var(--primary); }
-.demo-next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; margin: 2.5rem 0; padding-top: 2.5rem; border-top: 1px solid var(--border); }
-.demo-next > a { display: block; color: inherit; text-decoration: none; }
-.demo-next img { display: block; width: 100%; height: 180px; object-fit: cover; border-radius: var(--radius); background: var(--stage); }
-.demo-next .kind { display: block; margin: 0.9rem 0 0.25rem; color: var(--text-muted); font-size: 0.9rem; }
-.demo-next strong { display: block; font: 800 1.5rem/1.2 var(--font-title); color: var(--primary); }
+.demo-next { margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--border); }
+.demo-next > a { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 1.25rem; align-items: center; max-width: 640px; color: inherit; text-decoration: none; }
+.demo-next img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); background: var(--stage); }
+.demo-next .next-copy span { display: block; }
+.demo-next .kind { margin-bottom: 0.25rem; color: var(--text-muted); font-size: 0.9rem; }
+.demo-next strong { display: block; font: 800 1.35rem/1.25 var(--font-title); color: var(--primary); }
 .demo-next > a:hover strong { text-decoration: underline; }
-.demo-next .article { align-self: stretch; }
+@media (max-width: 560px) { .demo-next > a { grid-template-columns: 112px minmax(0, 1fr); gap: 0.9rem; } .demo-next strong { font-size: 1.1rem; } }
 
 /* Bilateral: the two images side by side, kernel and line profile below. */
 .canvas-wrap.wide { width: 100%; }
@@ -79,7 +80,6 @@ body.demo-page { margin: 0; background: var(--bg); color: var(--text); font: 1re
 @media (max-width: 900px) {
   .demo-grid { grid-template-columns: minmax(0, 1fr); }
   .canvas-wrap { width: 100%; }
-  .demo-next { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
   .demo-head, .demo-stage-inner, .demo-end { width: calc(100% - 1.5rem); }

@@ -116,23 +116,18 @@
       <p>{{ page.real_world_context.summary }}</p>
       {% endif %}
       {% if page.further %}<p>{{ page.further }}</p>{% endif %}
+      {% assign post = site.posts | where: "url", page.article | first %}
+      {% if post %}<p>Related article: <a href="{{ post.url | relative_url }}">{{ post.title }}</a></p>{% endif %}
       <div class="demo-next">
         <a href="{{ page.next_demo.url | relative_url }}">
           <img src="{{ page.next_demo.image | relative_url }}" alt="" loading="lazy" decoding="async">
-          <span class="kind">Next demo</span>
+          <span class="next-copy">
+            <span class="kind">Try the next demo</span>
           <strong>{{ page.next_demo.title }}</strong>
           <span>{{ page.next_demo.text }}</span>
+          </span>
         </a>
-        {% assign post = site.posts | where: "url", page.article | first %}
-        {% if post %}
-        <a class="article" href="{{ post.url | relative_url }}">
-          <span class="kind">From the articles</span>
-          <strong>{{ post.title }}</strong>
-          <span>{{ post.description }}</span>
-        </a>
-        {% endif %}
       </div>
-      <p>Working on a vision or 3D problem? <a href="mailto:arnaud.bletterer@gmail.com">Write to me</a>.</p>
     </section>
   </main>
   {% include footer.html %}
