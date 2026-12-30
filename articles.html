@@ -32,11 +32,6 @@ description: "Articles on computer graphics, 3D geometry processing, research me
   .grid .cover { transition: transform 0.2s ease; }
   .grid li:hover .cover { transform: translateY(-4px); }
   .grid p { margin: 0 0 0.5rem; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .section-title { font-family: var(--font-title); font-size: 1.6rem; margin: 0 0 1rem; }
-  .picks { padding: 0; margin: 0 0 3rem; list-style: none; border-top: 1px solid var(--border); counter-reset: pick; }
-  .picks a { display: flex; gap: 1rem; padding-block: 0.9rem; border-bottom: 1px solid var(--border); color: var(--text); text-decoration: none; font: 600 1.1rem var(--font-title); }
-  .picks a::before { counter-increment: pick; content: counter(pick); color: var(--primary); }
-  .picks a:hover { color: var(--primary); }
   .end { margin-top: 4rem; }
   .end h2 { font-size: 1.6rem; margin: 0 0 1rem; }
   .end ul { list-style: none; padding: 0; margin: 0 0 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; }
@@ -48,7 +43,7 @@ description: "Articles on computer graphics, 3D geometry processing, research me
 <div class="wrap">
   <div class="list-head">
     <h1>{{ page.title }}</h1>
-    <p>Notes on research, engineering and leading teams.</p>
+    <p>Notes on research, engineering and leading teams. Newest first.</p>
   </div>
   <div class="toolbar">
     <div class="chips" role="group" aria-label="Filter by topic">
@@ -61,21 +56,17 @@ description: "Articles on computer graphics, 3D geometry processing, research me
     <input type="search" id="search-input" placeholder="Search articles" aria-label="Search articles">
   </div>
 
-  <p id="start-here" class="picks-line">Start here:
-    {% assign picks = "the-translation-problem,the-hubris-of-expertise,shrink-the-loop-keep-the-gate" | split: "," %}
-    {% for pick in picks %}{% assign p = site.posts | where_exp: "p", "p.url contains pick" | first %}{% if p %}
-    <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
-    {% endif %}{% endfor %}
-  </p>
-
   <p id="result-count" class="meta" role="status"></p>
   <ul class="grid" id="articles-list">
     {% for post in site.posts %}
-    <li data-topic="{{ post.highlights.first | split: ' ' | last | downcase }}" data-text="{{ post.title | append: ' ' | append: post.description | append: ' ' | append: post.highlights | downcase | escape }}" data-topics="{% for h in post.highlights %}{{ h | split: ' ' | last | downcase }} {% endfor %}">
+    <li data-text="{{ post.title | append: ' ' | append: post.description | append: ' ' | append: post.highlights | downcase | escape }}" data-topics="{% for h in post.highlights %}{{ h | split: ' ' | last | downcase }} {% endfor %}">
       {% include post_cover.html post=post %}
       <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-      <p>{{ post.subtitle | default: post.description }}</p>
-      <span class="meta"><span class="topic" data-topic="{{ post.highlights.first | split: ' ' | last | downcase }}">{{ post.highlights.first | split: ' ' | last }}</span><span>{{ post.content | number_of_words | divided_by: 200 | at_least: 1 }} min</span></span>
+      <span class="meta">
+        <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%-d %b %Y' }}</time>
+        <span>{{ post.content | number_of_words | divided_by: 200 | at_least: 1 }} min</span>
+      </span>
+      <span class="tags">{% for h in post.highlights %}{% assign tag = h | split: ' ' | last %}<span class="topic" data-topic="{{ tag | downcase }}">{{ tag }}</span>{% endfor %}</span>
     </li>
     {% endfor %}
   </ul>
@@ -106,7 +97,6 @@ description: "Articles on computer graphics, 3D geometry processing, research me
         card.hidden = !match;
         if (match) shown++;
       }
-      document.getElementById('start-here').hidden = filtering;
       document.getElementById('result-count').textContent = !filtering ? '' : shown ? `${shown} article${shown > 1 ? 's' : ''}` : 'No matching article. Try another search or topic.';
     };
     chips.forEach((chip) => chip.addEventListener('click', () => {
