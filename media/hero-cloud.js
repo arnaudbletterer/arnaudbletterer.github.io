@@ -164,7 +164,9 @@
   let last = 0;
 
   function setSeeds(next, animate) {
-    previous = field ? field.label : new Int16Array(points.length).fill(-1);
+    previous = field
+      ? field.label.map((label, i) => (field.distance[i] <= front ? label : previous[i]))
+      : new Int16Array(points.length).fill(-1);
     seeds = next;
     field = voronoi(graph, seeds);
     front = animate && !reducedMotion.matches ? 0 : Infinity;
@@ -274,7 +276,7 @@
       }
       // The growth front glows, so the eye can follow each cell as it spreads.
       const wave = front - field.distance[i];
-      const growing = wave >= 0 && wave < 0.09;
+      const growing = wave >= 0 && wave < 0.09 && field.label[i] !== previous[i];
       const set = growing ? colors.wave : label < 0 ? colors.idle : colors.sprites[label % colors.sprites.length];
       const light = Math.min(1, 0.15 + near * 0.45 + facing[i] * 0.5);
       // Cell borders are dark seams between the colours.
