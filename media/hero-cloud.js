@@ -182,26 +182,23 @@
   }
 
   const SHADES = 8;
-  const SPRITE = 24;
+  const mixer = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
 
-  // Far or unlit points fade towards the stage colour but stay opaque.
-  function sprite(color, light) {
-    const tile = document.createElement('canvas');
-    tile.width = tile.height = SPRITE;
-    const pen = tile.getContext('2d');
-    pen.beginPath();
-    pen.arc(SPRITE / 2, SPRITE / 2, SPRITE / 2 - 1, 0, Math.PI * 2);
-    pen.fillStyle = color;
-    pen.fill();
-    pen.globalAlpha = Math.abs(light);
-    pen.fillStyle = light < 0 ? colors.stage : '#ffffff';
-    pen.fill();
-    return tile;
+  // Far or unlit points fade towards the stage colour but stay opaque. Mixed once
+  // per theme: filling flat squares is several times cheaper than drawing sprites.
+  function shade(color, light) {
+    mixer.globalAlpha = 1;
+    mixer.fillStyle = color;
+    mixer.fillRect(0, 0, 1, 1);
+    mixer.globalAlpha = Math.abs(light);
+    mixer.fillStyle = light < 0 ? colors.stage : '#ffffff';
+    mixer.fillRect(0, 0, 1, 1);
+    return `rgb(${mixer.getImageData(0, 0, 1, 1).data.slice(0, 3).join(',')})`;
   }
 
   const shades = color => Array.from({ length: SHADES }, (_, level) => {
     const t = level / (SHADES - 1);
-    return sprite(color, t < 0.75 ? -(0.75 - t) * 0.35 : (t - 0.75) * 1.3);
+    return shade(color, t < 0.75 ? -(0.75 - t) * 0.35 : (t - 0.75) * 1.3);
   });
 
   function readColors() {
@@ -209,7 +206,7 @@
     const read = name => style.getPropertyValue(name).trim();
     colors = { stage: read('--stage') };
     colors.cells = [1, 2, 3, 4, 5, 6].map(n => read(`--cell-${n}`));
-    colors.sprites = colors.cells.map(shades);
+    colors.shaded = colors.cells.map(shades);
     colors.idle = shades(read('--cell-idle'));
     colors.wave = shades('#ffffff');
   }
@@ -273,11 +270,13 @@
       // The growth front glows, so the eye can follow each cell as it spreads.
       const wave = front - field.distance[i];
       const growing = wave >= 0 && wave < 0.09 && field.label[i] !== previous[i];
-      const set = growing ? colors.wave : label < 0 ? colors.idle : colors.sprites[label % colors.sprites.length];
+      const set = growing ? colors.wave : label < 0 ? colors.idle : colors.shaded[label % colors.shaded.length];
       const light = Math.min(1, 0.15 + near * 0.45 + facing[i] * 0.5);
       const size = (3 + near * 3) * unit * (growing ? 1.35 : 1);
       const level = Math.round(light * (SHADES - 1));
-      ctx.drawImage(set[level], x - size / 2, y - size / 2, size, size);
+      ctx.fillStyle = set[level];
+      const side = size * 0.85; // about the area of a dot of that size
+      ctx.fillRect(x - side / 2, y - side / 2, side, side);
     }
     seeds.forEach((point, seed) => {
       const [x, y] = projected[point];
