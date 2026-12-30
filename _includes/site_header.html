@@ -7,8 +7,8 @@
       <a href="{{ '/resume.html' | relative_url }}"{% if include.current == 'resume' %} aria-current="page"{% endif %}>Resume</a>
     </nav>
     <button type="button" class="site-theme-toggle" id="{{ include.toggle_id | default: 'theme-toggle' }}" aria-label="Toggle dark mode" title="Toggle theme">
-      <i class="fa-solid fa-sun sun-icon" aria-hidden="true"></i>
-      <i class="fa-solid fa-moon moon-icon" aria-hidden="true"></i>
+      <svg class="sun-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+      <svg class="moon-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
     </button>
   </div>
 </header>
