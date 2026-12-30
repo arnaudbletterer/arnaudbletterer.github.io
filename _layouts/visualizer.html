@@ -69,22 +69,17 @@
   <!-- Top Header Nav -->
   <header class="site-header">
     <div class="header-left">
-      <a href="/" class="back-link">
+      <a href="/" class="back-link" aria-label="Home">
         <i class="fa-solid fa-arrow-left" style="font-size:0.85rem;"></i>
-        Home
+        <span>Home</span>
       </a>
       <div class="header-title">
         <h1>{{ page.title }}</h1>
-        <p>An interactive exploration of Lloyd's relaxation and distance-bounded Voronoi partitioning</p>
+        <p class="byline">by <a href="/">Arnaud Bletterer</a></p>
       </div>
     </div>
     
     <div class="header-right">
-      <div class="status-badges">
-        <div class="badge badge-primary">
-          Step <span id="current-step-badge">1</span> of 4
-        </div>
-      </div>
       <button class="theme-btn" id="theme-toggle-btn" aria-label="Toggle Theme">
         <i class="fa-solid fa-sun sun-icon"></i>
         <i class="fa-solid fa-moon moon-icon"></i>
@@ -95,6 +90,31 @@
   <!-- Layout Grid -->
   <div class="main-layout">
     
+    <!-- Workspace Content Area -->
+    <main class="workspace-content">
+
+      <div class="stage">
+        <p class="stage-caption" id="stage-caption" aria-live="polite"></p>
+        <div class="svg-container">
+          <svg width="600" height="500" viewBox="0 0 600 500" id="main_svg">
+            <defs>
+              <clipPath id="clip-known-domain">
+                <path id="clip-known-path" />
+              </clipPath>
+            </defs>
+          </svg>
+        </div>
+      </div>
+
+      <div class="stage-controls">
+        <div class="action-row" id="stage-actions"></div>
+        <div class="action-row action-row-quiet">
+          <button class="btn btn-secondary" onclick="clearCanvasUI()">Reset</button>
+          <button class="btn btn-secondary" onclick="exportMainSVG()">Export SVG</button>
+        </div>
+      </div>
+    </main>
+
     <!-- Sidebar - Didactic Guide -->
     <aside class="guide-panel">
       <div class="guide-card">
@@ -111,20 +131,6 @@
             </button>
           </div>
         </div>
-
-        {% if page.real_world_context %}
-        <!-- Real-World Context Card -->
-        <div class="real-world-context-card" id="real-world-context-card">
-          <div class="context-header">
-            <span class="context-badge">
-              <i class="{{ page.real_world_context.icon | default: 'fa-solid fa-sparkles' }}"></i>
-              {{ page.real_world_context.badge }}
-            </span>
-          </div>
-          <h3 class="context-title">{{ page.real_world_context.title | default: 'Why It Matters' }}</h3>
-          <p class="context-summary">{{ page.real_world_context.summary }}</p>
-        </div>
-        {% endif %}
 
         <!-- Stepper header -->
         <div class="stepper">
@@ -144,48 +150,25 @@
           <button class="btn" id="prev-btn" onclick="prevStep()">← Previous</button>
           <button class="btn btn-primary" id="next-btn" onclick="nextStep()">Next Step →</button>
         </div>
+
+        {% if page.real_world_context %}
+        <!-- Real-World Context Card -->
+        <div class="real-world-context-card" id="real-world-context-card">
+          <div class="context-header">
+            <span class="context-badge">
+              <i class="{{ page.real_world_context.icon | default: 'fa-solid fa-sparkles' }}"></i>
+              {{ page.real_world_context.badge }}
+            </span>
+          </div>
+          <h3 class="context-title">{{ page.real_world_context.title | default: 'Why It Matters' }}</h3>
+          <p class="context-summary">{{ page.real_world_context.summary }}</p>
+        </div>
+        {% endif %}
+
+        <p class="go-further">This demo comes from research in my doctoral thesis on graph-based processing of massive point clouds (in French). <a href="https://theses.hal.science/tel-02099777" target="_blank" rel="noopener">Read the thesis</a></p>
         {% include demo_links.html %}
       </div>
     </aside>
-
-    <!-- Workspace Content Area -->
-    <main class="workspace-content">
-
-      <!-- SVG Viewport -->
-      <div class="viewport-card">
-        <h3 id="main-canvas-title">Interactive Sandbox</h3>
-        <div class="svg-container">
-          <svg width="600" height="500" viewBox="0 0 600 500" id="main_svg">
-            <defs>
-              <clipPath id="clip-known-domain">
-                <path id="clip-known-path" />
-              </clipPath>
-            </defs>
-          </svg>
-        </div>
-      </div>
-
-      <!-- Action Card - Canvas Tools (below canvas for visibility) -->
-      <div class="workspace-row">
-        <div class="toolbox-card">
-          <h2>Canvas Tools</h2>
-          <div class="toolbox-buttons">
-            <button class="btn btn-secondary" onclick="clearCanvasUI()">Clear Canvas / Reset</button>
-            <button class="btn btn-secondary" onclick="exportMainSVG()">Export SVG Illustration</button>
-          </div>
-        </div>
-        <div class="toolbox-card go-further-card">
-          <div class="go-further-icon">📖</div>
-          <h2>Go Further</h2>
-          <p>This demo is based on some research work presented in my doctoral thesis on graph-based approaches to massive point cloud processing (in french).</p>
-          <a href="https://theses.hal.science/tel-02099777" target="_blank" class="btn btn-primary" style="display:inline-flex;align-items:center;gap:0.4rem;text-decoration:none;">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            Read the Thesis
-          </a>
-        </div>
-      </div>
-
-    </main>
   </div>
 
   <!-- D3.js v4 CDN -->
@@ -410,6 +393,7 @@
         description: {{ step.description | jsonify }},
         instruction: {{ step.instruction | jsonify }},
         takeaway: {{ step.takeaway | jsonify }},
+        caption: {{ step.caption | jsonify }},
         intuitive_title: {{ step.intuitive_title | default: step.title | jsonify }},
         intuitive_description: {{ step.intuitive_description | default: step.description | jsonify }},
         intuitive_instruction: {{ step.intuitive_instruction | default: step.instruction | jsonify }},
@@ -429,19 +413,10 @@
             ensureInitialSites(false);
           }
 
-          if (currentStep === 1) {
-            document.getElementById('main-canvas-title').innerText = "Interactive Sandbox";
-          } else if (currentStep === 2) {
-            document.getElementById('main-canvas-title').innerText = "Interactive Centroidal Voronoi";
-          } else if (currentStep === 3) {
-            document.getElementById('main-canvas-title').innerText = "Voronoi Basin Influence Evaluation";
-            if (sites.length > 0 && last_cell_selected === -1) {
-              last_cell_selected = 0;
-            }
-          } else if (currentStep === 4) {
-            document.getElementById('main-canvas-title').innerText = "Lloyd Relaxation with Boundary Barrier";
+          if (currentStep === 3 && sites.length > 0 && last_cell_selected === -1) {
+            last_cell_selected = 0;
           }
-          
+
           redraw();
         }
       },
@@ -480,6 +455,7 @@
     function renderStep(runInit = true) {
       const step = stepsData[currentStep];
       const container = document.getElementById('step-container');
+      document.getElementById('stage-caption').textContent = step.caption;
       
       const isIntuitive = (currentMode === 'intuitive');
       const title = isIntuitive && step.intuitive_title ? step.intuitive_title : step.title;
@@ -492,35 +468,18 @@
       const htmlInst = parseMarkdownWithMath(inst);
       const htmlTakeaway = parseMarkdownWithMath(takeaway);
       
-      // Dynamic controls generator based on step - Aligned titles and removed Basin button
-      let controlsHTML = '';
-      if (currentStep === 1) {
-        controlsHTML = `<button class="btn btn-primary" onclick="addSamplePoints()">Add Random Sites</button>`;
-      } else if (currentStep === 2) {
-        controlsHTML = `
-          <div style="display:flex; flex-direction:column; gap:0.5rem; width:100%;">
-            <button class="btn btn-primary" id="relax-btn-ui" onclick="toggleRelaxationUI()">Run Lloyd Relaxation</button>
-            <button class="btn" onclick="addSamplePoints()">Add Random Sites</button>
-          </div>
-        `;
-      } else if (currentStep === 3) {
-        controlsHTML = `
-          <div style="display:flex; flex-direction:column; gap:0.5rem; width:100%;">
-            <button class="btn btn-primary" onclick="addLeftSamplePoints()">Add Explored Sites</button>
-          </div>
-        `;
-      } else if (currentStep === 4) {
-        controlsHTML = `
-          <div style="display:flex; flex-direction:column; gap:0.5rem; width:100%;">
-            <button class="btn btn-primary" id="relax-btn-ui" onclick="toggleRelaxationUI()">Run Lloyd Relaxation</button>
-            <button class="btn" onclick="addLeftSamplePoints()">Add Explored Sites</button>
-          </div>
-        `;
-      }
-      
-      // Update badge
-      document.getElementById('current-step-badge').innerText = currentStep;
-      
+      // Actions for this step, the first one is the suggested move
+      const relaxBtn = '<button class="btn btn-primary" id="relax-btn-ui" onclick="toggleRelaxationUI()">Even out the cells</button>';
+      const addSites = '<button class="btn" onclick="addSamplePoints()">Add random sites</button>';
+      const addExplored = (cls) => `<button class="${cls}" onclick="addLeftSamplePoints()">Add explored sites</button>`;
+      document.getElementById('stage-actions').innerHTML = {
+        1: relaxBtn + addSites,
+        2: relaxBtn + addSites,
+        3: addExplored('btn btn-primary'),
+        4: relaxBtn + addExplored('btn')
+      }[currentStep];
+      syncRelaxationButtonText();
+
       // Render content HTML
       container.innerHTML = `
         <h2>${title}</h2>
@@ -530,9 +489,6 @@
         </div>
         <div class="callout-box callout-takeaway">
           ${htmlTakeaway}
-        </div>
-        <div class="step-controls" style="margin-top: 0.5rem; display: flex; width: 100%;">
-          ${controlsHTML}
         </div>
       `;
 
@@ -577,20 +533,6 @@
     function setStep(stepNum, fromUserNav = false) {
       currentStep = stepNum;
       renderStep(true);
-
-      // Ergonomic Auto-Scroll on Mobile when advancing steps
-      if (fromUserNav && window.innerWidth <= 1024) {
-        const layoutEl = document.querySelector('.main-layout');
-        if (layoutEl) {
-          const headerOffset = 60;
-          const elementPosition = layoutEl.getBoundingClientRect().top;
-          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-          window.scrollTo({
-            top: offsetPosition,
-            behavior: "smooth"
-          });
-        }
-      }
     }
 
     // Next step click handler
@@ -647,10 +589,10 @@
       if (!relaxBtn) return;
       
       if (to_relax) {
-        relaxBtn.innerText = "Stop Lloyd Relaxation";
+        relaxBtn.innerText = "Stop";
         relaxBtn.className = "btn btn-active";
       } else {
-        relaxBtn.innerText = "Run Lloyd Relaxation";
+        relaxBtn.innerText = "Even out the cells";
         relaxBtn.className = "btn btn-primary";
       }
     }

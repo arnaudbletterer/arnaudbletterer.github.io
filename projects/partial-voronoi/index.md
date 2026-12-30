@@ -1,6 +1,6 @@
 ---
 layout: visualizer
-title: "Didactic Guide: Partial Voronoi Diagrams"
+title: "Partial Voronoi Diagrams"
 real_world_context:
   badge: "Robotics, Cell Towers & Supercomputing"
   icon: "fa-solid fa-map-location-dot"
@@ -65,6 +65,7 @@ math_terms:
     desc: 'A closed disk centered at vertex $v$ with a radius equal to the distance from $v$ to the site $\mathbf{s}_i$.'
 steps:
   - title: "1. Voronoi Partitioning"
+    caption: "Each colour is one dot's territory: every place in it is closer to that dot than to any other."
     intuitive_title: "1. Nearest Coffee Shop Territories"
     description: >
       A Voronoi diagram partitions a space based on distance to generator points (sites). Each cell represents the region of space closer to its site than to any other site:
@@ -74,12 +75,13 @@ steps:
       Imagine dropping pins for coffee shops across a city map. Every person walking through town wants to visit the shop closest to them.
 
       If you color every spot on the map by its nearest shop, straight dividing lines naturally appear halfway between them. These territories are called **Voronoi cells**. Every point inside a cell is closer to its own shop than to any other shop in town.
-    instruction: "🎮 **Play:** Click anywhere on the white canvas to insert new generator sites. Watch the cell boundaries dynamically recalculate and adapt."
-    intuitive_instruction: "🎮 **What to try:** Click anywhere on the white canvas to add new shops. Watch the colorful territory boundaries dynamically snap and redraw around your clicks."
+    instruction: "🎮 **Play:** Click anywhere on the canvas to insert new generator sites. Watch the cell boundaries dynamically recalculate and adapt."
+    intuitive_instruction: "🎮 **What to try:** Click anywhere on the canvas to add new shops. Watch the colorful territory boundaries dynamically snap and redraw around your clicks."
     takeaway: "💡 **Key Insight:** Standard Voronoi partitioning is **globally dependent**. Adding or moving a single site can affect cell boundaries far away."
     intuitive_takeaway: "💡 **The Big Idea:** Standard Voronoi territories are globally connected. Adding a single new shop can cause boundary lines to shift and ripple outward."
 
   - title: "2. Lloyd's Relaxation (CVT)"
+    caption: "Press Even out the cells: each dot walks to the middle of its territory until the cells look alike."
     intuitive_title: "2. The Honeycomb Effect"
     description: >
       Lloyd's algorithm is an iterative optimization process that moves each site to the geometric center (centroid) of its cell, redistributing them uniformly:
@@ -89,12 +91,13 @@ steps:
       If several coffee shops are clustered right next to each other, parts of the city are overcrowded while other neighborhoods are ignored.
 
       Lloyd's algorithm gently nudges each shop toward the center of its territory. Over several steps, the shops push apart evenly, settling into a beautifully balanced hexagonal honeycomb pattern, just like honeybees constructing a hive with maximum space and minimum wax.
-    instruction: "🎮 **Play:** Click **Run Lloyd Relaxation** to watch the cells relax into a uniform honeycomb partition. Click the canvas to add sites during optimization."
-    intuitive_instruction: "🎮 **What to try:** Click **Run Lloyd Relaxation**. Watch the irregular polygons smooth out and settle into a calm, uniform honeycomb lattice."
+    instruction: "🎮 **Play:** Click **Even out the cells** to watch the cells relax into a uniform honeycomb partition. Click the canvas to add sites during optimization."
+    intuitive_instruction: "🎮 **What to try:** Click **Even out the cells**. Watch the irregular polygons smooth out and settle into a calm, uniform honeycomb lattice."
     takeaway: "💡 **Key Insight:** Computing centroids requires integrating over entire cells. In a global setting, this creates tight synchronization locks, making parallel processing impossible."
     intuitive_takeaway: "💡 **The Big Idea:** Rebalancing territories requires recalculating every cell. In massive simulations, this creates a major bottleneck: computers cannot easily divide the work because every cell depends on its neighbors."
 
   - title: "3. Partially Explored Domains & The Voronoi Basin"
+    caption: "Click a bright cell: if its dashed circles stay out of the dark, unseen points cannot change it."
     intuitive_title: "3. Fog of War & The Safety Bubble"
     description: >
       In physical domains (such as robotic mapping or partial sensor scans), we only know generator sites within a **known region** (the clear central region), while the surrounding space remains a completely **unknown region**.
@@ -114,14 +117,15 @@ steps:
     intuitive_takeaway: "💡 **The Big Idea (The Locality Theorem):** You do not need to scan the entire world to trust your local map. The safety bubble proves when local information is already complete and final."
 
   - title: "4. Domain Barrier & Parallel Relaxation"
+    caption: "The wavy border acts as a wall: the cells even out without leaving the known area."
     intuitive_title: "4. Divide and Conquer in Parallel"
     description: "To separate the known region from the unknown surrounding region during optimization, we treat the irregular wobbly border as a physical **barrier segment**. Known sites inside the center cannot have their cells cross this barrier during relaxation."
     intuitive_description: >
       Because our safety bubble mathematically insulates known cells from the unknown darkness, we can turn the boundary into a solid wall.
 
       Known points inside relax and pack against this barrier, never leaking into the unexplored territory. This breakthrough allows supercomputers to chop a gigantic 3D model into thousands of independent pieces, optimizing all of them in parallel across multiple processors with zero lag and zero communication locks.
-    instruction: "🎮 **Play:** Click **Run Lloyd Relaxation**. Observe how the cells relax and pack perfectly against the wobbly boundary, never bleeding into the outer unknown region."
-    intuitive_instruction: "🎮 **What to try:** Click **Run Lloyd Relaxation**. Notice how the cells pack snugly against the wobbly border without ever bleeding into the dark outer fog."
+    instruction: "🎮 **Play:** Click **Even out the cells**. Observe how the cells relax and pack perfectly against the wobbly boundary, never bleeding into the outer unknown region."
+    intuitive_instruction: "🎮 **What to try:** Click **Even out the cells**. Notice how the cells pack snugly against the wobbly border without ever bleeding into the dark outer fog."
     takeaway: "💡 **Key Insight (Distributed CVT):** By treating the wobbly boundary as a barrier, we decouple the domains. This allows us to run Lloyd's relaxation on separate sub-domains in parallel with zero communication overhead, enabling massive scaling."
     intuitive_takeaway: "💡 **The Big Idea (Parallel Scalability):** Decoupling territory optimization allows massive geometry datasets, from city scale 3D LiDAR to millions of biological cells, to be processed in parallel at lightning speed."
 ---

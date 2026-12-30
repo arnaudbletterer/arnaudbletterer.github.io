@@ -326,7 +326,22 @@ function resetPoints() {
   stopPropagation();
   mstEdges = [];
   generateShapePoints();
+  probeSamplePoint();
   redraw();
+}
+
+// Restore the default shape and parameters
+function resetDemo() {
+  const defaults = { "shape-select": "sinusoid", "slider-epsilon": 45, "slider-noise": 8 };
+  Object.entries(defaults).forEach(([id, value]) => {
+    document.getElementById(id).value = value;
+  });
+  currentShape = "sinusoid";
+  searchRadius = 45;
+  noiseLevel = 8;
+  document.getElementById("val-epsilon").innerText = "45px";
+  document.getElementById("val-noise").innerText = "Medium";
+  resetPoints();
 }
 
 // Build Riemannian Graph MST using Prim's Algorithm
@@ -493,7 +508,7 @@ function stopPropagation() {
   
   const btn = document.getElementById("btn-mst-run");
   if (btn) {
-    btn.innerHTML = "⚡ Run MST Propagation";
+    btn.textContent = "Make the arrows agree";
     btn.classList.remove("btn-secondary");
     btn.classList.add("btn-primary");
   }
@@ -518,7 +533,7 @@ function runMSTPropagation() {
   
   const btn = document.getElementById("btn-mst-run");
   if (btn) {
-    btn.innerHTML = "⏹️ Stop Propagation";
+    btn.textContent = "Stop";
     btn.classList.add("btn-secondary");
     btn.classList.remove("btn-primary");
   }
@@ -804,23 +819,23 @@ function onStepChange(step) {
   activeStep = step;
   stopPropagation();
   
-  // Set step state properties
-  const mstContainer = document.getElementById("mst-btn-container");
   const scrambleBtn = document.getElementById("btn-scramble");
-  
-  if (mstContainer) {
-    mstContainer.style.display = (step === 3) ? "flex" : "none";
-  }
   if (scrambleBtn) {
-    scrambleBtn.style.display = (step === 3) ? "block" : "none";
+    scrambleBtn.style.display = (step === 3) ? "" : "none";
   }
-  
+
   // Scramble normals if entering step 2 or 3 to demonstrate ambiguity/orient state
   if (step >= 2) {
     scrambleNormalDirections();
   }
-  
+
+  probeSamplePoint();
   redraw();
+}
+
+// Steps 1 and 2 open with one point already probed, so there is something to see
+function probeSamplePoint() {
+  hoveredPoint = activeStep < 3 ? rawPoints[30] : null;
 }
 
 // Handle theme switching callbacks
@@ -881,6 +896,7 @@ window.addEventListener('DOMContentLoaded', () => {
   const runBtn = document.getElementById("btn-mst-run");
   if (runBtn) {
     runBtn.addEventListener("click", () => {
+      if (activeStep !== 3) setStep(3);
       runMSTPropagation();
     });
   }

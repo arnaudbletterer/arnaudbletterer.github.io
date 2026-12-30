@@ -68,22 +68,17 @@
   <!-- Top Header Nav -->
   <header class="site-header">
     <div class="header-left">
-      <a href="/" class="back-link">
+      <a href="/" class="back-link" aria-label="Home">
         <i class="fa-solid fa-arrow-left" style="font-size:0.85rem;"></i>
-        Home
+        <span>Home</span>
       </a>
       <div class="header-title">
         <h1>{{ page.title }}</h1>
-        <p>{{ page.subtitle | default: 'Interactive Visual Demonstration' }}</p>
+        <p class="byline">by <a href="/">Arnaud Bletterer</a></p>
       </div>
     </div>
     
     <div class="header-right">
-      <div class="status-badges">
-        <div class="badge badge-primary">
-          Step <span id="current-step-badge">1</span> of {{ page.steps | size }}
-        </div>
-      </div>
       <button class="theme-btn" id="theme-toggle-btn" aria-label="Toggle Theme">
         <i class="fa-solid fa-sun sun-icon"></i>
         <i class="fa-solid fa-moon moon-icon"></i>
@@ -94,6 +89,11 @@
   <!-- Layout Grid -->
   <div class="main-layout">
     
+    <!-- Workspace Content Area -->
+    <main class="workspace-content">
+      {{ content }}
+    </main>
+
     <!-- Sidebar - Didactic Guide -->
     <aside class="guide-panel">
       <div class="guide-card">
@@ -110,20 +110,6 @@
             </button>
           </div>
         </div>
-
-        {% if page.real_world_context %}
-        <!-- Real-World Context Card -->
-        <div class="real-world-context-card" id="real-world-context-card">
-          <div class="context-header">
-            <span class="context-badge">
-              <i class="{{ page.real_world_context.icon | default: 'fa-solid fa-sparkles' }}"></i>
-              {{ page.real_world_context.badge }}
-            </span>
-          </div>
-          <h3 class="context-title">{{ page.real_world_context.title | default: 'Why It Matters' }}</h3>
-          <p class="context-summary">{{ page.real_world_context.summary }}</p>
-        </div>
-        {% endif %}
 
         <!-- Stepper header -->
         <div class="stepper">
@@ -142,14 +128,23 @@
           <button class="btn" id="prev-btn" onclick="prevStep()">← Previous</button>
           <button class="btn btn-primary" id="next-btn" onclick="nextStep()">Next Step →</button>
         </div>
+
+        {% if page.real_world_context %}
+        <!-- Real-World Context Card -->
+        <div class="real-world-context-card" id="real-world-context-card">
+          <div class="context-header">
+            <span class="context-badge">
+              <i class="{{ page.real_world_context.icon | default: 'fa-solid fa-sparkles' }}"></i>
+              {{ page.real_world_context.badge }}
+            </span>
+          </div>
+          <h3 class="context-title">{{ page.real_world_context.title | default: 'Why It Matters' }}</h3>
+          <p class="context-summary">{{ page.real_world_context.summary }}</p>
+        </div>
+        {% endif %}
         {% include demo_links.html %}
       </div>
     </aside>
-
-    <!-- Workspace Content Area -->
-    <main class="workspace-content">
-      {{ content }}
-    </main>
   </div>
 
   <!-- Custom Scripts specified in frontmatter -->
@@ -224,6 +219,7 @@
         description: {{ step.description | jsonify }},
         instruction: {{ step.instruction | jsonify }},
         takeaway: {{ step.takeaway | jsonify }},
+        caption: {{ step.caption | jsonify }},
         intuitive_title: {{ step.intuitive_title | default: step.title | jsonify }},
         intuitive_description: {{ step.intuitive_description | default: step.description | jsonify }},
         intuitive_instruction: {{ step.intuitive_instruction | default: step.instruction | jsonify }},
@@ -265,6 +261,7 @@
     function renderStep(runHook = false) {
       const step = stepsData[currentStep];
       const container = document.getElementById('step-container');
+      document.getElementById('stage-caption').textContent = step.caption;
       
       const isIntuitive = (currentMode === 'intuitive');
       const title = isIntuitive && step.intuitive_title ? step.intuitive_title : step.title;
@@ -275,8 +272,6 @@
       const htmlDesc = parseMarkdownWithMath(desc);
       const htmlInst = parseMarkdownWithMath(inst);
       const htmlTakeaway = parseMarkdownWithMath(takeaway);
-      
-      document.getElementById('current-step-badge').innerText = currentStep;
       
       // Update Stepper Dots
       for (let i = 1; i <= totalSteps; i++) {
@@ -336,20 +331,6 @@
       if (step < 1 || step > totalSteps) return;
       currentStep = step;
       renderStep(true);
-
-      // Ergonomic Auto-Scroll on Mobile when advancing steps
-      if (fromUserNav && window.innerWidth <= 1024) {
-        const layoutEl = document.querySelector('.main-layout');
-        if (layoutEl) {
-          const headerOffset = 60;
-          const elementPosition = layoutEl.getBoundingClientRect().top;
-          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-          window.scrollTo({
-            top: offsetPosition,
-            behavior: "smooth"
-          });
-        }
-      }
     }
 
     function prevStep() {

@@ -231,7 +231,6 @@ function applyBilateralFilter() {
   updateKernelCanvas();
   drawIntensityProfile();
   updateSVGOverlay();
-  updateProfileExplanation();
 }
 
 // Draw the source (noisy/clean) and filtered result images
@@ -638,7 +637,6 @@ function handleMouseMove(e) {
   updateKernelCanvas();
   drawIntensityProfile();
   updateSVGOverlay();
-  updateProfileExplanation();
 }
 
 function handleTouchMove(e) {
@@ -661,8 +659,7 @@ function handleTouchMove(e) {
     updateKernelCanvas();
     drawIntensityProfile();
     updateSVGOverlay();
-    updateProfileExplanation();
-  }
+    }
 }
 
 function handleMouseLeave() {
@@ -671,58 +668,6 @@ function handleMouseLeave() {
   updateKernelCanvas();
   drawIntensityProfile();
   updateSVGOverlay();
-  updateProfileExplanation();
-}
-
-function updateProfileExplanation() {
-  const explanationEl = document.getElementById('profile-explanation');
-  if (!explanationEl) return;
-  
-  let text = "";
-  if (activeFilterStep === 1) {
-    text = "📊 <b>Step 1 (Gaussian Blur):</b> The blue line averages pixel intensities purely based on spatial distance. Notice how it rounds off the sharp vertical step-edge, turning the clean boundary into a lazy, blurred slope.";
-  } else if (activeFilterStep === 2) {
-    text = "📊 <b>Step 2 (Similarity Tolerance):</b> The green similarity weights ignore spatial distance. Probing near the edge shows high weights only for pixels on the <i>same</i> side of the boundary, while completely ignoring the other side.";
-  } else {
-    text = "📊 <b>Step 3 (Bilateral Filter):</b> The blue line combines proximity and color similarity. Probing the edge shows a cropped weight circle that smooths noise on both sides but respects the boundary, keeping the vertical step razor-sharp.";
-  }
-  
-  explanationEl.innerHTML = text;
-}
-
-// Mobile Segmented Tab Manager
-let currentMobileTab = 'input';
-
-function setMobileBilateralTab(tabKey) {
-  currentMobileTab = tabKey;
-  
-  const cols = {
-    'input': document.getElementById('col-canvas-input'),
-    'kernel': document.getElementById('col-canvas-kernel'),
-    'output': document.getElementById('col-canvas-output')
-  };
-  const btns = {
-    'input': document.getElementById('tab-btn-input'),
-    'kernel': document.getElementById('tab-btn-kernel'),
-    'output': document.getElementById('tab-btn-output')
-  };
-  
-  Object.keys(cols).forEach(key => {
-    if (cols[key]) {
-      if (key === tabKey) {
-        cols[key].classList.add('is-active');
-      } else {
-        cols[key].classList.remove('is-active');
-      }
-    }
-    if (btns[key]) {
-      if (key === tabKey) {
-        btns[key].classList.add('active');
-      } else {
-        btns[key].classList.remove('active');
-      }
-    }
-  });
 }
 
 // Hook called by general_visualizer layout when the step changes
@@ -732,15 +677,9 @@ function onStepChange(step) {
   // Refresh filter state
   applyBilateralFilter();
   
-  // On step change, smartly auto-activate relevant mobile view
-  if (window.innerWidth <= 768) {
-    if (step === 1 || step === 2) {
-      setMobileBilateralTab('kernel');
-    } else if (step === 3) {
-      setMobileBilateralTab('output');
-    }
-  }
-  
+  document.getElementById('btn-blur').setAttribute('aria-pressed', step === 1);
+  document.getElementById('btn-bilateral').setAttribute('aria-pressed', step === 3);
+
   const labels = [
     "Space Kernel ($k_s$)",
     "Range Kernel ($k_r$)",
@@ -763,26 +702,11 @@ function onStepChange(step) {
   const sliderGroupR = document.getElementById('group-slider-r');
   
   if (sliderGroupS && sliderGroupR) {
-    if (step === 1) {
-      sliderGroupS.style.opacity = '1';
-      sliderGroupS.style.pointerEvents = 'auto';
-      sliderGroupR.style.opacity = '0.35';
-      sliderGroupR.style.pointerEvents = 'none';
-    } else if (step === 2) {
-      sliderGroupS.style.opacity = '0.35';
-      sliderGroupS.style.pointerEvents = 'none';
-      sliderGroupR.style.opacity = '1';
-      sliderGroupR.style.pointerEvents = 'auto';
-    } else {
-      sliderGroupS.style.opacity = '1';
-      sliderGroupS.style.pointerEvents = 'auto';
-      sliderGroupR.style.opacity = '1';
-      sliderGroupR.style.pointerEvents = 'auto';
-    }
+    sliderGroupS.style.visibility = step === 2 ? 'hidden' : '';
+    sliderGroupR.style.visibility = step === 1 ? 'hidden' : '';
   }
-  
+
   updateSVGOverlay();
-  updateProfileExplanation();
 }
 
 // Hook for layout theme changes
