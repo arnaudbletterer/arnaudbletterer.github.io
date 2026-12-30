@@ -1030,7 +1030,7 @@
   {% if page.date %}
   {% assign read_time = content | number_of_words | divided_by: 200 | at_least: 1 %}
   <header class="article-header stage">
-    <img class="article-art" src="{{ '/media/covers/' | append: page.slug | append: '.svg' | relative_url }}" width="400" height="300" alt="">
+    <img class="article-art" src="{{ '/media/covers/' | append: page.slug | append: '.svg' | relative_url }}#play" width="400" height="300" alt="">
     <div class="stage-inner">
       <p class="article-topics">{% for h in page.highlights %}<span class="topic" data-topic="{{ h | split: ' ' | last | downcase }}">{{ h | split: ' ' | last }}</span>{% endfor %}</p>
       <h1 class="article-title{% if page.title.size > 55 %} is-long{% endif %}">{{ page.title }}</h1>

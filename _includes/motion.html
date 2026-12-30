@@ -31,3 +31,26 @@
 }
 .portrait { position: relative; display: block; isolation: isolate; align-self: start; justify-self: start; }
 </style>
+<script>
+  // Article drawings are still; one plays while you point at (or tab to) its entry.
+  (function () {
+    var ENTRY = 'ul.grid > li, .lead, .next-card';
+    function play(target, on) {
+      var entry = target.closest && target.closest(ENTRY);
+      var img = entry && entry.querySelector('img[src*="/media/covers/"]:not(.article-art)');
+      if (!img) return null;
+      var src = img.getAttribute('src').split('#')[0] + (on ? '#play' : '');
+      if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+      return entry;
+    }
+    ['pointerover', 'focusin'].forEach(function (type) {
+      document.addEventListener(type, function (e) { play(e.target, true); });
+    });
+    ['pointerout', 'focusout'].forEach(function (type) {
+      document.addEventListener(type, function (e) {
+        var entry = e.target.closest && e.target.closest(ENTRY);
+        if (entry && !entry.contains(e.relatedTarget)) play(e.target, false);
+      });
+    });
+  })();
+</script>
