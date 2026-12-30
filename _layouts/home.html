@@ -167,8 +167,8 @@
 
     .writing { list-style: none; margin: 1.5rem 0; }
     .writing li { border-bottom: 1px solid var(--border); }
-    .writing a { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.25rem 1.5rem; padding-block: 1.1rem; text-decoration: none; color: inherit; }
-    .writing time { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); padding-top: 0.2rem; }
+    .writing a { display: grid; grid-template-columns: 11rem minmax(0, 1fr); align-items: center; gap: 0 1.75rem; padding-block: 1rem; text-decoration: none; color: inherit; }
+    .writing time { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); display: block; margin-bottom: 0.25rem; }
     .writing strong { display: block; font-size: 1.05rem; }
     .writing a:hover strong { color: var(--primary); }
     .writing span span { font-size: 0.88rem; color: var(--text-muted); }
@@ -192,7 +192,7 @@
     @media (max-width: 500px) {
       .story dl { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
       .story dd { margin-bottom: 0.75rem; }
-      .writing a { grid-template-columns: minmax(0, 1fr); }
+      .writing a { grid-template-columns: 6rem minmax(0, 1fr); gap: 0 1rem; align-items: start; }
     }
     {% include poster_styles.html %}
   </style>
@@ -331,8 +331,8 @@
         {% for post in site.posts limit: 4 %}
         <li>
           <a href="{{ post.url | relative_url }}">
-            <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %d, %Y" }}</time>
-            <span><strong>{{ post.title }}</strong><span>{{ post.description }}</span></span>
+            {% include post_cover.html post=post %}
+            <span><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %d, %Y" }}</time><strong>{{ post.title }}</strong><span>{{ post.description }}</span></span>
           </a>
         </li>
         {% endfor %}
