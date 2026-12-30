@@ -46,7 +46,7 @@ My core philosophy is that research and development must remain directly aligned
 
 <div class="cv-job-head"><h3>Research Team Leader &amp; Research Engineer</h3><span class="cv-date">March 2023 - June 2026</span></div>
 
-<p class="cv-org"><a href="https://qlatin.com" target="_blank">Quartier Latin</a> (Since Jan 2026, spin-off) &amp; <a href="https://quantificare.com" target="_blank">QuantifiCare</a> (Mar 2023 - Dec 2025)</p>
+<p class="cv-org"><a href="https://qlatin.com" target="_blank">Quartier Latin</a> (Since Jan 2026, spin-off of QuantifiCare) &amp; <a href="https://quantificare.com" target="_blank">QuantifiCare</a> (Mar 2023 - Dec 2025)</p>
 
 * Led and mentored a team of up to 7 researchers, aligning activities with production deliverables.
 * Professionalized workflows by introducing automated validation pipelines for image processing and AI.
