@@ -158,16 +158,52 @@
 
     // Generate path definition for wobbly boundary
     // Shortest distance from a point to the drawn border.
+        const borderPoints = Array.from({ length: 360 }, (_, i) => {
+            const angle = (i * 2 * Math.PI) / 360;
+            const r = 160 + 18 * Math.sin(6 * angle) + 12 * Math.cos(4 * angle);
+            return [300 + r * Math.cos(angle), 250 + r * Math.sin(angle)];
+        });
         function distanceToBorder(p) {
-            const n = 360;
-            const at = i => {
-                const angle = (i * 2 * Math.PI) / n;
-                const r = 160 + 18 * Math.sin(6 * angle) + 12 * Math.cos(4 * angle);
-                return [300 + r * Math.cos(angle), 250 + r * Math.sin(angle)];
-            };
             let best = Infinity;
-            for (let i = 0; i < n; ++i) best = Math.min(best, Math.hypot(p[0] - at(i)[0], p[1] - at(i)[1]));
-            return best;
+            for (const q of borderPoints) best = Math.min(best, (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2);
+            return Math.sqrt(best);
+        }
+
+        // The part of a cell that no unseen point can take: every x closer to its
+        // site than to the border. It is star shaped around the site, so walk rays
+        // out from the site until they leave the cell or that region.
+        function certainPart(cell, s) {
+            const angles = Array.from({ length: 90 }, (_, i) => (i * 2 * Math.PI) / 90)
+                .concat(cell.map(v => (Math.atan2(v[1] - s[1], v[0] - s[0]) + 2 * Math.PI) % (2 * Math.PI)))
+                .sort((a, b) => a - b);
+            return angles.map(angle => {
+                const ux = Math.cos(angle), uy = Math.sin(angle);
+                let edge = Infinity;
+                for (let i = 0; i < cell.length; ++i) {
+                    const p = cell[i], q = cell[(i + 1) % cell.length];
+                    const ex = q[0] - p[0], ey = q[1] - p[1];
+                    const den = ux * ey - uy * ex;
+                    if (Math.abs(den) < 1e-9) continue;
+                    const t = ((p[0] - s[0]) * ey - (p[1] - s[1]) * ex) / den;
+                    const k = ((p[0] - s[0]) * uy - (p[1] - s[1]) * ux) / den;
+                    if (t >= 0 && k >= -1e-6 && k <= 1 + 1e-6) edge = Math.min(edge, t);
+                }
+                if (edge === Infinity) edge = 0;
+                const safe = t => {
+                    const x = [s[0] + t * ux, s[1] + t * uy];
+                    return isInsideKnownDomain(x) && t <= distanceToBorder(x);
+                };
+                let t = edge;
+                if (!safe(edge)) {
+                    let lo = 0, hi = edge;
+                    for (let i = 0; i < 12; ++i) {
+                        const mid = (lo + hi) / 2;
+                        if (safe(mid)) lo = mid; else hi = mid;
+                    }
+                    t = lo;
+                }
+                return [s[0] + t * ux, s[1] + t * uy];
+            });
         }
 
         function getBoundaryPathString() {
@@ -853,6 +889,26 @@
           .attr("stroke", "var(--stage)")
           .attr("fill", "#ffffff")
           .attr("stroke-width", "1.5px");
+      }
+
+      // Step 3 colours only what is already certain; the rest of each cell stays outlined.
+      svgEl.select(".certain-regions").remove();
+      if (currentStep === 3) {
+        const certain = svgEl.insert("g", ".sites").attr("class", "certain-regions").style("pointer-events", "none");
+        for (let i = 0; i < sites.length && i < polyNodes.length; i++) {
+          polyNodes[i].setAttribute("fill", "var(--stage)");
+          polyNodes[i].setAttribute("stroke", "rgba(238, 243, 255, 0.3)");
+          if (!polygons[i]) continue;
+          certain.append("path")
+            .attr("d", "M" + certainPart(polygons[i], sites[i]).join("L") + "Z")
+            .attr("fill", cellFillColors[i])
+            .attr("fill-opacity", last_cell_selected === -1 || i === last_cell_selected ? 1 : 0.35);
+        }
+      } else {
+        for (let i = 0; i < sites.length && i < polyNodes.length; i++) {
+          polyNodes[i].setAttribute("fill", cellFillColors[i]);
+          polyNodes[i].setAttribute("stroke", "var(--stage)");
+        }
       }
 
       // Step 3 dims the other cells so the selected one and its disks stand out

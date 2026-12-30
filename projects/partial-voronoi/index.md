@@ -108,7 +108,7 @@ steps:
 
   - title: "3. Partially Explored Domains & The Voronoi Basin"
     tab: "Certainty"
-    caption: "Click a bright cell: if its dashed circles stay out of the dark, unseen points cannot change it."
+    caption: "Colour marks what unseen points can never take. Click a cell: if its dashed circles stay out of the dark, the whole cell is final."
     intuitive_title: "3. Fog of War & The Safety Bubble"
     description: >
       In physical domains (such as robotic mapping or partial sensor scans), we only know generator sites within a **known region** (the clear central region), while the surrounding space remains a completely **unknown region**.
