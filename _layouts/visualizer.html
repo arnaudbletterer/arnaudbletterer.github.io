@@ -772,6 +772,8 @@
     let spawnInterval = null;
     let batchSites = [];
     let batchScheduled = false;
+    let touchStart = null;
+    let touchAxis = null;
 
     function flushBatch() {
       batchScheduled = false;
@@ -821,22 +823,12 @@
           }
         }, 80);
       })
+      // Taps reach the demo through the emulated mouse and click events, so nothing
+      // happens here: a swipe that scrolls the page must not paint or select.
       .on("touchstart", function() {
-        if (d3.event && d3.event.touches && d3.event.touches.length > 0) {
-          d3.event.preventDefault();
-          mouse_is_clicking = true;
-          const coords = d3.touches(this)[0];
-          mouse_pos = coords;
-          
-          if (to_manipulate && (currentStep < 3 || isInsideKnownDomain(coords))) {
-            queueSite(coords);
-          } else if (!to_manipulate && with_cell_hovering && diagram) {
-            var found = diagram.find(coords[0], coords[1]);
-            if (found) {
-              highlightCell(found.index);
-            }
-          }
-        }
+        const touches = d3.event.touches;
+        touchStart = touches.length === 1 ? [touches[0].clientX, touches[0].clientY] : null;
+        touchAxis = null;
       })
       .on("mouseup mouseleave touchend touchcancel", function() {
         mouse_is_clicking = false;
@@ -861,18 +853,25 @@
         }
       })
       .on("touchmove", function() {
-        if (d3.event && d3.event.touches && d3.event.touches.length > 0) {
-          d3.event.preventDefault();
-          const coords = d3.touches(this)[0];
-          mouse_pos = coords;
-          if (to_manipulate && mouse_is_clicking) {
-            if (currentStep >= 3 && !isInsideKnownDomain(coords)) return;
-            queueSite(coords);
-          } else if (!to_manipulate && with_cell_hovering && diagram) {
-            var found = diagram.find(coords[0], coords[1]);
-            if (found) {
-              highlightCell(found.index);
-            }
+        const touches = d3.event.touches;
+        if (!touchStart || touches.length !== 1) return;
+        // touch-action leaves vertical swipes to the page: only horizontal drags act
+        if (!touchAxis) {
+          const dx = Math.abs(touches[0].clientX - touchStart[0]);
+          const dy = Math.abs(touches[0].clientY - touchStart[1]);
+          if (Math.hypot(dx, dy) < 5) return;
+          touchAxis = dx > dy ? 'x' : 'y';
+        }
+        if (touchAxis !== 'x') return;
+        const coords = d3.touches(this)[0];
+        mouse_pos = coords;
+        if (to_manipulate) {
+          if (currentStep >= 3 && !isInsideKnownDomain(coords)) return;
+          queueSite(coords);
+        } else if (with_cell_hovering && diagram) {
+          var found = diagram.find(coords[0], coords[1]);
+          if (found) {
+            highlightCell(found.index);
           }
         }
       })

@@ -921,7 +921,6 @@ window.addEventListener('DOMContentLoaded', () => {
   // Touchmove dragging listener to probe point cloud smoothly on mobile
   svg.on("touchmove", function() {
     if (d3.event && d3.event.touches && d3.event.touches.length > 0) {
-      d3.event.preventDefault();
       const coords = d3.touches(this)[0];
       if (coords) {
         let closest = null;

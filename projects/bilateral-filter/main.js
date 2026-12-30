@@ -643,7 +643,6 @@ function handleMouseMove(e) {
 
 function handleTouchMove(e) {
   if (e.touches.length > 0) {
-    e.preventDefault(); // Prevent scrolling while probing canvas
     const touch = e.touches[0];
     const targetCanvas = e.currentTarget || canvasInput;
     const rect = targetCanvas.getBoundingClientRect();
@@ -800,9 +799,10 @@ window.addEventListener('DOMContentLoaded', () => {
     if (!canv) return;
     canv.addEventListener('mousemove', handleMouseMove);
     canv.addEventListener('mouseleave', handleMouseLeave);
-    canv.addEventListener('touchstart', handleTouchMove, { passive: false });
-    canv.addEventListener('touchmove', handleTouchMove, { passive: false });
+    canv.addEventListener('touchstart', handleTouchMove, { passive: true });
+    canv.addEventListener('touchmove', handleTouchMove, { passive: true });
     canv.addEventListener('touchend', handleMouseLeave);
+    canv.addEventListener('touchcancel', handleMouseLeave);
   });
   
   // Attach sliders
