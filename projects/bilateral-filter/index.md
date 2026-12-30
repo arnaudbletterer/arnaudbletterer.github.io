@@ -7,7 +7,7 @@ real_world_context:
   badge: "Smartphone Cameras & Portrait Mode"
   icon: "fa-solid fa-camera-retro"
   title: "Why this matters in daily life"
-  summary: "Have you ever wondered how your smartphone camera smooths out skin blemishes and grainy sensor noise in low light without turning your eyelashes, pupils, or glasses into a blurry smear? That is the bilateral filter at work."
+  summary: "Have you ever wondered how your smartphone camera smooths out skin blemishes and grainy sensor noise in low light without turning your eyelashes, pupils, or glasses into a blurry smear? The bilateral filter is one classic answer."
 custom_scripts:
   - "main.js"
 lede: "Remove the noise from an image without blurring its edges."
