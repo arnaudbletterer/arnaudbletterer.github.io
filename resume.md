@@ -15,7 +15,7 @@ Expert Research Engineer
 
 <div id="webaddress">
     <a href="media/arnaud-bletterer-cv.pdf?v={{ site.time | date: '%s' }}" target="_blank" class="pdf-link"><i class="fa-regular fa-file-pdf"></i>PDF Version</a>
-    <a href="resume-deck/" target="_blank" class="pdf-link slides-link"><i class="fa-solid fa-display"></i>Slides</a>
+    <a href="resume-deck/" target="_blank" class="pdf-link slides-link wide-only"><i class="fa-solid fa-display"></i>Slides</a>
     <a href="mailto:arnaud.bletterer@gmail.com" target="_blank" class="contact-email"><i class="fa-regular fa-envelope"></i>Mail</a>
     <a href="https://www.linkedin.com/in/arnaud-bletterer-5635b671/" target="_blank" class="contact-linkedin"><i class="fa-brands fa-linkedin"></i>LinkedIn</a>
 </div>
@@ -25,7 +25,7 @@ I am a curious research engineer and leader with a 12-year track record of bridg
 My core philosophy is that research and development must remain directly aligned with final software deliverables, ensuring a seamless and rapid transition from innovation to commercial implementation.
 
 > *Bernard of Chartres used to compare us to dwarfs perched on the shoulders of giants. He pointed out that we see more and farther than our predecessors, not because we have keener vision or greater height, but because we are lifted up and borne aloft on their gigantic stature.*
-> <cite>— Bernard of Chartres (recorded by John of Salisbury in <em>Metalogicon</em>, 1159)</cite>
+> <cite>Bernard of Chartres (recorded by John of Salisbury in <em>Metalogicon</em>, 1159)</cite>
 
 <section class="cv-section" markdown="1">
 
@@ -127,8 +127,8 @@ My core philosophy is that research and development must remain directly aligned
 
 <h2 id="publications">Publications</h2>
 
-I mostly published prior to joining the industry, in the fields of point cloud processing and 3D reconstruction from LiDAR acquisitions of cultural heritage sites.
-More recently, my research interests have also expanded towards image processing and machine learning of medical images.
+My earlier publications are on point cloud processing and 3D reconstruction from LiDAR acquisitions of cultural heritage sites.
+Since 2024 I have also published on image processing and machine learning of medical images.
 
 <div class="publications-list">
 
@@ -198,7 +198,7 @@ You can find the exhaustive list on [Google Scholar](https://scholar.google.com/
 
 I love spending my free time:
 * doing photography (you can find some of my work [here](https://sceyonara.abletterer.synology.me/){:target="_blank"} and [there](https://www.instagram.com/sceyonara/){:target="_blank"})
-* doing recreative programming
+* doing recreational programming
 * generating beautiful renderings with Blender
 * playing bass guitar
 
