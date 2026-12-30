@@ -72,7 +72,7 @@
       <h1>{{ page.title }}</h1>
       <p>{{ page.lede }}</p>
     </div>
-    <section class="demo-stage" data-theme="dark" aria-label="Interactive demo">
+    <section class="demo-stage" aria-label="Interactive demo">
       <div class="demo-stage-inner">
         <ol class="step-tabs">
           {% for step in page.steps %}<li><button type="button" onclick="setStep({{ forloop.index }})"><span>{{ forloop.index }}</span>{{ step.tab }}</button></li>{% endfor %}

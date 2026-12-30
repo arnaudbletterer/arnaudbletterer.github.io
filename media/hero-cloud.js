@@ -208,7 +208,7 @@
     colors.cells = [1, 2, 3, 4, 5, 6].map(n => read(`--cell-${n}`));
     colors.shaded = colors.cells.map(shades);
     colors.idle = shades(read('--cell-idle'));
-    colors.wave = shades('#ffffff');
+    colors.wave = shades(colors.text);
   }
 
   function resize() {
@@ -289,7 +289,7 @@
       ctx.fill();
       ctx.shadowBlur = 0;
       ctx.lineWidth = 3;
-      ctx.strokeStyle = '#ffffff';
+      ctx.strokeStyle = colors.text;
       ctx.stroke();
     });
   }

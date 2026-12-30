@@ -1,12 +1,12 @@
 /* Dark stage behind the main visual of each page, in both themes. Tokens are
    overridden locally so buttons, links and diagrams inside follow it. */
 .stage {
-  --text: #eef2fb;
-  --text-muted: #a9b6d0;
-  --primary: #7cb7ff;
-  --primary-soft: rgba(124, 183, 255, 0.14);
-  --bg-card: #141c33;
-  --border: rgba(148, 180, 255, 0.18);
+  --text: var(--stage-text);
+  --text-muted: var(--stage-muted);
+  --primary: var(--stage-primary);
+  --primary-soft: var(--stage-soft);
+  --bg-card: var(--stage-card);
+  --border: var(--stage-line);
   width: 100%;
   background: var(--stage);
   color: var(--text);
@@ -14,7 +14,7 @@
 }
 .stage-inner { width: min(1400px, 100% - 2.5rem); margin-inline: auto; padding-block: clamp(2rem, 5vw, 3.75rem); }
 .stage h1, .stage h2, .stage h3 { font-family: var(--font-title); color: var(--text); letter-spacing: -0.025em; line-height: 1.15; }
-.stage a:focus-visible, .stage button:focus-visible { outline-color: #7cb7ff; }
+.stage a:focus-visible, .stage button:focus-visible { outline-color: var(--stage-primary); }
 
 [data-topic="methodology"] { --topic: var(--cell-1); }
 [data-topic="leadership"] { --topic: var(--cell-2); }
@@ -26,3 +26,7 @@
 
 .cover { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; overflow: hidden; background: var(--stage); border-radius: var(--radius); }
 .cover img { width: 100%; height: 100%; object-fit: contain; }
+
+/* Illustrations are drawn for the dark stage. On light, invert lightness and keep hues;
+   #0a1020 becomes the light --stage (#e9efff). */
+:root:not([data-theme="dark"]) img:is([src*="media/covers/"], [src*="media/work/"]) { filter: invert(1) hue-rotate(180deg); }

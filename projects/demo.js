@@ -58,7 +58,6 @@ const Demo = (() => {
   function initTooltips(terms) {
     const scope = document.getElementById('step-container');
     const layer = document.createElement('div');
-    layer.setAttribute('data-theme', 'dark');
     const tip = document.createElement('div');
     tip.className = 'math-tooltip';
     tip.setAttribute('role', 'tooltip');

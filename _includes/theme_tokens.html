@@ -14,8 +14,9 @@
   --font-title:   'Montserrat', 'Inter', sans-serif;
   --font-mono:    'Fira Code', 'FiraCode', ui-monospace, monospace;
 
-  /* The dark stage and vivid cells of the home hero, the same in both themes. */
-  --stage: #0a1020; --cell-idle: #56678a;
+  /* The dark stage and vivid cells of the home hero, each with a light and a dark value. */
+  --stage: #e9efff; --stage-text: #0a1020; --stage-muted: #465372; --stage-primary: #0041aa;
+    --stage-card: #ffffff; --stage-raised: #d6e0fb; --stage-line: rgba(0, 65, 170, 0.2); --stage-soft: rgba(0, 65, 170, 0.1); --stage-glow: #ffffff; --cell-idle: #56678a;
   --cell-1: #1e90ff; --cell-2: #ff6a00; --cell-3: #00d68f;
   --cell-4: #b14dff; --cell-5: #ffd000; --cell-6: #ff2d75;
 
@@ -39,6 +40,8 @@
 }
 
 [data-theme="dark"] {
+    --stage: #0a1020; --stage-text: #eef3ff; --stage-muted: #a7b4cc; --stage-primary: #7db8ff;
+    --stage-card: #111a30; --stage-raised: #1c2b4f; --stage-line: rgba(125, 184, 255, 0.2); --stage-soft: rgba(125, 184, 255, 0.14); --stage-glow: #1b2a4d;
   --bg:           #0f1117;
   --bg-card:      #181c2a;
   --text:         #e2e8f0;

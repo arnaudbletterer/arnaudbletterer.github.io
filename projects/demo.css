@@ -4,7 +4,7 @@ body.demo-page { margin: 0; background: var(--bg); color: var(--text); font: 1re
 .demo-head, .demo-stage-inner, .demo-end { width: min(1400px, 100% - 2.5rem); margin-inline: auto; }
 
 .demo-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.5rem; padding: 1.25rem 0 1rem; }
-.demo-head { --text: #eef3ff; --text-muted: #a7b4cc; width: auto; margin: 0; padding-inline: max(1.25rem, (100% - 1400px) / 2); background: var(--stage); color: var(--text); }
+.demo-head { --text: var(--stage-text); --text-muted: var(--stage-muted); width: auto; margin: 0; padding-inline: max(1.25rem, (100% - 1400px) / 2); background: var(--stage); color: var(--text); }
 .demo-head h1 { margin: 0; font: 800 clamp(1.75rem, 3.6vw, 2.5rem)/1.1 var(--font-title); letter-spacing: -0.02em; }
 .demo-head p { margin: 0; color: var(--text-muted); font-size: 1.05rem; }
 
@@ -26,7 +26,7 @@ body.demo-page { margin: 0; background: var(--bg); color: var(--text); font: 1re
 .stage-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 0.5rem; }
 
 .control-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem 1.25rem; margin-top: 0.75rem; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 2.75rem; padding: 0.5rem 1.1rem; border: 1px solid rgba(238, 243, 255, 0.35); border-radius: 999px; background: rgba(10, 16, 32, 0.88); color: var(--text); font: 600 0.95rem var(--font-title); cursor: pointer; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 2.75rem; padding: 0.5rem 1.1rem; border: 1px solid var(--stage-line); border-radius: 999px; background: var(--stage-card); color: var(--text); font: 600 0.95rem var(--font-title); cursor: pointer; }
 .btn:hover { border-color: var(--text); }
 .btn:disabled { opacity: 0.4; cursor: default; }
 .btn-primary, .compare .btn[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--stage); }
@@ -34,14 +34,14 @@ body.demo-page { margin: 0; background: var(--bg); color: var(--text); font: 1re
 .field { display: flex; flex-wrap: wrap; justify-content: center; max-width: 100%; align-items: center; gap: 0 0.6rem; font-size: 0.9rem; color: var(--text-muted); }
 .field output, .field .val { min-width: 2.75rem; color: var(--text); font-family: var(--font-mono); }
 .field input[type="range"] { width: 8rem; height: 2.75rem; margin: 0; accent-color: var(--primary); cursor: pointer; }
-.field select { min-height: 2.75rem; max-width: 100%; padding: 0 0.6rem; border: 1px solid rgba(238, 243, 255, 0.35); border-radius: 999px; background: var(--stage); color: var(--text); font: inherit; }
+.field select { min-height: 2.75rem; max-width: 100%; padding: 0 0.6rem; border: 1px solid var(--stage-line); border-radius: 999px; background: var(--stage); color: var(--text); font: inherit; }
 .demo-page :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
 .step-panel h2 { margin: 0 0 0.75rem; font: 800 1.6rem/1.2 var(--font-title); }
 .step-panel h3 { margin: 1.25rem 0 0.5rem; font: 700 1rem var(--font-title); }
 .step-panel p { margin: 0 0 0.75rem; }
 .step-idea { font-size: 1.1rem; }
-.step-panel .step-try { margin: 1rem 0; padding: 0.9rem 1rem; background: #101a33; }
+.step-panel .step-try { margin: 1rem 0; padding: 0.9rem 1rem; background: var(--stage-card); }
 .step-more summary { min-height: 2.75rem; display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--primary); font-weight: 600; list-style: none; }
 .step-more summary::-webkit-details-marker { display: none; }
 .step-more summary::before { content: "+"; font: 700 1.3rem var(--font-mono); }
