@@ -42,5 +42,5 @@ function fullscreen() {
     <button class="ab-btn" type="button" aria-label="Toggle full screen" @click="fullscreen"><Icon name="expand" /></button>
     <button class="ab-btn" type="button" :aria-label="dark ? 'Switch to light theme' : 'Switch to dark theme'" @click="toggle"><Icon :name="dark ? 'sun' : 'moon'" /></button>
   </div>
-  <a v-if="small" class="ab-notice" href="https://arnaudbletterer.github.io/resume.html">Best on a larger screen. Open the web resume</a>
+  <Teleport to="body"><a v-if="small" class="ab-notice" href="https://arnaudbletterer.github.io/resume.html">Best on a larger screen. Open the web resume</a></Teleport>
 </template>

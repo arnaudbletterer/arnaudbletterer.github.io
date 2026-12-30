@@ -122,4 +122,4 @@
 #slide-container > div:has(> nav) { display: none; }
 .ab-foot.ab-stage { color: #a9b6d0; }
 
-.ab-notice { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 30; padding: 12px 16px; border-radius: 999px; background: var(--nd-accent); color: var(--nd-bg); font-size: 14px; text-align: center; text-decoration: none; }
+.ab-notice { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 30; padding: 12px 16px; border-radius: 999px; background: #0b57c2; color: #fff; font: 600 14px/1.4 system-ui, sans-serif; text-align: center; text-decoration: none; }
