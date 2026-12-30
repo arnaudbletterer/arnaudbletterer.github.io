@@ -594,6 +594,11 @@
       transition: background-color 0.3s ease, border-color 0.3s ease;
     }
 
+    /* Redraws replace the Voronoi shapes: target the svg so a touch drag is not lost */
+    #main_svg * {
+      pointer-events: none;
+    }
+
     .canvas-container {
       width: 100%;
       position: relative;
