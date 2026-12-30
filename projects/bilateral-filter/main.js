@@ -139,15 +139,17 @@ function generatePresetImage() {
 }
 
 // Compute the entire filter result instantly using pre-computed math lookup tables (Color Bilateral)
-function applyBilateralFilter() {
+// A stride above 1 samples only every stride-th neighbor: a cheap preview while dragging
+function applyBilateralFilter(stride = 1) {
   const source = hasNoise ? noisyPixels : cleanPixels;
   
   // 1. Pre-compute spatial Gaussian weight table (radius limited to 3*sigmaS)
   const spatialRadius = Math.ceil(sigmaS * 3);
   const spatialWeights = [];
   const sCoeff = 2 * sigmaS * sigmaS;
-  for (let dy = -spatialRadius; dy <= spatialRadius; dy++) {
-    for (let dx = -spatialRadius; dx <= spatialRadius; dx++) {
+  const first = -Math.floor(spatialRadius / stride) * stride; // keeps the center sampled
+  for (let dy = first; dy <= spatialRadius; dy += stride) {
+    for (let dx = first; dx <= spatialRadius; dx += stride) {
       const d2 = dx * dx + dy * dy;
       if (d2 <= spatialRadius * spatialRadius) {
         spatialWeights.push({
@@ -231,6 +233,22 @@ function applyBilateralFilter() {
   updateKernelCanvas();
   drawIntensityProfile();
   updateSVGOverlay();
+}
+
+let previewFrame = 0;
+let exactTimer = 0;
+
+// While dragging: at most one preview per frame
+function previewFilter() {
+  clearTimeout(exactTimer);
+  cancelAnimationFrame(previewFrame);
+  previewFrame = requestAnimationFrame(() => applyBilateralFilter(Math.ceil(sigmaS / 3)));
+}
+
+// Once the slider is released and rests: the exact filter
+function settleFilter() {
+  clearTimeout(exactTimer);
+  exactTimer = setTimeout(() => applyBilateralFilter(), 300);
 }
 
 // Draw the source (noisy/clean) and filtered result images
@@ -754,7 +772,7 @@ window.addEventListener('DOMContentLoaded', () => {
     sliderS.addEventListener('input', (e) => {
       sigmaS = parseInt(e.target.value);
       valS.innerText = sigmaS;
-      applyBilateralFilter();
+      previewFilter();
     });
   }
   
@@ -762,9 +780,15 @@ window.addEventListener('DOMContentLoaded', () => {
     sliderR.addEventListener('input', (e) => {
       sigmaR = parseInt(e.target.value);
       valR.innerText = sigmaR;
-      applyBilateralFilter();
+      previewFilter();
     });
   }
+  
+  [sliderS, sliderR].forEach(slider => {
+    if (!slider) return;
+    slider.addEventListener('change', settleFilter);
+    slider.addEventListener('pointerup', settleFilter);
+  });
   
   // Trigger initial step configuration
   onStepChange(1);
