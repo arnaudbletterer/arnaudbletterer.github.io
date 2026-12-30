@@ -165,12 +165,20 @@
         });
         function distanceToBorder(p) {
             let best = Infinity;
-            for (const q of borderPoints) best = Math.min(best, (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2);
+            for (let i = 0; i < borderPoints.length; ++i) {
+                const a = borderPoints[i], b = borderPoints[(i + 1) % borderPoints.length];
+                const x = b[0] - a[0], y = b[1] - a[1];
+                const k = Math.max(0, Math.min(1, ((p[0] - a[0]) * x + (p[1] - a[1]) * y) / (x * x + y * y)));
+                best = Math.min(best, (p[0] - a[0] - k * x) ** 2 + (p[1] - a[1] - k * y) ** 2);
+            }
             return Math.sqrt(best);
         }
 
+        // Space kept between a cell and the wall, so their strokes never touch
+        const WALL_GAP = 3;
+
         // The part of a cell that no unseen point can take: every x closer to its
-        // site than to the border. It is star shaped around the site, so walk rays
+        // site than to the border, minus the wall gap. It is star shaped around the site, so walk rays
         // out from the site until they leave the cell or that region.
         function certainPart(cell, s) {
             const angles = Array.from({ length: 90 }, (_, i) => (i * 2 * Math.PI) / 90)
@@ -191,7 +199,7 @@
                 if (edge === Infinity) edge = 0;
                 const safe = t => {
                     const x = [s[0] + t * ux, s[1] + t * uy];
-                    return isInsideKnownDomain(x) && t <= distanceToBorder(x);
+                    return isInsideKnownDomain(x) && t <= distanceToBorder(x) - WALL_GAP;
                 };
                 let t = edge;
                 if (!safe(edge)) {
@@ -207,16 +215,8 @@
         }
 
         function getBoundaryPathString() {
-      const n_points = 72;
-      let points = [];
-      for (let i = 0; i < n_points; ++i) {
-        const angle = (i * 2 * Math.PI) / n_points;
-        const r_boundary = 160 + 18 * Math.sin(6 * angle) + 12 * Math.cos(4 * angle);
-        const bx = 300 + r_boundary * Math.cos(angle);
-        const by = 250 + r_boundary * Math.sin(angle);
-        points.push(bx.toFixed(1) + "," + by.toFixed(1));
-      }
-      return "M" + points.join("L") + "Z";
+      // Same polygon as distanceToBorder, so the drawn wall is the one cells are measured against
+      return "M" + borderPoints.map(p => p[0].toFixed(2) + "," + p[1].toFixed(2)).join("L") + "Z";
     }
 
     // Set clip path attribute dynamically
