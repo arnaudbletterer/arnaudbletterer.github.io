@@ -110,6 +110,7 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     html { font-size: 16px; scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
     body {
       font-family: var(--font);
@@ -1482,7 +1483,7 @@ Read the full article by Arnaud Bletterer:
       topA.innerHTML = '<i class="fa-solid fa-arrow-up" style="font-size:0.75rem;"></i>Top';
       topA.addEventListener('click', (e) => {
         e.preventDefault();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         history.pushState(null, '', ' ');
         setActive('top');
         if (isMobile()) setMenuOpen(false);
@@ -1523,7 +1524,7 @@ Read the full article by Arnaud Bletterer:
         a.addEventListener('click', (e) => {
           e.preventDefault();
           if (isMobile()) setMenuOpen(false);
-          h.scrollIntoView({ behavior: 'smooth' });
+          h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
           history.pushState(null, '', `#${h.id}`);
         });
 
@@ -1596,7 +1597,7 @@ Read the full article by Arnaud Bletterer:
             const linkRect = active.getBoundingClientRect();
             const innerRect = inner.getBoundingClientRect();
             if (linkRect.top < innerRect.top || linkRect.bottom > innerRect.bottom) {
-              active.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+              active.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
             }
           }
         }
