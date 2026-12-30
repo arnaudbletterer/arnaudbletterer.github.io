@@ -116,10 +116,6 @@
 /* Slidev's own toolbar (bottom left on hover) is not part of the design: the controls above replace it. Keyboard shortcuts stay. */
 #slide-container > div:has(> nav) { display: none; }
 @media (prefers-reduced-motion: reduce) { .ab-avatar::before { animation: none; } .ab-progress { transition: none; } .ab-link, .ab-card, .ab-project { transition: none; } }
-/* The background layer caches the page colours when a slide is entered; pin them to the live theme so a light/dark switch
-   in place cannot leave it stale. The CSS backgrounds (mesh) then follow the tokens by themselves. */
-:root[data-nd-variant="plain"] .nd-bgx { --nd-bg: #f8f9fc !important; --nd-ink: #1a1d2e !important; }
-:root.dark[data-nd-variant="plain"] .nd-bgx { --nd-bg: #0f1117 !important; --nd-ink: #e2e8f0 !important; }
 .ab-ref { display: block; margin-top: 10px; font: 400 16px/1.5 var(--nd-font-body); color: var(--nd-muted); text-decoration: none; }
 .ab-ref:hover { color: var(--nd-accent); }
 /* Figures: numbers flush left and labels in two even lines, so the four cards line up. */
@@ -149,3 +145,38 @@
 .ab-mini { padding: 4px 12px; font-size: 15px; margin: 6px 6px 0 0; white-space: nowrap; }
 .ab-cap { display: block; margin-top: 8px; font: 400 17px/1.45 var(--nd-font-body); color: var(--nd-ink); }
 .ab-ref { font-size: 14px; margin-top: 6px; }
+
+/* ── The dark stage and vivid cells of the website (theme_tokens.html, stage_styles.html) ──────────────────────────
+   Whole slides (.ab-stage), the title band of the other slides (.ab-head) and the controls on top of them: the same
+   in both themes. */
+:root[data-nd-variant="plain"] { --stage: #0a1020; --cell-1: #1e90ff; --cell-2: #ff6a00; --cell-3: #00d68f; --cell-4: #b14dff; --cell-5: #ffd000; --cell-6: #ff2d75; }
+:root[data-nd-variant="plain"] :is(.ab-stage, .ab-head, .ab-ctl) {
+  --nd-ink: #eef2fb; --nd-muted: #a9b6d0; --nd-accent: #7cb7ff; --nd-accent-2: #1e90ff; --nd-surface: #141c33; --nd-line: #26345a;
+  --nd-bg: #0a1020; --ab-soft: rgba(124, 183, 255, 0.14); --ab-border: rgba(148, 180, 255, 0.18); --ab-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+  --nd-h4-color: var(--nd-accent); --nd-gradient: linear-gradient(90deg, #1e90ff, #b14dff, #ff2d75);
+  color: var(--nd-ink);
+}
+.slidev-layout.ab-stage { background: radial-gradient(ellipse at 72% 30%, #1b2a4d, var(--stage) 72%); }
+.slidev-layout.stage:not(.ab-stage)::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 198px;
+  background: radial-gradient(ellipse at 72% 0%, #1b2a4d, var(--stage) 75%); }
+.ab-foot.ab-stage { color: #a9b6d0; }
+/* Eyebrows in the mono face, as on the home page; section titles large, their accent word in the slide's cell colour. */
+.slidev-layout h4 { font-family: var(--nd-font-mono) !important; font-size: 20px !important; letter-spacing: 0 !important; text-transform: none !important; }
+:root[data-nd-variant="plain"] .ab-head.ab-c1 { --nd-accent: var(--cell-1); }
+:root[data-nd-variant="plain"] .ab-head.ab-c2 { --nd-accent: var(--cell-2); }
+:root[data-nd-variant="plain"] .ab-head.ab-c3 { --nd-accent: var(--cell-3); }
+:root[data-nd-variant="plain"] .ab-head.ab-c4 { --nd-accent: var(--cell-4); }
+:root[data-nd-variant="plain"] .ab-head.ab-c5 { --nd-accent: var(--cell-5); }
+:root[data-nd-variant="plain"] .ab-head.ab-c6 { --nd-accent: var(--cell-6); }
+/* One cell colour per card, as a bar along its top. */
+.ab-c1 { --ab-cell: var(--cell-1); } .ab-c2 { --ab-cell: var(--cell-2); } .ab-c3 { --ab-cell: var(--cell-3); }
+.ab-c4 { --ab-cell: var(--cell-4); } .ab-c5 { --ab-cell: var(--cell-5); } .ab-c6 { --ab-cell: var(--cell-6); }
+:is(.ab-c1, .ab-c2, .ab-c3, .ab-c4, .ab-c5, .ab-c6) :is(.ab-card, .ab-project),
+.nd-at-frame:is(.ab-c1, .ab-c2, .ab-c3, .ab-c4, .ab-c5, .ab-c6) { border-top: 5px solid var(--ab-cell) !important; }
+.ab-card-title { letter-spacing: -0.025em; }
+.ab-chip::before { content: ""; display: inline-block; width: 0.55em; height: 0.55em; margin-right: 0.5em; border-radius: 50%; background: var(--cell-1); }
+.ab-chip:nth-child(6n+2)::before { background: var(--cell-2); } .ab-chip:nth-child(6n+3)::before { background: var(--cell-3); }
+.ab-chip:nth-child(6n+4)::before { background: var(--cell-4); } .ab-chip:nth-child(6n+5)::before { background: var(--cell-5); }
+.ab-chip:nth-child(6n)::before { background: var(--cell-6); }
+.ab-avatar { background: conic-gradient(var(--cell-1), var(--cell-3), var(--cell-5), var(--cell-2), var(--cell-6), var(--cell-4), var(--cell-1)); }
+.ab-figure { width: 100%; height: 100%; object-fit: contain; display: block; }

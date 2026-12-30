@@ -5,7 +5,9 @@ import Icon from './components/Icon.vue'
 
 // A quiet footer (the name, a gradient progress hairline) and the controls: previous, next, full screen and the website's
 // round light/dark toggle. They replace Slidev's own toolbar, which is hidden in style.css.
-const { currentPage, total, hasPrev, hasNext, prev, next } = useNav()
+const { currentPage, total, hasPrev, hasNext, prev, next, currentSlideRoute } = useNav()
+// Slides that are dark from edge to edge; the footer follows them.
+const onStage = computed(() => String(currentSlideRoute.value?.meta?.slide?.frontmatter?.class ?? '').includes('ab-stage'))
 const pct = computed(() => (total.value > 1 ? ((currentPage.value - 1) / (total.value - 1)) * 100 : 0))
 const root = document.documentElement
 const dark = ref(root.classList.contains('dark'))
@@ -30,7 +32,7 @@ function fullscreen() {
 </script>
 
 <template>
-  <div class="ab-foot" v-show="currentPage > 1">
+  <div class="ab-foot" :class="{ 'ab-stage': onStage }" v-show="currentPage > 1">
     <span>Arnaud Bletterer</span><span>{{ currentPage }} / {{ total }}</span>
     <i class="ab-progress" :style="{ width: pct + '%' }" />
   </div>
