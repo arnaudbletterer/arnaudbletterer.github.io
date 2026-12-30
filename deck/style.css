@@ -94,9 +94,11 @@
 .slidev-layout .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; border-top: 1px solid var(--nd-line); padding-top: 18px; }
 .facts li { font-size: 17px; line-height: 1.4; color: var(--nd-muted); }
 .facts b { display: block; font: 700 23px/1.5 var(--nd-font-display); color: var(--nd-ink); }
-.quote { height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 0 150px; }
-.slidev-layout .quote blockquote { margin: 0; padding: 0 0 0 36px; border: 0; border-left: 4px solid var(--ramp-3); background: none; font-size: 36px; line-height: 1.55; color: var(--nd-ink); }
-.by { margin: 28px 0 0 40px; color: var(--nd-muted); font-size: 20px; }
+.quote { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 500px; column-gap: 56px; align-items: center; padding: 0 56px 0 72px; box-sizing: border-box; }
+.slidev-layout .quote blockquote { display: block; margin: 0; padding: 0; border: 0; background: none; font: 600 33px/1.5 var(--nd-font-display); color: var(--nd-ink); }
+.quote blockquote em { font-style: normal; color: var(--ramp-3); }
+.quote img { width: 100%; border-radius: 18px; }
+.by { margin-top: 28px; color: var(--nd-muted); font-size: 16px; }
 .end { align-items: flex-start; }
 .slidev-layout .made { font-size: 16px; color: var(--nd-muted); margin: 0; }
 
