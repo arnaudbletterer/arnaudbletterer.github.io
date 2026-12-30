@@ -13,10 +13,10 @@ custom_scripts:
 lede: "Remove the noise from an image without blurring its edges."
 further: 'I built this demo. <a href="/#work">See more of my work</a>.'
 next_demo:
-  url: "/projects/partial-voronoi/"
-  title: "Partial Voronoi Diagrams"
-  text: "Which cells stay right when part of the map is unknown?"
-  image: "/media/voronoi_teaser.png"
+  url: "/projects/bundle-adjustment/"
+  title: "Bundle Adjustment"
+  text: "Move cameras and points until every photo agrees."
+  image: "/media/bundle_teaser.jpg"
 article: "/2026/09/21/the-hubris-of-expertise.html"
 math_terms:
   math-term-g:

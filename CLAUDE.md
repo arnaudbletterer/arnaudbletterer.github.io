@@ -8,7 +8,7 @@ Personal site and portfolio, built with Jekyll (kramdown) and deployed to GitHub
 - `_includes/`: shared style partials (`theme_tokens.html`, `card_styles.html`, `toc_styles.html`, `footer.html`). Reuse the theme tokens rather than hard-coding colors.
 - `articles.html`: article index; cards, tag pills and search are driven by each post's `title`, `description` and `highlights` frontmatter.
 - `resume.md`: CV. CI prints it to `media/arnaud-bletterer-cv.pdf` with headless Chrome, so keep its print stylesheet working (2-page layout).
-- `projects/`: interactive research demos (bilateral filter, normal estimation, partial Voronoi).
+- `projects/`: interactive research demos (bilateral filter, normal estimation, partial Voronoi, bundle adjustment).
 - `deck/`: the resume as a Nimbledeck slide deck, published at `/resume-deck/`. Source is `slides.md` plus `components/`, `style.css` (the site theme mapped onto Nimbledeck tokens) and `public/`. The deploy workflow builds it (clone of Nimbledeck at the tag in `NIMBLEDECK_REF`, then `npm ci` and `npm run build`), so it is never committed built. Locally: `npm install` in `../nimbledeck` and in `deck/`, then `npm run dev` in `deck/`. Its images and its text (resume facts, article titles) are copied from `resume.md`, `_includes/resume_opening.html` and `_posts/` by `tools/deck_sync.py`, which the deploy runs; edit the sources, not the text in `slides.md`. Run it once before `npm run dev`.
 - `sitemap.xml`, `feed.xml`: Liquid-generated, no manual edits needed when adding posts.
 

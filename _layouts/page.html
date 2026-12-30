@@ -1204,6 +1204,7 @@ Read the full article by Arnaud Bletterer:
       {% if related.date %}
         {% assign thumb = '/media/covers/' | append: related.slug | append: '.svg' %}
       {% elsif related.url contains 'voronoi' %}{% assign thumb = '/media/voronoi_teaser.png' %}
+      {% elsif related.url contains 'bundle' %}{% assign thumb = '/media/bundle_teaser.jpg' %}
       {% elsif related.url contains 'bilateral' %}{% assign thumb = '/media/bilateral_teaser.jpg' %}
       {% else %}{% assign thumb = '/media/normals_teaser.jpg' %}{% endif %}
       <p class="article-next-label">{% if related.date %}Read next: another article{% else %}Play with it: interactive demo{% endif %}</p>

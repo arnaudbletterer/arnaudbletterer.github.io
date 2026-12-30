@@ -38,6 +38,7 @@ def cards():
     yield "partial-voronoi", "Partial Voronoi Diagrams"
     yield "bilateral-filter", "The Bilateral Filter"
     yield "normal-estimation", "Point Cloud Normal Estimation"
+    yield "bundle-adjustment", "Bundle Adjustment"
     for path in sorted(Path("_posts").glob("*.md")):
         front = path.read_text(encoding="utf-8").split("---")[1]
         title = re.search(r"^(?:card_)?title:\s*(.+?)\s*$", card_first(front), re.M).group(1).strip("\"'")

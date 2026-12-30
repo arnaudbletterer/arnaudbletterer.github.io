@@ -1,4 +1,4 @@
-// Shared shell of the three demos: theme toggle, step text, step tabs and math tooltips.
+// Shared shell of the demos: theme toggle, step text, step tabs and math tooltips.
 const Demo = (() => {
   const MATH = {
     delimiters: [
