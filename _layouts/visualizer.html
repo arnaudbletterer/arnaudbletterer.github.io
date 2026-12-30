@@ -805,14 +805,8 @@
       // Determine clipping (bounded by domain) properties
       let enableBoundaryClipping = (currentStep >= 3);
 
-      // Compute standard Voronoi diagram on known sites
-      // If wobbly boundary clipping is active, include virtual wobbly perimeter sites
+      // The wall is never a set of sites here: certainPart applies it exactly, point by point.
       var diagramSites = sites;
-      // Step 3 draws the cells of the known sites alone, so the basin circles sit on the
-            // corners you see. From step 4 on, the border also acts as a wall.
-            if (currentStep >= 4) {
-        diagramSites = sites.concat(line_sites_only);
-      }
       var diagramKnown = d3.voronoi().extent([[-1, -1], [601, 501]])(diagramSites);
       diagram = diagramKnown;
 
@@ -891,18 +885,21 @@
           .attr("stroke-width", "1.5px");
       }
 
-      // Step 3 colours only what is already certain; the rest of each cell stays outlined.
+      // From step 3 on, only the certain part of each cell is drawn: no colour and no edge
+      // reaches the uncertain area. The full polygons stay invisible, for clicks.
       svgEl.select(".certain-regions").remove();
-      if (currentStep === 3) {
+      if (currentStep >= 3) {
         const certain = svgEl.insert("g", ".sites").attr("class", "certain-regions").style("pointer-events", "none");
         for (let i = 0; i < sites.length && i < polyNodes.length; i++) {
           polyNodes[i].setAttribute("fill", "var(--stage)");
-          polyNodes[i].setAttribute("stroke", "rgba(238, 243, 255, 0.3)");
-          if (!polygons[i]) continue;
+          polyNodes[i].setAttribute("stroke", "none");
+          if (!polygons[i] || !isInsideKnownDomain(sites[i])) continue;
+          const dimmed = currentStep === 3 && last_cell_selected !== -1 && i !== last_cell_selected;
           certain.append("path")
             .attr("d", "M" + certainPart(polygons[i], sites[i]).join("L") + "Z")
             .attr("fill", cellFillColors[i])
-            .attr("fill-opacity", last_cell_selected === -1 || i === last_cell_selected ? 1 : 0.35);
+            .attr("fill-opacity", dimmed ? 0.35 : 1)
+            .attr("stroke", "rgba(238, 243, 255, 0.45)");
         }
       } else {
         for (let i = 0; i < sites.length && i < polyNodes.length; i++) {
@@ -1024,7 +1021,8 @@
       
       for (var i = 0; i < sites.length; ++i) {
         if (sites_mobility[i] && polygons[i]) {
-          var centroid = d3.polygonCentroid(polygons[i]);
+          var cell = currentStep >= 4 && isInsideKnownDomain(sites[i]) ? certainPart(polygons[i], sites[i]) : polygons[i];
+          var centroid = d3.polygonCentroid(cell);
           if (centroid && !isNaN(centroid[0]) && !isNaN(centroid[1])) {
             sites[i] = centroid;
             if (activeToAll && activeToAll[i] < sitesAll.length) {

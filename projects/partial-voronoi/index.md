@@ -129,15 +129,15 @@ steps:
 
   - title: "4. Domain Barrier & Parallel Relaxation"
     tab: "Bounded"
-    caption: "The wavy border acts as a wall: the cells even out without leaving the known area."
+    caption: "The border acts like a wall of unseen points: cells even out and stop short of it."
     intuitive_title: "4. Divide and Conquer in Parallel"
-    description: "To separate the known region from the unknown surrounding region during optimization, we treat the irregular wobbly border as a physical **barrier segment**. Known sites inside the center cannot have their cells cross this barrier during relaxation."
+    description: "During optimization, the irregular border is treated as a **wall**: a continuum of virtual sites, one at every point of it. A known cell ends where the wall gets as close as its own site, so it never touches the border."
     intuitive_description: >
-      Because our safety bubble mathematically insulates known cells from the unknown darkness, we can turn the boundary into a solid wall.
+      Think of the border as an endless row of unknown neighbors. Each known point only keeps the ground it is sure to own, so a gap remains along the wall.
 
-      Known points inside relax and pack against this barrier, never leaking into the unexplored territory. This breakthrough allows supercomputers to chop a gigantic 3D model into thousands of independent pieces, optimizing all of them in parallel across multiple processors with zero lag and zero communication locks.
-    instruction: "Click **Even out the cells**. Observe how the cells relax and pack perfectly against the wobbly boundary, never bleeding into the outer unknown region."
-    intuitive_instruction: "Click **Even out the cells**. Notice how the cells pack snugly against the wobbly border without ever bleeding into the dark outer fog."
-    takeaway: "By treating the wobbly boundary as a barrier, we decouple the domains. This allows us to run Lloyd's relaxation on separate sub-domains in parallel with zero communication overhead, enabling massive scaling."
+      Since nothing outside can change those cells, a gigantic 3D model can be chopped into independent pieces, each optimized on its own, all in parallel.
+    instruction: "Click **Even out the cells**. Watch the cells relax while staying clear of the wall: the gap is what remains uncertain."
+    intuitive_instruction: "Click **Even out the cells**. Notice that the cells never touch the wobbly border: that strip still belongs to the unknown."
+    takeaway: "Treating the border as a wall of virtual sites keeps every cell inside what is certain, so separate pieces can run Lloyd's relaxation in parallel without exchanging data."
     intuitive_takeaway: "Decoupling territory optimization allows massive geometry datasets, from city scale 3D LiDAR to millions of biological cells, to be processed in parallel at lightning speed."
 ---
