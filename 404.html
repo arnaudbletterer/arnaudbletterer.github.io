@@ -12,10 +12,7 @@ permalink: /404.html
   .lost a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.5rem 1.25rem; border: 1px solid rgba(238, 243, 255, 0.35); border-radius: 999px; color: var(--text); font: 600 0.95rem var(--font-title); text-decoration: none; }
   .lost a:first-child { background: var(--primary); border-color: var(--primary); color: var(--stage); }
   .lost a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-  .lost-cells { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.5rem; max-width: 24rem; margin-top: 3rem; }
-  .lost-cells i { aspect-ratio: 1; background: #101a33; }
-  .lost-cells i:nth-child(-n+3) { background: #7db8ff; }
-  .lost-cells i:nth-child(5) { background: #eef3ff; }
+  .lost-art { display: block; width: 100%; max-width: 24rem; height: auto; margin-top: 3rem; }
 </style>
 <section class="lost">
   <h1>Page not found</h1>
@@ -24,5 +21,5 @@ permalink: /404.html
     <a href="{{ '/' | relative_url }}">Home</a>
     <a href="{{ '/articles.html' | relative_url }}">All articles</a>
   </nav>
-  <div class="lost-cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <img class="lost-art" src="{{ '/media/covers/the-translation-problem.svg' | relative_url }}" alt="">
 </section>

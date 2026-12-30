@@ -5,6 +5,12 @@ ndMotion: fade-up
 routerMode: hash
 title: Arnaud Bletterer, resume
 titleTemplate: "%s"
+seoMeta:
+  description: "Expert Research Engineer: computer graphics, geometry processing and machine learning, from research to shipped software."
+  ogTitle: "Arnaud Bletterer, resume"
+  ogDescription: "Expert Research Engineer: computer graphics, geometry processing and machine learning, from research to shipped software."
+  ogImage: "https://arnaudbletterer.github.io/media/og/resume.png"
+  twitterCard: summary_large_image
 layout: full
 class: ab-stage
 ---
@@ -128,7 +134,7 @@ layout: full
 <main>
 <dl><div><dt>2018</dt><dd>Ph.D in Automatic, Signal and Image Processing, Université Côte d'Azur</dd></div><div><dt>2014</dt><dd>Master in Computer Science, Université de Strasbourg</dd></div><div><dt>2012</dt><dd>Bachelor in Computer Science, Université de Strasbourg</dd></div></dl>
 <div class="subtitle">Outside work</div>
-<p>Doing photography (you can find some of my work <a href="https://sceyonara.abletterer.synology.me/" target="_blank">here</a> and <a href="https://www.instagram.com/sceyonara/" target="_blank">there</a>), doing recreative programming, generating beautiful renderings with Blender, playing bass guitar.</p>
+<p>Doing photography (you can find some of my work <a href="https://sceyonara.abletterer.synology.me/" target="_blank">here</a> and <a href="https://www.instagram.com/sceyonara/" target="_blank">there</a>), doing recreational programming, generating beautiful renderings with Blender, playing bass guitar.</p>
 </main>
 </div>
 
