@@ -227,7 +227,7 @@
     </section>
 
     <section class="block wrap" id="work" aria-labelledby="work-title">
-      <h2 class="block-title" id="work-title">Three problems I have worked on</h2>
+      <h2 class="block-title" id="work-title">Two problems I have worked on</h2>
       <p class="block-intro">What was hard, what I did about it, and where it ended up.</p>
 
       <article class="story">
@@ -241,55 +241,35 @@
           <dl>
             <dt>Problem</dt><dd>Terrestrial LiDAR acquisitions produce massive point clouds that are hard to store and to process.</dd>
             <dt>Approach</dt><dd>A local graph-based structure over the acquisitions, with algorithms to compress and resample them out of core.</dd>
-            <dt>Result</dt><dd>A thesis, and papers at SGP (2018) and in IEEE TVCG (2020).</dd>
+            <dt>Result</dt><dd>A thesis, papers at SGP (2018) and in IEEE TVCG (2020), and later a Eurographics paper (2022) on Voronoi diagrams over surfaces that exist only as points.</dd>
           </dl>
           <p class="story-links">
             <a href="https://theses.hal.science/tel-02099777" target="_blank" rel="noopener">Read the thesis</a>
             <a href="{{ '/resume.html' | relative_url }}#publications">Publications</a>
+            <a href="{{ '/projects/partial-voronoi/' | relative_url }}">Play with the Voronoi demo</a>
           </p>
         </div>
       </article>
 
       <article class="story">
         <figure>
-          <img src="{{ '/media/voronoi_teaser.png' | relative_url }}" alt="Coloured Voronoi cells inside a wavy domain" loading="lazy" />
-          <figcaption>From the partial Voronoi diagrams demo on this site.</figcaption>
+          <img src="{{ '/media/work/clinic.svg' | relative_url }}" width="400" height="300" alt="A face photographed by two cameras and rebuilt as a 3D mesh" loading="lazy" />
         </figure>
         <div>
-          <p class="story-tag">Eurographics, 2022</p>
-          <h3>Dividing a surface that only exists as points</h3>
+          <p class="story-tag">QuantifiCare and Quartier Latin, since 2018</p>
+          <h3>Taking research into daily clinical use</h3>
           <dl>
-            <dt>Problem</dt><dd>Voronoi diagrams split a space into territories. A large point-based surface has no mesh to measure distances on.</dd>
-            <dt>Approach</dt><dd>Compute the diagrams on a graph built over the points, so distances follow the surface.</dd>
-            <dt>Result</dt><dd>Published at Eurographics with Frédéric Payan and Marc Antonini.</dd>
+            <dt>Problem</dt><dd>In a clinic, cameras drift out of calibration, acquisitions come with errors, and results still have to be consistent.</dd>
+            <dt>Approach</dt><dd>Industrialize a 3D reconstruction robust to decalibration, develop a fully autonomous face stitching method, then lead a team of up to 7 researchers and automate the validation of image processing and AI.</dd>
+            <dt>Result</dt><dd>3D reconstruction in daily clinical use, and co-authored studies on acne grading (2024) and vitiligo assessment (2025).</dd>
           </dl>
           <p class="story-links">
-            <a href="{{ '/projects/partial-voronoi/' | relative_url }}">Play with the demo</a>
+            <a href="{{ '/resume.html' | relative_url }}#employment">The roles</a>
+            <a href="{{ '/resume.html' | relative_url }}#publications">Publications</a>
           </p>
         </div>
       </article>
-
-      <article class="story">
-        <figure>
-          <img class="whole" src="{{ '/media/normals_teaser.jpg' | relative_url }}" alt="Noisy points along a curve, then the same points with their estimated normals" loading="lazy" />
-          <figcaption>A building block of 3D reconstruction, from the normal estimation demo on this site.</figcaption>
-        </figure>
-        <div>
-          <p class="story-tag">QuantifiCare, from 2018</p>
-          <h3>3D reconstruction that survives a real clinic</h3>
-          <dl>
-            <dt>Problem</dt><dd>Cameras drift out of calibration and acquisitions come with errors.</dd>
-            <dt>Approach</dt><dd>Validate and industrialize a reconstruction algorithm robust to decalibration, and develop a fully autonomous face stitching method that tolerates acquisition errors.</dd>
-            <dt>Result</dt><dd>Daily clinical use, with fewer constraints on the people doing the capture.</dd>
-          </dl>
-          <p class="story-links">
-            <a href="{{ '/projects/normal-estimation/' | relative_url }}">Play with the demo</a>
-            <a href="{{ '/resume.html' | relative_url }}#employment">The role</a>
-          </p>
-        </div>
-      </article>
-
-      <p class="also">Also on this site: an interactive guide to <a href="{{ '/projects/bilateral-filter/' | relative_url }}">the bilateral filter</a>, or how to remove noise without blurring edges.</p>
+      <p class="also">Also on this site: interactive guides to <a href="{{ '/projects/bilateral-filter/' | relative_url }}">the bilateral filter</a> and to <a href="{{ '/projects/normal-estimation/' | relative_url }}">normal estimation</a>.</p>
     </section>
 
     <section class="stage play" aria-labelledby="play-title">
