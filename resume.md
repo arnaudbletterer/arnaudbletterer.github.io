@@ -72,7 +72,7 @@ My core philosophy is that research and development must remain directly aligned
 <p class="cv-org"><a href="https://www.i3s.unice.fr/en/" target="_blank">I3S Laboratory</a> / <a href="https://www.cintoo.com" target="_blank">Cintoo</a></p>
 
 * Researched and developed novel algorithms for the compression and out-of-core resampling of massive terrestrial LiDAR point clouds.
-* Author of the thesis: *[A graph-based approach for modeling and processing gigantic point clouds from terrestrial LiDAR acquisitions](https://theses.hal.science/tel-02099777){:target="_blank"}*.
+* Author of the thesis: *[A graph-based approach for modeling and processing gigantic point clouds from terrestrial LiDAR acquisitions](https://theses.hal.science/tel-02099777){:target="_blank"}* (in French).
 
 </div>
 

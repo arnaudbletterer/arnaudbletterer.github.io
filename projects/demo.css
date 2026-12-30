@@ -354,3 +354,9 @@ body.demo-page { margin: 0; background: var(--bg); color: var(--text); font: 1re
     }
 
 @media (max-width: 600px) { #canvas-profile { height: 110px; } }
+
+.try-hint { display: none; margin: 0 0 0.75rem; padding: 0.75rem 1rem; background: var(--stage-card); }
+@media (max-width: 900px) {
+  .try-hint:not(:empty) { display: block; }
+  .step-panel .step-try { display: none; }
+}

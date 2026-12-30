@@ -1,0 +1,12 @@
+<!-- On narrow screens the step text sits far below the canvas: repeat "what to try" above it. -->
+<script>
+  (() => {
+    const panel = document.getElementById('step-container');
+    const hint = document.createElement('div');
+    hint.className = 'try-hint';
+    document.querySelector('.demo-grid .viz-col').prepend(hint);
+    const sync = () => { hint.innerHTML = panel.querySelector('.step-try')?.innerHTML ?? ''; };
+    new MutationObserver(sync).observe(panel, { childList: true });
+    sync();
+  })();
+</script>
