@@ -1,11 +1,13 @@
 """Copy the resume's text and the article titles into the slide deck.
 
-resume.md, _includes/resume_opening.html and _posts/ are the source; deck/slides.md only
-keeps the layout. The deploy workflow runs this before building the deck.
+resume.md, _includes/resume_opening.html, _layouts/home.html (open source) and _posts/ are
+the source; deck/slides.md only keeps the layout. Their images are copied into deck/public. The deploy workflow runs this before building the deck.
 """
+import datetime
 import glob
 import pathlib
 import re
+import shutil
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://arnaudbletterer.github.io"
@@ -82,12 +84,35 @@ publications = "".join(
     f'<li><span class="when">{year}</span><div><b>{title}</b><span>{venue}</span></div></li>'
     for year, title, venue in re.findall(
         r'class="pub-year"><code>(.*?)</code>.*?class="pub-title">(.*?)</div>.*?class="pub-venue">(.*?)</div>', resume, re.S))
+def picture(path):
+    """Copy one of the site's images into the deck and return its address there."""
+    target = ROOT / "deck/public" / path
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / path, target)
+    return "/" + path
+
+
+# Jekyll leaves out posts dated in the future, so the deck does too.
+today = datetime.date.today().isoformat()
+posts = [p for p in map(pathlib.Path, sorted(glob.glob(str(ROOT / "_posts" / "*.md")), reverse=True))
+         if p.stem[:10] <= today]
 essays = ""
-for post in sorted(glob.glob(str(ROOT / "_posts" / "*.md"))):
-    path = pathlib.Path(post)
+for path in posts[:6]:
     title = re.search(r'^title: *"?(.*?)"?\s*$', path.read_text(encoding="utf-8"), re.M).group(1)
     year, month, day, slug = path.stem.split("-", 3)
-    essays += f'<li><a href="{SITE}/{year}/{month}/{day}/{slug}.html" target="_blank">{title}</a></li>'
+    when = datetime.date(int(year), int(month), int(day))
+    essays += (f'<li><a href="{SITE}/{year}/{month}/{day}/{slug}.html" target="_blank">'
+               f'<img src="{picture(f"media/covers/{slug}.svg")}" alt="">'
+               f'<span class="when">{when.day} {when:%B %Y}</span><b>{title}</b></a></li>')
+all_essays = f'<a href="{SITE}/articles.html" target="_blank">All {len(posts)} essays on the website →</a>'
+
+home = read("_layouts/home.html")
+tools = "".join(
+    f'<li><a href="{url}" target="_blank"><img src="{picture(image)}" alt="{alt}"><b>{name}</b></a><span>{text}</span></li>'
+    for url, image, alt, name, text in re.findall(
+        r'<a href="(https://github\.com/[^"]+)"[^>]*>\s*<img src="\{\{ \'/([^\']+)\'[^"]*" alt="([^"]*)"[^>]*>\s*<h3>(.*?)</h3>\s*</a>\s*<p>(.*?)</p>',
+        one(r'<ul class="oss">(.*?)</ul>', home), re.S))
+assert tools, "_layouts/home.html: no open source projects found"
 
 deck = read("deck/slides.md")
 
@@ -118,5 +143,7 @@ put(r'<div class="title">Education</div></header>\n<main>\n<dl>', "</dl>", educa
 put(r'<div class="subtitle">Outside work</div>\n<p>', "</p>", hobbies[:1].upper() + hobbies[1:] + ".")
 put('<ul class="pubs">', "</ul>", publications)
 put('<ul class="essays">', "</ul>", essays)
+put('<p class="more all-essays">', "</p>", all_essays)
+put('<ul class="tools">', "</ul>", tools)
 
 (ROOT / "deck/slides.md").write_text(deck, encoding="utf-8", newline="\n")

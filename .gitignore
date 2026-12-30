@@ -5,3 +5,6 @@ paper_images/
 media/arnaud-bletterer-cv.pdf
 media/og/
 resume-deck/
+# Copied from media/ by tools/deck_sync.py
+deck/public/media/covers/
+deck/public/media/oss/
