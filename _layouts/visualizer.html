@@ -113,7 +113,8 @@
       {% endif %}
       {% if page.further %}<p>{{ page.further }}</p>{% endif %}
       {% assign post = site.posts | where: "url", page.article | first %}
-      {% if post %}<p>Related article: <a href="{{ post.url | relative_url }}">{{ post.title }}</a></p>{% endif %}
+      {% if post %}<p>Also read: <a href="{{ post.url | relative_url }}">{{ post.title }}</a></p>{% endif %}
+      <p><a href="https://github.com/arnaudbletterer/arnaudbletterer.github.io/tree/main{{ page.dir }}">Source code of this demo</a></p>
       <div class="demo-next">
         <a href="{{ page.next_demo.url | relative_url }}">
           <img src="{{ page.next_demo.image | relative_url }}" alt="" loading="lazy" decoding="async">

@@ -102,5 +102,6 @@ description: "Articles on computer graphics, 3D geometry processing, AI agents, 
       apply();
     }));
     input.addEventListener('input', apply);
+    chips.find((c) => c.dataset.filter === new URLSearchParams(location.search).get('tag'))?.click();
   })();
 </script>
