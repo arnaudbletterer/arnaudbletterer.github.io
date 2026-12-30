@@ -121,7 +121,7 @@ steps:
 
       If a neighbor has a radically different brightness or color (like the dark side of a sharp shadow), the bouncer rejects it. Its influence drops to zero, stopping the blur dead in its tracks at the border.
     instruction: "Move your pointer or finger across the boundary line. Notice how the range kernel weight dynamically splits, excluding pixels on the opposite color side."
-    intuitive_instruction: "Move your pointer or finger directly over the boundary line. Look at the kernel image: notice how the circular shape gets sliced in half! The filter refuses to invite pixels from the other side of the fence."
+    intuitive_instruction: "Move your pointer or finger directly over the boundary line. Look at the kernel image: every pixel that looks like the one under your pointer lights up, however far away, and the other side of the edge stays dark. The filter refuses to invite pixels from the other side of the fence."
     takeaway: "The range kernel is **spatially blind**. It only cares about color similarity. Combined with the spatial kernel, it allows local edge preservation."
     intuitive_takeaway: "This check is **distance-blind** and focuses solely on color agreement. By ignoring neighbors that look too different, it respects natural object boundaries."
 
