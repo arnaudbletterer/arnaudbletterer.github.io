@@ -110,7 +110,7 @@ home = read("_layouts/home.html")
 tools = "".join(
     f'<li><a href="{url}" target="_blank"><img src="{picture(image)}" alt="{alt}"><b>{name}</b></a><span>{text}</span></li>'
     for url, image, alt, name, text in re.findall(
-        r'<a href="(https://github\.com/[^"]+)"[^>]*>\s*<img src="\{\{ \'/([^\']+)\'[^"]*" alt="([^"]*)"[^>]*>\s*<h3>(.*?)</h3>\s*</a>\s*<p>(.*?)</p>',
+        r'<a href="(https://[^"]+)"[^>]*>\s*<img src="\{\{ \'/([^\']+)\'[^"]*" alt="([^"]*)"[^>]*>\s*<h3>(.*?)</h3>\s*</a>\s*<p>(.*?)</p>',
         one(r'<ul class="oss">(.*?)</ul>', home), re.S))
 assert tools, "_layouts/home.html: no open source projects found"
 
