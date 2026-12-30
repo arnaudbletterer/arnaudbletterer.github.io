@@ -167,7 +167,7 @@ steps:
     <div id="col-canvas-output" class="bilateral-col">
       <div class="canvas-label">Filtered output</div>
       <div class="canvas-container" style="position: relative;">
-        <canvas id="canvas-output" width="150" height="125"></canvas>
+        <canvas id="canvas-output" role="img" aria-label="Filtered image" width="150" height="125"></canvas>
         <svg id="svg-overlay-output" viewBox="0 0 150 125" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2;">
           <!-- Horizontal probe guide line -->
           <line id="guide-line-output" x1="0" y1="62.5" x2="150" y2="62.5" stroke="currentColor" stroke-width="0.75" />
@@ -179,7 +179,7 @@ steps:
     <div id="col-canvas-kernel" class="bilateral-col">
       <div class="canvas-label" id="kernel-type-label">Space Kernel ($k_s$)</div>
       <div class="canvas-container" style="position: relative;">
-        <canvas id="canvas-kernel" width="150" height="125"></canvas>
+        <canvas id="canvas-kernel" role="img" aria-label="Filter weights around the probe" width="150" height="125"></canvas>
         <svg id="svg-overlay-kernel" viewBox="0 0 150 125" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2;">
           <!-- Probe target point -->
           <circle id="probe-dot-kernel" cx="75" cy="62.5" r="3.2" fill="#ffffff" stroke="currentColor" stroke-width="1.2" />
@@ -191,7 +191,7 @@ steps:
         <span>Brightness along the line</span>
         <span class="profile-legend"><i style="background:var(--cell-6)"></i>Input<i style="background:var(--cell-1)"></i>Filtered</span>
       </div>
-      <canvas id="canvas-profile"></canvas>
+      <canvas id="canvas-profile" role="img" aria-label="Intensity profile along the probe row"></canvas>
     </div>
 </div>
 <div class="stage-actions compare" role="group" aria-label="Compare filters">
@@ -209,9 +209,9 @@ steps:
       <option value="circles">Mathematical Ripple Grid</option>
       <option value="custom" disabled id="custom-option-label" style="display: none;">Uploaded Custom Image</option>
     </select>
-    <button type="button" class="btn btn-secondary file-btn">Your image
+    <label class="btn btn-secondary file-btn">Your image
       <input type="file" id="image-upload" accept="image/*" aria-label="Choose image file" onchange="handleImageUpload(event)">
-    </button>
+    </label>
     <button type="button" class="btn btn-secondary" onclick="resetAll()">Reset</button>
   </div>
 </div>
