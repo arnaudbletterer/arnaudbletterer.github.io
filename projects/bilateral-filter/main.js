@@ -343,8 +343,8 @@ function updateSVGOverlay() {
   if (!svgInput || !svgKernel) return;
   
   // Theme color dynamically matching active step
-  let themeVar = 'rgb(124, 58, 237)';
-  if (activeFilterStep === 1) themeVar = 'rgb(124, 58, 237)';
+  let themeVar = 'rgb(30, 144, 255)';
+  if (activeFilterStep === 1) themeVar = 'rgb(30, 144, 255)';
   else if (activeFilterStep === 2) themeVar = 'rgb(5, 150, 105)';
   else themeVar = 'rgb(219, 39, 119)';
   
@@ -480,8 +480,8 @@ function drawIntensityProfile() {
   // 3. Draw vertical hover line indicator (matching active step's theme color)
   if (isHovering) {
     const hx = mouseX * scaleX;
-    let themeVar = 'rgb(124, 58, 237)';
-    if (activeFilterStep === 1) themeVar = 'rgb(124, 58, 237)';
+    let themeVar = 'rgb(30, 144, 255)';
+    if (activeFilterStep === 1) themeVar = 'rgb(30, 144, 255)';
     else if (activeFilterStep === 2) themeVar = 'rgb(5, 150, 105)';
     else themeVar = 'rgb(219, 39, 119)';
     

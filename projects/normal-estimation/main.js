@@ -735,7 +735,7 @@ function redraw() {
       .attr("y2", d => d.y + d.ny * 24)
       .attr("stroke", d => {
         if (activeStep === 3) {
-          if (d.oriented) return "#10b981"; // Oriented = green
+          if (d.oriented) return "#00d68f"; // Oriented = green
           return "var(--cell-6)"; // Unoriented
         }
         if (hoveredPoint !== null && d.id === hoveredPoint.id) {
@@ -772,7 +772,7 @@ function redraw() {
     .attr("fill", d => {
       if (hoveredPoint !== null && d.id === hoveredPoint.id) return "var(--cell-1)";
       if (activeStep === 3) {
-        if (d.oriented) return "#10b981"; // Oriented = green
+        if (d.oriented) return "#00d68f"; // Oriented = green
         return "var(--cell-6)"; // Unoriented
       }
       return normalColor;
