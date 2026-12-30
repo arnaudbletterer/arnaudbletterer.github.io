@@ -4,7 +4,6 @@ title: "Specify the Need, Not the Solution"
 subtitle: "When the implementation takes minutes, the time you save belongs to the problem statement."
 description: "Why agent-speed implementation moves the real engineering effort upstream: writing a one-page need and an acceptance oracle before building, and treating fast drafts as experiments rather than deliverables."
 date: 2026-12-30
-image: /media/og/specify-the-need-not-the-solution.png
 highlights:
   - "📋 Methodology"
   - "🚀 Strategy"

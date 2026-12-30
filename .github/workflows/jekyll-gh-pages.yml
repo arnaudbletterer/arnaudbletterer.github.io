@@ -32,6 +32,13 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Generate link preview cards
+        run: |
+          pip install --quiet playwright==1.*
+          python tools/og_images.py
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@v1
         with:
