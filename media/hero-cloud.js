@@ -186,15 +186,17 @@
 
   // Far or unlit points fade towards the stage colour but stay opaque. Mixed once
   // per theme: filling flat squares is several times cheaper than drawing sprites.
-  function shade(color, light) {
+  function mix(color, other, amount) {
     mixer.globalAlpha = 1;
     mixer.fillStyle = color;
     mixer.fillRect(0, 0, 1, 1);
-    mixer.globalAlpha = Math.abs(light);
-    mixer.fillStyle = light < 0 ? colors.stage : '#ffffff';
+    mixer.globalAlpha = amount;
+    mixer.fillStyle = other;
     mixer.fillRect(0, 0, 1, 1);
     return `rgb(${mixer.getImageData(0, 0, 1, 1).data.slice(0, 3).join(',')})`;
   }
+
+  const shade = (color, light) => mix(color, light < 0 ? colors.stage : '#ffffff', Math.abs(light));
 
   const shades = color => Array.from({ length: SHADES }, (_, level) => {
     const t = level / (SHADES - 1);
@@ -204,11 +206,12 @@
   function readColors() {
     const style = getComputedStyle(canvas);
     const read = name => style.getPropertyValue(name).trim();
-    colors = { stage: read('--stage') };
+    colors = { stage: read('--stage'), text: read('--stage-text') };
     colors.cells = [1, 2, 3, 4, 5, 6].map(n => read(`--cell-${n}`));
     colors.shaded = colors.cells.map(shades);
     colors.idle = shades(read('--cell-idle'));
-    colors.wave = shades(colors.text);
+    // The growth front is a tint of the cell's own colour: brighter on the dark stage, deeper on the light one.
+    colors.wave = colors.cells.map(color => mix(color, colors.text, 0.45));
   }
 
   function resize() {
@@ -270,11 +273,11 @@
       // The growth front glows, so the eye can follow each cell as it spreads.
       const wave = front - field.distance[i];
       const growing = wave >= 0 && wave < 0.09 && field.label[i] !== previous[i];
-      const set = growing ? colors.wave : label < 0 ? colors.idle : colors.shaded[label % colors.shaded.length];
+      const set = label < 0 ? colors.idle : colors.shaded[label % colors.shaded.length];
       const light = Math.min(1, 0.15 + near * 0.45 + facing[i] * 0.5);
       const size = (3 + near * 3) * unit * (growing ? 1.35 : 1);
       const level = Math.round(light * (SHADES - 1));
-      ctx.fillStyle = set[level];
+      ctx.fillStyle = growing ? colors.wave[field.label[i] % colors.wave.length] : set[level];
       const side = size * 0.85; // about the area of a dot of that size
       ctx.fillRect(x - side / 2, y - side / 2, side, side);
     }
