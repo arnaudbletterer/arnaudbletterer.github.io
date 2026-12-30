@@ -28,44 +28,40 @@
   /* ── Article header ── */
   html header.article-header.stage {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-rows: auto auto auto minmax(3rem, 1fr);
-    column-gap: 2rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+    grid-template-rows: auto auto auto auto;
+    column-gap: 3rem;
+    align-content: start;
     align-items: start;
-    min-height: calc(100svh - 5rem);
-    padding: clamp(1rem, 4svh, 3rem) var(--gutter) 2rem;
+    padding: 1.5rem var(--gutter) 2rem;
   }
   html .article-header.stage .stage-inner { display: contents; }
-  html .article-header.stage .article-topics { grid-area: 1 / 1 / 2 / -1; }
-  html .article-header.stage .article-title {
-    grid-area: 2 / 1 / 3 / -1;
-    margin: 1rem 0 1.5rem;
-    font-size: clamp(2.75rem, min(6.8vw, 11svh), 6.5rem);
+  html .article-header.stage .article-topics { grid-area: 1 / 1; }
+  html .article-header.stage .article-title,
+  html .article-header.stage .article-title.is-long {
+    grid-area: 2 / 1;
+    margin: 0.5rem 0 0.75rem;
+    font-size: clamp(2rem, 3.6vw, 3.25rem);
     font-weight: 700;
-    line-height: 1.02;
+    line-height: 1.08;
     overflow-wrap: break-word;
   }
-  html .article-header.stage .article-title.is-long { font-size: clamp(2.5rem, min(5.6vw, 9svh), 5.25rem); }
   html .article-header.stage .article-subtitle {
-    grid-area: 3 / 1 / 4 / 2;
+    grid-area: 3 / 1;
     margin: 0;
-    max-width: 30rem;
-    font-size: clamp(1.1rem, 1.5vw, 1.35rem);
-    line-height: 1.55;
+    max-width: 40rem;
+    font-size: 1.15rem;
+    line-height: 1.5;
     color: var(--text-muted);
     text-align: left;
   }
-  html .article-header.stage .article-meta-row { grid-area: 4 / 1 / 5 / 2; margin-top: 1.5rem; }
-  /* The drawing fills the lower right cell and bleeds off the screen edge. */
+  html .article-header.stage .article-meta-row { grid-area: 4 / 1; margin-top: 1rem; }
   html .article-header.stage .article-art {
-    position: absolute;
-    grid-area: 3 / 2 / 5 / -1;
-    top: 0; left: 0;
-    width: calc(100% + var(--gutter) + 3%);
+    grid-area: 1 / 2 / -1 / 3;
+    align-self: center;
+    width: 100%;
+    height: auto;
     max-width: none;
-    height: calc(100% + 2rem);
-    object-fit: contain;
-    object-position: right bottom;
     border: 0;
     border-radius: 0;
     box-shadow: none;
@@ -90,33 +86,27 @@
   html .author-card-name { font-size: 1.6rem; }
 
   /* ── Articles list ── */
-  html .stage .stage-inner .lead-page h1 {
-    font-size: clamp(2.9rem, 10vw, 8.5rem);
-    font-weight: 700;
-    line-height: 0.98;
-    margin: 0 0 0.75rem;
-  }
-  html main > .stage > .stage-inner { width: auto; margin: 0; padding-inline: var(--gutter); }
-  html .lead-page p { font-size: 1.15rem; margin-bottom: clamp(1.5rem, 4vw, 3rem); }
-  html .stage .lead { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  html .stage .lead h2 { font-size: clamp(2.2rem, 4.4vw, 4.25rem); line-height: 1.04; }
-  html .lead .cover { border: 0; border-radius: 0; margin-right: calc(-1 * var(--gutter)); }
-  html main > .wrap { width: auto; padding-inline: var(--gutter); }
-  html ul.grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  html main > .wrap { width: min(1280px, 100%); padding-inline: var(--gutter); }
+  html .list-head { padding-top: 1rem; }
+  html .list-head h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; margin: 0 0 0.25rem; }
+  html .list-head p { margin: 0; color: var(--text-muted); }
+  html .toolbar { padding-block: 1.25rem 0.75rem; }
+  html .picks-line { margin: 0 0 1rem; color: var(--text-muted); }
+  html .picks-line a { color: var(--primary); margin-left: 0.75rem; }
+  html ul.grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 30rem), 1fr)); gap: 0 2.5rem; }
   html ul.grid > li:not([hidden]) {
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    grid-template-rows: 1fr auto auto 1fr;
-    column-gap: 2.5rem;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 1.25rem;
+    align-content: start;
     border-top: 2px solid var(--rule);
-    padding-block: 1.5rem;
+    padding-block: 1rem;
   }
-  html ul.grid > li > .cover { grid-area: 1 / 2 / -1 / 3; align-self: center; border-radius: 0; }
-  html ul.grid > li > h3 { grid-area: 2 / 1; align-self: end; margin: 0 0 1rem; font-size: clamp(1.75rem, 4.2vw, 3.75rem); font-weight: 700; line-height: 1.06; letter-spacing: -0.035em; text-wrap: balance; }
-  html ul.grid > li > p { grid-area: 3 / 1; max-width: 38rem; font-size: 1.1rem; }
-  html ul.grid > li > .meta { grid-area: 4 / 1; align-self: start; }
-  html .picks { border-top: 2px solid var(--rule); }
-  html .picks a { font-size: clamp(1.2rem, 2.4vw, 1.9rem); border-bottom-color: var(--rule); }
+  html ul.grid > li > .cover { grid-area: 1 / 1 / -1 / 2; align-self: start; border-radius: 0; }
+  html ul.grid > li > h3 { grid-area: 1 / 2; margin: 0 0 0.25rem; font-size: 1.25rem; line-height: 1.25; }
+  html ul.grid > li > p { grid-area: 2 / 2; margin: 0 0 0.25rem; font-size: 0.95rem; -webkit-line-clamp: 2; }
+  html ul.grid > li > .meta { grid-area: 3 / 2; align-self: end; font-size: 0.85rem; }
   html .section-title, html .end h2 { font-size: clamp(2rem, 4.5vw, 3.5rem); }
 
   /* ── Home ── */
@@ -171,20 +161,10 @@
   html[data-theme="dark"] .demo-stage { border-block: 2px solid var(--rule); }
 
   @media (max-width: 860px) {
-    html header.article-header.stage { display: flex; flex-direction: column; min-height: 0; padding-block: 0 2rem; }
-    html .article-header.stage .article-art {
-      position: static;
-      order: -1;
-      align-self: stretch;
-      width: auto;
-      height: auto;
-      margin: 0 calc(-1 * var(--gutter)) 0.5rem 0;
-    }
+    html header.article-header.stage { display: flex; flex-direction: column; min-height: 0; padding-block: 0.5rem 1.5rem; }
+    html .article-header.stage .article-art { order: -1; align-self: center; width: min(14rem, 100%); margin: 0; }
     html .article-header.stage .article-title,
-    html .article-header.stage .article-title.is-long { font-size: clamp(2.2rem, 10vw, 3.75rem); margin-block: 0.75rem 1.25rem; }
-    html .article-header.stage .article-title.is-long { font-size: clamp(2rem, 8.6vw, 3.25rem); }
-
-    html header.article-header.stage .article-meta-row { padding-right: 3.5rem; }
+    html .article-header.stage .article-title.is-long { font-size: clamp(1.75rem, 7.5vw, 2.5rem); margin-block: 0.5rem 0.75rem; }
 
     html section.hero.wrap { display: flex; flex-direction: column; min-height: 0; padding-block: 0.5rem 2.5rem; }
     html .hero .cloud { order: 0; align-self: stretch; margin: 0 calc(-1 * var(--gutter)) 1.5rem; }
@@ -192,10 +172,11 @@
     html .hero #hero-cloud { height: 34svh; }
     html .hero h1 { font-size: clamp(2.6rem, 12vw, 4.5rem); margin-bottom: 1.25rem; }
 
-    html .stage .lead { grid-template-columns: minmax(0, 1fr); }
-    html .lead .cover { order: -1; margin-right: calc(-1 * var(--gutter)); margin-left: calc(-1 * var(--gutter)); }
-    html ul.grid > li:not([hidden]) { display: flex; flex-direction: column; padding-block: 0.5rem 2rem; }
-    html ul.grid > li > .cover { align-self: stretch; margin-bottom: 0.5rem; }
+    html .toolbar .chips { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: 0.25rem; }
+    html .toolbar .chips button { flex: none; }
+    html ul.grid > li:not([hidden]) { grid-template-columns: 6rem minmax(0, 1fr); column-gap: 0.9rem; }
+    html ul.grid > li > h3 { font-size: 1.1rem; }
+    html ul.grid > li > p { display: none; }
   }
   @media (max-width: 600px) {
     html .article-next .next-card { grid-template-columns: minmax(0, 1fr); }

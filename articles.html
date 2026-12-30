@@ -3,7 +3,7 @@ layout: list
 title: "All Articles"
 description: "Articles on computer graphics, 3D geometry processing, research methodology and engineering leadership by Arnaud Bletterer."
 ---
-{% assign latest = site.posts.first %}
+
 <style>
   .lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
   .lead-page h1 { font-size: 1rem; margin: 0; }
@@ -45,25 +45,11 @@ description: "Articles on computer graphics, 3D geometry processing, research me
   @media (prefers-reduced-motion: reduce) { .grid .cover { transition: none; } .grid li:hover .cover { transform: none; } }
 </style>
 
-<section class="stage" aria-label="Latest article">
-  <div class="stage-inner">
-    <div class="lead-page">
-      <h1>{{ page.title }}</h1>
-      <p>Notes on research, engineering and leading teams.</p>
-    </div>
-    <div class="lead">
-      <div>
-        <span class="meta"><span class="topic" data-topic="{{ latest.highlights.first | split: ' ' | last | downcase }}">{{ latest.highlights.first | split: ' ' | last }}</span><span>{{ latest.date | date: "%B %-d, %Y" }}</span><span>{{ latest.content | number_of_words | divided_by: 200 | at_least: 1 }} min read</span></span>
-        <h2><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h2>
-        <p class="lead-desc">{{ latest.subtitle | default: latest.description }}</p>
-        <a class="button" href="{{ latest.url | relative_url }}" tabindex="-1" aria-hidden="true">Read the latest</a>
-      </div>
-      {% include post_cover.html post=latest %}
-    </div>
-  </div>
-</section>
-
 <div class="wrap">
+  <div class="list-head">
+    <h1>{{ page.title }}</h1>
+    <p>Notes on research, engineering and leading teams.</p>
+  </div>
   <div class="toolbar">
     <div class="chips" role="group" aria-label="Filter by topic">
       <button type="button" data-filter="" aria-pressed="true">All {{ site.posts.size }}</button>
@@ -75,20 +61,17 @@ description: "Articles on computer graphics, 3D geometry processing, research me
     <input type="search" id="search-input" placeholder="Search articles" aria-label="Search articles">
   </div>
 
-  <div id="start-here">
-    <h2 class="section-title">Start here</h2>
-    <ol class="picks">
-      {% assign picks = "the-translation-problem,the-hubris-of-expertise,shrink-the-loop-keep-the-gate" | split: "," %}
-      {% for pick in picks %}{% assign p = site.posts | where_exp: "p", "p.url contains pick" | first %}{% if p %}
-      <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>
-      {% endif %}{% endfor %}
-    </ol>
-  </div>
+  <p id="start-here" class="picks-line">Start here:
+    {% assign picks = "the-translation-problem,the-hubris-of-expertise,shrink-the-loop-keep-the-gate" | split: "," %}
+    {% for pick in picks %}{% assign p = site.posts | where_exp: "p", "p.url contains pick" | first %}{% if p %}
+    <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+    {% endif %}{% endfor %}
+  </p>
 
   <p id="result-count" class="meta" role="status"></p>
   <ul class="grid" id="articles-list">
     {% for post in site.posts %}
-    <li data-text="{{ post.title | append: ' ' | append: post.description | append: ' ' | append: post.highlights | downcase | escape }}" data-topics="{% for h in post.highlights %}{{ h | split: ' ' | last | downcase }} {% endfor %}"{% if forloop.first %} data-latest hidden{% endif %}>
+    <li data-text="{{ post.title | append: ' ' | append: post.description | append: ' ' | append: post.highlights | downcase | escape }}" data-topics="{% for h in post.highlights %}{{ h | split: ' ' | last | downcase }} {% endfor %}">
       {% include post_cover.html post=post %}
       <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
       <p>{{ post.subtitle | default: post.description }}</p>
@@ -120,8 +103,7 @@ description: "Articles on computer graphics, 3D geometry processing, research me
       let shown = 0;
       for (const card of cards) {
         const match = (!topic || card.dataset.topics.split(' ').includes(topic)) && terms.every((t) => card.dataset.text.includes(t));
-        // The latest article already leads the page until a filter is on.
-        card.hidden = !match || (!filtering && 'latest' in card.dataset);
+        card.hidden = !match;
         if (match) shown++;
       }
       document.getElementById('start-here').hidden = filtering;
