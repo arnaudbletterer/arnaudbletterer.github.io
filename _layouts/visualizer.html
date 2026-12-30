@@ -395,8 +395,9 @@
       if (currentStep < 4) {
         setStep(currentStep + 1);
       } else {
+        // Before clearing: clearCanvasUI reseeds for whatever step is current
+        currentStep = 1;
         clearCanvasUI();
-        setStep(1, true);
       }
     }
 
