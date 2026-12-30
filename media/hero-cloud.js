@@ -227,7 +227,7 @@
   const facing = new Float32Array(points.length);
 
   function project(time) {
-    const angle = yaw + Math.sin(drift * 0.25) * 0.35;
+    const angle = yaw + Math.sin(drift * 0.45) * 0.55;
     const cos = Math.cos(angle), sin = Math.sin(angle);
     const scale = Math.min(width / 2.9, height / 2.55);
     const breathe = reducedMotion.matches ? 0 : 0.008;
