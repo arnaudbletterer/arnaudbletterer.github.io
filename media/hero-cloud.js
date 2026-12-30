@@ -299,6 +299,9 @@
 
   function tick(time) {
     frame = 0;
+    // Idle drift is slow enough for 30 fps; input and cell growth keep the display rate.
+    const idle = !drag && !pointer && front > field.distance[farthest()] + 0.09;
+    if (idle && last && time - last < 30) return requestDraw();
     const elapsed = last ? Math.min(0.05, (time - last) / 1000) : 0;
     last = time;
     if (animating()) {

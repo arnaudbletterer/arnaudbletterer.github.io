@@ -45,13 +45,9 @@
     })();
   </script>
   
-  <!-- KaTeX CSS & JS for LaTeX Math Formulas -->
+  <!-- KaTeX CSS for LaTeX Math Formulas -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
   
-  <!-- Marked Markdown Parser CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/marked@4.3.0/lib/marked.umd.min.js"></script>
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,7 +63,6 @@
     {% include site_chrome_styles.html %}
     {% include poster_styles.html %}
   </style>
-  <script src="{{ '/projects/demo.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
 </head>
 <body class="demo-page">
 
@@ -131,6 +126,12 @@
     </section>
   </main>
   {% include footer.html %}
+
+  <!-- Libraries sit here so the page paints before they download. -->
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@4.3.0/lib/marked.umd.min.js"></script>
+  <script src="{{ '/projects/demo.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
 
   <!-- D3.js v4 CDN -->
 <script src="https://d3js.org/d3.v4.min.js"></script>
