@@ -6,14 +6,14 @@ routerMode: hash
 title: Arnaud Bletterer, resume
 titleTemplate: "%s"
 layout: full
-background: mesh
+class: ab-stage
 ---
 
 <Stage full>
 
 <At :x="96" :y="96" :w="760">
 
-#### Research Scientist & Team Leader
+#### Expert Research Engineer
 
 </At>
 
@@ -39,7 +39,7 @@ background: mesh
 
 ---
 layout: statement
-background: mesh
+class: ab-stage
 motion: curtain
 ---
 
@@ -49,6 +49,7 @@ motion: curtain
 
 ---
 layout: stage
+class: ab-stage
 ---
 
 <Stage full>
@@ -63,15 +64,15 @@ layout: stage
 <Kinetic text="Curious by nature, practical by trade." mode="words" from="mask" :stagger="90" size="l" accent="practical," />
 </At>
 
-<At :x="680" :y="64" :w="520" :h="184" enter="right" :delay="300">
+<At :x="680" :y="64" :w="520" :h="184" enter="right" :delay="300" class="ab-c1">
 <Card icon="flask" title="Practical solutions" sub="Production-ready answers to complex real-world challenges." />
 </At>
 
-<At :x="680" :y="268" :w="520" :h="184" enter="right" :delay="450">
+<At :x="680" :y="268" :w="520" :h="184" enter="right" :delay="450" class="ab-c2">
 <Card icon="cube" title="Occam's razor" sub="The simplest solution that meets the real need, as often as possible." />
 </At>
 
-<At :x="680" :y="472" :w="520" :h="184" enter="right" :delay="600">
+<At :x="680" :y="472" :w="520" :h="184" enter="right" :delay="600" class="ab-c3">
 <Card icon="diagram" title="Aligned with deliverables" sub="A seamless, rapid transition from innovation to commercial software." />
 </At>
 
@@ -83,26 +84,26 @@ layout: stage
 
 <Stage full>
 
-<At :x="60" :y="70" :w="1100">
+<At :x="60" :y="52" :w="1000" class="ab-head ab-c1">
 
 #### The short version
 
 </At>
 
-<At :x="60" :y="120" :w="1160">
+<At :x="60" :y="104" :w="1160" class="ab-head ab-c1">
 <Kinetic text="Twelve years, in four numbers." mode="words" from="mask" :stagger="90" size="m" accent="four" />
 </At>
 
-<At :x="60" :y="250" :w="275" :h="380" frame bg="var(--nd-surface)" middle pad="0 16px" enter="up" :delay="400">
+<At :x="60" :y="250" :w="275" :h="380" frame bg="var(--nd-surface)" middle pad="0 16px" enter="up" :delay="400" class="ab-c1">
 <Stat value="12" label="years from research to product" />
 </At>
-<At :x="355" :y="250" :w="275" :h="380" frame bg="var(--nd-surface)" middle pad="0 16px" enter="up" :delay="520">
-<Stat value="7" label="research engineers in my largest team" :delay="150" />
+<At :x="355" :y="250" :w="275" :h="380" frame bg="var(--nd-surface)" middle pad="0 16px" enter="up" :delay="520" class="ab-c2">
+<Stat value="7" label="researchers at once, in my largest team" :delay="150" />
 </At>
-<At :x="650" :y="250" :w="275" :h="380" frame bg="var(--nd-surface)" middle pad="0 16px" enter="up" :delay="640">
+<At :x="650" :y="250" :w="275" :h="380" frame bg="var(--nd-surface)" middle pad="0 16px" enter="up" :delay="640" class="ab-c3">
 <Stat value="11" label="papers and a thesis published" :delay="300" />
 </At>
-<At :x="945" :y="250" :w="275" :h="380" frame bg="var(--nd-surface)" middle pad="0 16px" enter="up" :delay="760">
+<At :x="945" :y="250" :w="275" :h="380" frame bg="var(--nd-surface)" middle pad="0 16px" enter="up" :delay="760" class="ab-c4">
 <Stat value="15" label="essays on industrial R&D" :delay="450" />
 </At>
 
@@ -114,13 +115,13 @@ layout: stage
 
 <Stage full>
 
-<At :x="60" :y="70" :w="1100">
+<At :x="60" :y="52" :w="1000" class="ab-head ab-c2">
 
 #### Career
 
 </At>
 
-<At :x="60" :y="120" :w="1160">
+<At :x="60" :y="104" :w="1160" class="ab-head ab-c2">
 <Kinetic text="From LiDAR scans to clinical software." mode="words" from="mask" :stagger="90" size="m" accent="clinical" />
 </At>
 
@@ -170,6 +171,7 @@ Core research on **vision and geometry**, shipped as modules.
 
 ---
 layout: stage
+class: ab-stage
 ---
 
 <Stage full>
@@ -216,17 +218,52 @@ layout: stage
 
 ---
 layout: stage
+class: ab-stage
 ---
 
 <Stage full>
 
-<At :x="60" :y="70" :w="1100">
+<At :x="96" :y="90" :w="380">
+
+#### From the thesis
+
+</At>
+
+<At :x="96" :y="150" :w="390">
+<Kinetic text="From temple to brick." mode="words" from="mask" :stagger="110" size="l" accent="brick." />
+</At>
+
+<At :x="96" :y="460" :w="380" enter="up" :delay="900">
+
+[A whole temple site, one monument and its courtyard, then single bricks. Figure from my PhD thesis.]{.ab-lead}
+
+[Read the thesis](https://theses.hal.science/tel-02099777){.ab-mini}
+
+</At>
+
+<At :x="530" :y="82" :w="694" :h="590" enter="scale" :delay="400">
+<img class="ab-figure" :src="scales" alt="A scanned temple site shown at three scales: the whole site, one monument and its courtyard, and the individual bricks as evenly spread points" />
+</At>
+
+</Stage>
+
+<script setup>
+import scales from './assets/scan-scales.jpg'
+</script>
+
+---
+layout: stage
+---
+
+<Stage full>
+
+<At :x="60" :y="52" :w="1000" class="ab-head ab-c3">
 
 #### Industry, 2018 to today
 
 </At>
 
-<At :x="60" :y="120" :w="1160">
+<At :x="60" :y="104" :w="1160" class="ab-head ab-c3">
 <Kinetic text="What each chapter delivered." mode="words" from="mask" :stagger="90" size="m" accent="delivered." />
 </At>
 
@@ -266,36 +303,36 @@ layout: stage
 
 <Stage full>
 
-<At :x="60" :y="70" :w="1100">
+<At :x="60" :y="52" :w="1000" class="ab-head ab-c4">
 
 #### Skills
 
 </At>
 
-<At :x="60" :y="120" :w="1160">
+<At :x="60" :y="104" :w="1160" class="ab-head ab-c4">
 <Kinetic text="A toolbox built for production." mode="words" from="mask" :stagger="90" size="m" accent="production." />
 </At>
 
-<At :x="60" :y="215" :w="370" :h="150" enter="up" :delay="400">
+<At :x="60" :y="215" :w="370" :h="150" enter="up" :delay="400" class="ab-c1">
 <Card title="Computer Vision"><code>OpenCV</code></Card>
 </At>
-<At :x="455" :y="215" :w="370" :h="150" enter="up" :delay="480">
+<At :x="455" :y="215" :w="370" :h="150" enter="up" :delay="480" class="ab-c2">
 <Card title="3D & Geometry"><code>MeshLab</code> <code>IGL</code></Card>
 </At>
-<At :x="850" :y="215" :w="370" :h="150" enter="up" :delay="560">
+<At :x="850" :y="215" :w="370" :h="150" enter="up" :delay="560" class="ab-c3">
 <Card title="Machine Learning"><code>PyTorch</code> <code>scikit-learn</code></Card>
 </At>
-<At :x="60" :y="378" :w="370" :h="150" enter="up" :delay="640">
+<At :x="60" :y="378" :w="370" :h="150" enter="up" :delay="640" class="ab-c4">
 <Card title="Rendering"><code>OpenGL</code> <code>WebGL</code></Card>
 </At>
-<At :x="455" :y="378" :w="370" :h="150" enter="up" :delay="720">
+<At :x="455" :y="378" :w="370" :h="150" enter="up" :delay="720" class="ab-c5">
 <Card title="Languages"><code>Python</code> <code>C++</code></Card>
 </At>
-<At :x="850" :y="378" :w="370" :h="150" enter="up" :delay="800">
+<At :x="850" :y="378" :w="370" :h="150" enter="up" :delay="800" class="ab-c6">
 <Card title="Dev & Ops"><code>Git</code> <code>GitLab</code> <code>Docker</code> <code>VS Code</code> <code>Linux</code></Card>
 </At>
 
-<At :x="60" :y="548" :w="1160" :h="112" enter="up" :delay="880">
+<At :x="60" :y="548" :w="1160" :h="112" enter="up" :delay="880" class="ab-c1">
 <Card title="Beyond the tools"><code>Mentoring</code> <code>Validation pipelines</code> <code>Clinical research</code> <code>Technical writing</code></Card>
 </At>
 
@@ -308,25 +345,25 @@ layout: stage
 
 <Stage full>
 
-<At :x="60" :y="70" :w="1100">
+<At :x="60" :y="52" :w="1000" class="ab-head ab-c5">
 
 #### Side projects
 
 </At>
 
-<At :x="60" :y="120" :w="1160">
+<At :x="60" :y="104" :w="1160" class="ab-head ab-c5">
 <Kinetic text="Built to be explored, not just read." mode="words" from="mask" :stagger="90" size="m" accent="explored," />
 </At>
 
-<At :x="60" :y="232" :w="370" :h="426" enter="up" :delay="400">
+<At :x="60" :y="232" :w="370" :h="426" enter="up" :delay="400" class="ab-c1">
 <Tilt><Project id="voronoi" tag="Geometry" title="Partial Voronoi Diagrams">Voronoi partitioning on partially known domains, with Lloyd's relaxation.</Project></Tilt>
 </At>
 
-<At :x="455" :y="232" :w="370" :h="426" enter="up" :delay="550">
+<At :x="455" :y="232" :w="370" :h="426" enter="up" :delay="550" class="ab-c2">
 <Tilt><Project id="bilateral" tag="Image processing" title="The Bilateral Filter">Edge-preserving smoothing: spatial closeness meets colour similarity.</Project></Tilt>
 </At>
 
-<At :x="850" :y="232" :w="370" :h="426" enter="up" :delay="700">
+<At :x="850" :y="232" :w="370" :h="426" enter="up" :delay="700" class="ab-c3">
 <Tilt><Project id="normals" tag="Point clouds" title="Normal Estimation">Neighborhood graphs, PCA ellipses and MST orientation propagation.</Project></Tilt>
 </At>
 
@@ -338,30 +375,30 @@ layout: stage
 
 <Stage full>
 
-<At :x="60" :y="70" :w="1100">
+<At :x="60" :y="52" :w="1000" class="ab-head ab-c6">
 
 #### Selected publications
 
 </At>
 
-<At :x="60" :y="120" :w="1160">
+<At :x="60" :y="104" :w="1160" class="ab-head ab-c6">
 <Kinetic text="Geometry first, then medicine." mode="words" from="mask" :stagger="90" size="m" accent="medicine." />
 </At>
 
-<At :x="60" :y="244" :w="700" :h="122" enter="left" :delay="400">
+<At :x="60" :y="244" :w="700" :h="122" enter="left" :delay="400" class="ab-c1">
 <Card class="ab-compact" tag="2022 / Eurographics" title="Graph-based Computation of Voronoi Diagrams on Large-scale Point-based Surfaces" />
 </At>
-<At :x="60" :y="380" :w="700" :h="122" enter="left" :delay="500">
+<At :x="60" :y="380" :w="700" :h="122" enter="left" :delay="500" class="ab-c2">
 <Card class="ab-compact" tag="2020 / IEEE TVCG" title="A local graph-based structure for processing gigantic aggregated 3D point clouds" />
 </At>
-<At :x="60" :y="516" :w="700" :h="122" enter="left" :delay="600">
+<At :x="60" :y="516" :w="700" :h="122" enter="left" :delay="600" class="ab-c3">
 <Card class="ab-compact" tag="2018 / SGP" title="Out-of-core Resampling of Gigantic Point Clouds" />
 </At>
 
-<At :x="800" :y="244" :w="420" :h="198" enter="right" :delay="500">
+<At :x="800" :y="244" :w="420" :h="198" enter="right" :delay="500" class="ab-c4">
 <Card class="ab-compact" tag="2025 / JAMA Dermatology" title="Objective Assessment of Target Vitiligo Areas by Semiautomatic Analysis of Standardized UV Images" />
 </At>
-<At :x="800" :y="456" :w="420" :h="182" enter="right" :delay="650">
+<At :x="800" :y="456" :w="420" :h="182" enter="right" :delay="650" class="ab-c5">
 <Card class="ab-compact" tag="2024 / Dermatology and Therapy" title="Automatic Acne Severity Grading with a Small and Imbalanced Data Set of Low-Resolution Images" />
 </At>
 
@@ -379,13 +416,13 @@ layout: stage
 
 <Stage full>
 
-<At :x="60" :y="70" :w="1100">
+<At :x="60" :y="52" :w="1000" class="ab-head ab-c1">
 
 #### Writing
 
 </At>
 
-<At :x="60" :y="120" :w="1160">
+<At :x="60" :y="104" :w="1160" class="ab-head ab-c1">
 <Kinetic text="I think out loud about R&D." mode="words" from="mask" :stagger="90" size="m" accent="R&D." />
 </At>
 
@@ -398,7 +435,7 @@ layout: stage
 </At>
 
 <At :x="0" :y="460" :w="1280" :h="64">
-<Marquee :speed="44" gap="14px"><Chips :items="['The Architecture of Calibrated Autonomy', 'The Hubris of Expertise', 'Failing Fast, Failing Small', 'Shrink the Loop, Keep the Gate']" /></Marquee>
+<Marquee :speed="44" gap="14px"><Chips :items="['The Architecture of Calibrated Autonomy', 'The Hubris of Expertise', 'Failing Fast, Failing Small', 'Shrink the Loop, Keep the Gate', 'Specify the Need, Not the Solution']" /></Marquee>
 </At>
 
 <At :x="60" :y="646" :w="1100" enter="up" :delay="900">
@@ -411,7 +448,7 @@ All of them at [arnaudbletterer.github.io](https://arnaudbletterer.github.io/art
 
 ---
 layout: statement
-background: mesh
+class: ab-stage
 motion: blur-in
 ---
 
@@ -425,27 +462,27 @@ layout: stage
 
 <Stage full>
 
-<At :x="60" :y="70" :w="1100">
+<At :x="60" :y="52" :w="1000" class="ab-head ab-c3">
 
 #### Foundations
 
 </At>
 
-<At :x="60" :y="120" :w="1160">
+<At :x="60" :y="104" :w="1160" class="ab-head ab-c3">
 <Kinetic text="From Strasbourg to the Côte d'Azur." mode="words" from="mask" :stagger="90" size="m" accent="Strasbourg" />
 </At>
 
-<At :x="60" :y="250" :w="700" :h="118" enter="left" :delay="400">
+<At :x="60" :y="250" :w="700" :h="118" enter="left" :delay="400" class="ab-c1">
 <Card class="ab-compact" tag="2018" title="Ph.D in Automatic, Signal and Image Processing" sub="Université Côte d'Azur" />
 </At>
-<At :x="60" :y="384" :w="700" :h="118" enter="left" :delay="500">
+<At :x="60" :y="384" :w="700" :h="118" enter="left" :delay="500" class="ab-c2">
 <Card class="ab-compact" tag="2014" title="Master in Computer Science" sub="Université de Strasbourg" />
 </At>
-<At :x="60" :y="518" :w="700" :h="118" enter="left" :delay="600">
+<At :x="60" :y="518" :w="700" :h="118" enter="left" :delay="600" class="ab-c3">
 <Card class="ab-compact" tag="2012" title="Bachelor in Computer Science" sub="Université de Strasbourg" />
 </At>
 
-<At :x="800" :y="250" :w="420" :h="386" enter="right" :delay="500">
+<At :x="800" :y="250" :w="420" :h="386" enter="right" :delay="500" class="ab-c4">
 <Card icon="graduation" title="Languages">
 
 **French**, native speaker
@@ -467,30 +504,30 @@ layout: stage
 
 <Stage full>
 
-<At :x="60" :y="70" :w="1100">
+<At :x="60" :y="52" :w="1000" class="ab-head ab-c2">
 
 #### Beyond work
 
 </At>
 
-<At :x="60" :y="120" :w="1160">
+<At :x="60" :y="104" :w="1160" class="ab-head ab-c2">
 <Kinetic text="Curiosity does not clock out." mode="words" from="mask" :stagger="90" size="m" accent="clock" />
 </At>
 
-<At :x="60" :y="270" :w="275" :h="270" enter="up" :delay="400">
+<At :x="60" :y="270" :w="275" :h="270" enter="up" :delay="400" class="ab-c1">
 <Card icon="camera" title="Photography" sub="Some of my work is online.">
 
 [Portfolio](https://sceyonara.abletterer.synology.me/){.ab-mini} [Instagram](https://www.instagram.com/sceyonara/){.ab-mini}
 
 </Card>
 </At>
-<At :x="355" :y="270" :w="275" :h="270" enter="up" :delay="520">
+<At :x="355" :y="270" :w="275" :h="270" enter="up" :delay="520" class="ab-c2">
 <Card icon="laptop" title="Recreational programming" sub="Programming for the fun of it." />
 </At>
-<At :x="650" :y="270" :w="275" :h="270" enter="up" :delay="640">
+<At :x="650" :y="270" :w="275" :h="270" enter="up" :delay="640" class="ab-c3">
 <Card icon="cube" title="Blender" sub="Generating beautiful renderings." />
 </At>
-<At :x="945" :y="270" :w="275" :h="270" enter="up" :delay="760">
+<At :x="945" :y="270" :w="275" :h="270" enter="up" :delay="760" class="ab-c4">
 <Card icon="guitar" title="Bass guitar" sub="Playing in my free time." />
 </At>
 
@@ -498,6 +535,7 @@ layout: stage
 
 ---
 layout: stage
+class: ab-stage
 ---
 
 <Stage full>
@@ -528,7 +566,7 @@ layout: stage
 ```md
 ---
 layout: statement
-background: mesh
+class: ab-stage
 motion: curtain
 ---
 
@@ -547,7 +585,7 @@ motion: curtain
 
 ---
 layout: full
-background: mesh
+class: ab-stage
 ---
 
 <Stage full>
@@ -557,7 +595,7 @@ background: mesh
 </At>
 
 <At :x="96" :y="320" :w="1100">
-<Kinetic text="Let's talk." mode="words" from="mask" :stagger="140" size="xl" accent="talk." :delay="300" />
+<Kinetic text="Compare notes." mode="words" from="mask" :stagger="140" size="xl" accent="notes." :delay="300" />
 </At>
 
 <At :x="96" :y="500" :w="1140" enter="up" :delay="1200">

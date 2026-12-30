@@ -16,6 +16,7 @@ const ARTICLES: Record<string, string> = {
   'The Hubris of Expertise': '2026/09/21/the-hubris-of-expertise.html',
   'Failing Fast, Failing Small': '2026/09/26/failing-fast-failing-small.html',
   'Shrink the Loop, Keep the Gate': '2026/09/29/shrink-the-loop-keep-the-gate.html',
+  'Specify the Need, Not the Solution': '2026/12/30/specify-the-need-not-the-solution.html',
 }
 defineProps<{ items: string[] }>()
 </script>
