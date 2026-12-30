@@ -222,6 +222,15 @@
   html .cv-who img { align-self: flex-start; }
   html #content h2 { font-size: 1.6rem; }
   html #content .cv-section { border-top: 2px solid var(--rule); }
+  html #content blockquote {
+    border: 0; border-block: 2px solid var(--rule); padding: 1.25rem 0;
+    font: 700 1.25rem/1.45 var(--font-title); font-style: normal; letter-spacing: -0.02em;
+  }
+  html #content blockquote :is(p, em) { font-style: normal; }
+  html .cv-item-card { border-left-color: var(--rule); }
+  html .cv-item-card::before { border-radius: 0; }
+  html .resume-end { border-top: 2px solid var(--rule); }
+  html .publication-card { border-color: var(--rule); }
 
   /* ── Demos ── */
   html body.demo-page .demo-head h1 { font-size: clamp(2.4rem, 5.4vw, 4.5rem); font-weight: 700; line-height: 1.04; }
