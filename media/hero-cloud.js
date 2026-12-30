@@ -201,7 +201,7 @@
 
   const shades = color => Array.from({ length: SHADES }, (_, level) => {
     const t = level / (SHADES - 1);
-    return sprite(color, t < 0.75 ? -(0.75 - t) * 0.85 : (t - 0.75) * 1.3);
+    return sprite(color, t < 0.75 ? -(0.75 - t) * 0.35 : (t - 0.75) * 1.3);
   });
 
   function readColors() {
@@ -270,18 +270,13 @@
       const [x, y, z] = projected[i];
       const near = Math.min(1, Math.max(0, (z + 1.2) / 2.4));
       const label = shown(i);
-      let boundary = false;
-      for (const j of graph[i].keys()) {
-        if (shown(j) !== label) { boundary = true; break; }
-      }
       // The growth front glows, so the eye can follow each cell as it spreads.
       const wave = front - field.distance[i];
       const growing = wave >= 0 && wave < 0.09 && field.label[i] !== previous[i];
       const set = growing ? colors.wave : label < 0 ? colors.idle : colors.sprites[label % colors.sprites.length];
       const light = Math.min(1, 0.15 + near * 0.45 + facing[i] * 0.5);
-      // Cell borders are dark seams between the colours.
-      const size = (3 + near * 3) * unit * (growing ? 1.35 : boundary ? 0.55 : 1);
-      const level = boundary && !growing ? 0 : Math.round(light * (SHADES - 1));
+      const size = (3 + near * 3) * unit * (growing ? 1.35 : 1);
+      const level = Math.round(light * (SHADES - 1));
       ctx.drawImage(set[level], x - size / 2, y - size / 2, size, size);
     }
     seeds.forEach((point, seed) => {
