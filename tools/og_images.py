@@ -29,6 +29,10 @@ def card_first(front):
 
 def cards():
     yield "home", HOME
+    yield "resume", "Resume"
+    yield "partial-voronoi", "Partial Voronoi Diagrams"
+    yield "bilateral-filter", "The Bilateral Filter"
+    yield "normal-estimation", "Point Cloud Normal Estimation"
     for path in sorted(Path("_posts").glob("*.md")):
         front = path.read_text(encoding="utf-8").split("---")[1]
         title = re.search(r"^(?:card_)?title:\s*(.+?)\s*$", card_first(front), re.M).group(1).strip("\"'")
