@@ -144,6 +144,7 @@
     .story figure img { width: 100%; height: 340px; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); object-fit: cover; }
     .story figure img.on-white { object-fit: contain; background: #fff; padding: 0.75rem; }
     .story figure img.whole { height: auto; aspect-ratio: 2; }
+    .story figure img.scales { height: auto; }
     .story figcaption { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.6rem; }
     .story-tag { font-family: var(--font-mono); font-size: 0.75rem; color: var(--primary); }
     .story h3 { font-size: 1.45rem; margin: 0.4rem 0 1.25rem; }
@@ -179,7 +180,7 @@
       .story { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 3rem; }
       .story:nth-of-type(even) figure { order: 0; }
       .story figure img { height: 240px; }
-      .story figure img.whole { height: auto; }
+      .story figure img.whole, .story figure img.scales { height: auto; }
       .about { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
       .about img { width: 112px; height: 112px; }
     }
@@ -226,8 +227,8 @@
 
       <article class="story">
         <figure>
-          <img class="on-white" src="{{ '/media/resampling-figure.jpg' | relative_url }}" alt="Statue of an angel holding a bird, its surface covered with evenly spread sample points" loading="lazy" />
-          <figcaption>Figure from the paper on out-of-core resampling.</figcaption>
+          <img class="scales" src="{{ '/media/scan-scales.jpg' | relative_url }}" width="1280" height="1088" alt="A scanned temple site shown at three scales: the whole site, one monument and its courtyard, and the individual bricks as evenly spread points" loading="lazy" />
+          <figcaption>From a whole temple site down to single bricks. Figure from my PhD thesis.</figcaption>
         </figure>
         <div>
           <p class="story-tag">PhD, 2014 to 2018</p>
