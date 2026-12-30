@@ -24,9 +24,5 @@
 [data-topic="architecture"] { --topic: var(--cell-6); }
 .topic::before { content: ""; display: inline-block; width: 0.6em; height: 0.6em; margin-right: 0.45em; border-radius: 50%; background: var(--topic, var(--cell-idle)); }
 
-.cover { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; overflow: hidden; background: var(--stage); border-radius: var(--radius); }
-.cover canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.cover .dia { width: 100%; height: 100%; margin: 0; padding: 4%; box-sizing: border-box; }
-.cover .dia svg { width: 100%; height: 100%; }
-.cover .dia .dia-wide { display: block; }
-.cover .dia .dia-tall { display: none; }
+.cover { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; overflow: hidden; background: var(--stage); border-radius: var(--radius); }
+.cover img { width: 100%; height: 100%; object-fit: contain; }

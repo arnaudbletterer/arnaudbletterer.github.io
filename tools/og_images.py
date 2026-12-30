@@ -72,12 +72,19 @@ footer {{ border-top: 2px solid rgba(255, 255, 255, .4); padding-top: 22px; font
 h1 {{ margin: 0; width: 100%; line-height: 1.12; letter-spacing: -1px; text-wrap: balance; }}
 #side {{ position: relative; width: 340px; display: flex; align-items: center; justify-content: center; }}
 svg {{ position: absolute; inset: 0; }}
-img {{ position: relative; width: 270px; height: 270px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 16px #0a1020, 0 0 0 20px #fff; }}
-</style><div id="box"><div id="title"><h1></h1></div><footer></footer></div><div id="side">{cloud()}<img src="{data_uri('profile.jpg', 'image/jpeg')}"></div>"""
+body.art #box {{ width: 740px; padding-left: 56px; padding-right: 16px; }}
+body.art #side {{ width: 460px; }}
+#art {{ position: relative; width: 440px; display: none; }}
+body.art #art {{ display: block; }}
+body.art #photo, body.art #side > svg {{ display: none; }}
+#photo {{ position: relative; width: 270px; height: 270px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 16px #0a1020, 0 0 0 20px #fff; }}
+</style><div id="box"><div id="title"><h1></h1></div><footer></footer></div><div id="side">{cloud()}<img id="art" alt=""><img id="photo" src="{data_uri('profile.jpg', 'image/jpeg')}"></div>"""
 
 
 # Largest size at which the title fits the blue panel without breaking a word.
-FIT = """([title, footer]) => {
+FIT = """async ([title, footer, art]) => {
+  document.body.className = art ? 'art' : '';
+  if (art) { const i = document.querySelector('#art'); i.src = art; await i.decode(); }
   const h = document.querySelector('h1'), box = document.querySelector('#title');
   h.innerHTML = title;
   document.querySelector('footer').textContent = footer;
@@ -95,7 +102,9 @@ def main():
         tab.set_content(page())
         tab.evaluate("document.fonts.load('100px T')")
         for slug, title in cards():
-            size = tab.evaluate(FIT, [html.escape(title), ROLE if slug == "home" else HOME])
+            art = Path(f"media/covers/{slug}.svg")
+            size = tab.evaluate(FIT, [html.escape(title), ROLE if slug == "home" else HOME,
+                                      data_uri(str(art), "image/svg+xml") if art.exists() else None])
             tab.screenshot(path=OUT / f"{slug}.png")
             print(f"{slug}: {size}px")
         browser.close()

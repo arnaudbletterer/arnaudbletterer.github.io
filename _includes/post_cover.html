@@ -1,10 +1,2 @@
-{%- comment -%}The post's own first diagram when it has one, else a point cloud seeded by its slug.{%- endcomment -%}
-{%- assign cover_parts = include.post.content | split: '<figure class="dia"' -%}
-<div class="cover stage">
-{%- if cover_parts.size > 1 -%}
-  {%- assign cover_fig = cover_parts[1] | split: '</figure>' | first -%}
-  <figure class="dia"{{ cover_fig }}</figure>
-{%- else -%}
-  <canvas data-cover="{{ include.post.slug }}" data-topics="{% for h in include.post.highlights %}{{ h | split: ' ' | last | downcase }} {% endfor %}" aria-hidden="true"></canvas>
-{%- endif -%}
-</div>
+{%- comment -%}The one illustration of a post: media/covers/<slug>.svg, also used on its preview card.{%- endcomment -%}
+<div class="cover stage"><img src="{{ '/media/covers/' | append: include.post.slug | append: '.svg' | relative_url }}" width="400" height="300" alt="" loading="lazy"></div>

@@ -888,15 +888,16 @@
 
     {% include stage_styles.html %}
     header.article-header.stage { position: relative; border: 0; padding: 0; margin: 0; overflow: hidden; }
-    .article-header.stage canvas { position: absolute; top: 0; right: 0; width: 55%; height: 100%; opacity: 0.85; -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); }
-    .article-header.stage .stage-inner { position: relative; width: min(720px, 100% - 2.5rem); }
+    .article-header.stage { display: flex; flex-direction: row-reverse; justify-content: center; align-items: center; gap: 2rem; padding-inline: 1.25rem; }
+    .article-art { flex: 0 1 360px; min-width: 0; height: auto; }
+    .article-header.stage .stage-inner { flex: 0 1 680px; margin: 0; width: auto; }
     .article-header.stage .article-title { font-size: clamp(2.2rem, 6vw, 3.4rem); margin: 0.75rem 0 1rem; }
     .article-topics, .article-header.stage .article-meta-row { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0.4rem 1.25rem; margin: 0; font-size: 0.9rem; color: var(--text-muted); }
     .article-header.stage .article-meta-row { margin-top: 1.5rem; }
     .article-next > a > .cover { margin-bottom: 1.25rem; border: 1px solid var(--border); }
     .article-next .cover { background: var(--stage); }
     #section-toc.behind-hero { visibility: hidden; }
-    @media (max-width: 640px) { .article-header.stage canvas { width: 100%; opacity: 0.25; } }
+    @media (max-width: 860px) { .article-header.stage { flex-direction: column; gap: 0; padding-top: 1.5rem; } .article-art { flex: none; width: min(320px, 100%); } .article-header.stage .stage-inner { flex: none; width: 100%; } }
 
     /* ── Key Takeaways Card (Reuses Site Card, Tag & Pill Patterns) ── */
     .takeaways-card {
@@ -1023,7 +1024,7 @@
   {% if page.date %}
   {% assign read_time = content | number_of_words | divided_by: 200 | at_least: 1 %}
   <header class="article-header stage">
-    <canvas data-cover="{{ page.slug }}" data-topics="{% for h in page.highlights %}{{ h | split: ' ' | last | downcase }} {% endfor %}" aria-hidden="true"></canvas>
+    <img class="article-art" src="{{ '/media/covers/' | append: page.slug | append: '.svg' | relative_url }}" width="400" height="300" alt="">
     <div class="stage-inner">
       <p class="article-topics">{% for h in page.highlights %}<span class="topic" data-topic="{{ h | split: ' ' | last | downcase }}">{{ h | split: ' ' | last }}</span>{% endfor %}</p>
       <h1 class="article-title">{{ page.title }}</h1>
@@ -1675,7 +1676,6 @@ Read the full article by Arnaud Bletterer:
     });
   </script>
 
-  <script src="{{ '/media/covers.js' | relative_url }}" defer></script>
   <script>
     // The contents panel waits until the opening has scrolled away.
     (() => {
