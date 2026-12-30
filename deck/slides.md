@@ -103,7 +103,7 @@ layout: stage
 <Stat value="11" label="papers and a thesis published" :delay="300" />
 </At>
 <At :x="945" :y="250" :w="275" :h="380" frame bg="var(--nd-surface)" middle pad="0 16px" enter="up" :delay="760">
-<Stat value="14" label="essays on industrial R&D" :delay="450" />
+<Stat value="15" label="essays on industrial R&D" :delay="450" />
 </At>
 
 </Stage>
