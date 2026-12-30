@@ -1,10 +1,10 @@
 /* The three demos: a dark stage holding the canvas, its controls and one step of text. */
 *, *::before, *::after { box-sizing: border-box; }
 body.demo-page { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.6 var(--font); -webkit-font-smoothing: antialiased; }
-.demo-head, .demo-stage-inner, .demo-end { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+.demo-head, .demo-stage-inner, .demo-end { width: min(1400px, 100% - 2.5rem); margin-inline: auto; }
 
 .demo-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.5rem; padding: 1.25rem 0 1rem; }
-.demo-head { --text: #eef3ff; --text-muted: #a7b4cc; width: auto; margin: 0; padding-inline: max(1.25rem, (100% - 1080px) / 2); background: var(--stage); color: var(--text); }
+.demo-head { --text: #eef3ff; --text-muted: #a7b4cc; width: auto; margin: 0; padding-inline: max(1.25rem, (100% - 1400px) / 2); background: var(--stage); color: var(--text); }
 .demo-head h1 { margin: 0; font: 800 clamp(1.75rem, 3.6vw, 2.5rem)/1.1 var(--font-title); letter-spacing: -0.02em; }
 .demo-head p { margin: 0; color: var(--text-muted); font-size: 1.05rem; }
 
@@ -83,8 +83,8 @@ body.demo-page { margin: 0; background: var(--bg); color: var(--text); font: 1re
   .canvas-wrap { width: 100%; }
 }
 @media (max-width: 600px) {
-  .demo-head, .demo-stage-inner, .demo-end { width: calc(100% - 1.5rem); }
-  .demo-head { width: auto; padding: 0.75rem; }
+  .demo-head, .demo-stage-inner, .demo-end { width: calc(100% - 2.5rem); }
+  .demo-head { width: auto; padding: 0.75rem 1.25rem; }
   .demo-head p { font-size: 1rem; }
   .step-tabs { flex-wrap: nowrap; justify-content: space-between; gap: 0.5rem; }
   .step-tabs button { flex-direction: column; gap: 0.2rem; font-size: 0.8rem; }
