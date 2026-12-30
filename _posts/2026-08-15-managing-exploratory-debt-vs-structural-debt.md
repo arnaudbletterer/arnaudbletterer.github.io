@@ -1,6 +1,7 @@
 ---
 layout: page
 title: "Managing Exploratory Debt vs. Structural Debt in R&D"
+card_title: "Exploratory vs. Structural Debt"
 subtitle: "Knowing when temporary shortcuts are a superpower and when they become toxic."
 description: "How industrial R&D teams can harness high-velocity prototype shortcuts without accumulating catastrophic architectural drag."
 date: 2026-08-15

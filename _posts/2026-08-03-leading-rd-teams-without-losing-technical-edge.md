@@ -1,6 +1,7 @@
 ---
 layout: page
 title: "Leading R&D Teams Without Losing Technical Edge"
+card_title: "Leading R&D and Staying Technical"
 subtitle: "Staying grounded in software architecture, code, and technical empathy."
 description: "Practical strategies for R&D managers and team leaders to balance people management with hands-on technical leadership."
 date: 2026-08-03
