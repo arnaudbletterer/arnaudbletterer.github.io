@@ -38,7 +38,7 @@ layout: full
 <header><div class="title">Profile</div></header>
 <main>
 <p class="lead">I am a curious research engineer and leader with a 12-year track record of bridging the gap between exploration and industrialization.</p>
-<p>I possess a particular proficiency at identifying and implementing practical, production-ready solutions to complex real-world challenges, with an Occam's razor perspective as often as possible.</p>
+<p>I possess a particular proficiency in identifying and implementing practical, production-ready solutions to complex real-world challenges, with an Occam's razor perspective as often as possible.</p>
 <p>My core philosophy is that research and development must remain directly aligned with final software deliverables, ensuring a seamless and rapid transition from innovation to commercial implementation.</p>
 </main>
 </div>
@@ -83,7 +83,7 @@ layout: full
 <div class="page">
 <header><div class="title">Employment</div></header>
 <main>
-<section class="role"><div class="role-head"><b>Research Engineer</b><span class="when">December 2018 - March 2023</span></div><p class="org">QuantifiCare</p><ul><li>Developed, validated and industrialized automated 3D reconstruction of human body parts for use in clinical studies, robust to camera decalibration and acquisition errors, with fewer constraints on users.</li><li>Exchanged regularly with development teams to integrate innovative methods and ensure seamless coherence with final software deliverables.</li></ul></section><section class="role"><div class="role-head"><b>Ph.D Student</b><span class="when">October 2014 - December 2018</span></div><p class="org">I3S Laboratory / Cintoo</p><ul><li>Researched and developed novel algorithms for the compression and out-of-core resampling of massive terrestrial LiDAR point clouds.</li><li>Author of the thesis: <a href="https://theses.hal.science/tel-02099777" target="_blank">A graph-based approach for modeling and processing gigantic point clouds from terrestrial LiDAR acquisitions</a>.</li></ul></section>
+<section class="role"><div class="role-head"><b>Research Engineer</b><span class="when">December 2018 - March 2023</span></div><p class="org">QuantifiCare</p><ul><li>Developed, validated and industrialized automated 3D reconstruction of human body parts for use in clinical studies, robust to camera decalibration and acquisition errors, with fewer constraints on users.</li><li>Exchanged regularly with development teams to integrate innovative methods and ensure seamless coherence with final software deliverables.</li></ul></section><section class="role"><div class="role-head"><b>PhD Student</b><span class="when">October 2014 - December 2018</span></div><p class="org">I3S Laboratory / Cintoo</p><ul><li>Researched and developed novel algorithms for the compression and out-of-core resampling of massive terrestrial LiDAR point clouds.</li><li>Author of the thesis: <a href="https://theses.hal.science/tel-02099777" target="_blank">A graph-based approach for modeling and processing gigantic point clouds from terrestrial LiDAR acquisitions</a>.</li></ul></section>
 </main>
 </div>
 
@@ -121,7 +121,7 @@ layout: full
 <div class="page">
 <header><div class="title">Skills</div></header>
 <main>
-<dl><div><dt>Computer Vision</dt><dd>OpenCV</dd></div><div><dt>3D & Geometry</dt><dd>MeshLab, IGL</dd></div><div><dt>Machine Learning</dt><dd>PyTorch, scikit-learn</dd></div><div><dt>Rendering</dt><dd>OpenGL, WebGL</dd></div><div><dt>Languages</dt><dd>Python, C++</dd></div><div><dt>Dev & Ops</dt><dd>Git, GitLab, Docker, VS Code, Linux</dd></div><div><dt>Spoken</dt><dd>French native, English professional use, German school level, Russian beginner</dd></div></dl>
+<dl><div><dt>Computer Vision</dt><dd>OpenCV</dd></div><div><dt>3D & Geometry</dt><dd>MeshLab, libigl</dd></div><div><dt>Machine Learning</dt><dd>PyTorch, scikit-learn</dd></div><div><dt>Rendering</dt><dd>OpenGL, WebGL</dd></div><div><dt>Languages</dt><dd>Python, C++</dd></div><div><dt>Dev & Ops</dt><dd>Git, GitLab, Docker, VS Code, Linux</dd></div><div><dt>Spoken</dt><dd>French native, English professional use, German school level, Russian beginner</dd></div></dl>
 </main>
 </div>
 
@@ -132,7 +132,7 @@ layout: full
 <div class="page">
 <header><div class="title">Education</div></header>
 <main>
-<dl><div><dt>2018</dt><dd>Ph.D in Automatic, Signal and Image Processing, Université Côte d'Azur</dd></div><div><dt>2014</dt><dd>Master in Computer Science, Université de Strasbourg</dd></div><div><dt>2012</dt><dd>Bachelor in Computer Science, Université de Strasbourg</dd></div></dl>
+<dl><div><dt>2018</dt><dd>PhD in Automatic, Signal and Image Processing, Université Côte d'Azur</dd></div><div><dt>2014</dt><dd>Master in Computer Science, Université de Strasbourg</dd></div><div><dt>2012</dt><dd>Bachelor in Computer Science, Université de Strasbourg</dd></div></dl>
 <div class="subtitle">Outside work</div>
 <p>Doing photography (you can find some of my work <a href="https://sceyonara.abletterer.synology.me/" target="_blank">here</a> and <a href="https://www.instagram.com/sceyonara/" target="_blank">there</a>), doing recreational programming, generating beautiful renderings with Blender, playing bass guitar.</p>
 </main>
@@ -145,7 +145,7 @@ layout: full
 <div class="page">
 <header><div class="title">Publications</div><p class="note">Point cloud processing and 3D reconstruction, then image processing and machine learning of medical images.</p></header>
 <main>
-<ul class="pubs"><li><span class="when">2025</span><div><b>Objective Assessment of Target Vitiligo Areas by Semiautomatic Analysis of Standardized UV Images</b><span>JAMA dermatology</span></div></li><li><span class="when">2024</span><div><b>Automatic Acne Severity Grading with a Small and Imbalanced Data Set of Low-Resolution Images</b><span>Dermatology and Therapy</span></div></li><li><span class="when">2022</span><div><b>Graph-based Computation of Voronoi Diagrams on Large-scale Point-based Surfaces</b><span>Eurographics</span></div></li><li><span class="when">2020</span><div><b>A local graph-based structure for processing gigantic aggregated 3D point clouds</b><span>IEEE TVCG</span></div></li><li><span class="when">2018</span><div><b>Out-of-core Resampling of Gigantic Point Clouds</b><span>SGP</span></div></li><li><span class="when">2016</span><div><b>Point cloud compression using depth maps</b><span>Electronic Imaging</span></div></li></ul>
+<ul class="pubs"><li><span class="when">2025</span><div><b>Objective Assessment of Target Vitiligo Areas by Semiautomatic Analysis of Standardized UV Images</b><span>JAMA Dermatology</span></div></li><li><span class="when">2024</span><div><b>Automatic Acne Severity Grading with a Small and Imbalanced Data Set of Low-Resolution Images</b><span>Dermatology and Therapy</span></div></li><li><span class="when">2022</span><div><b>Graph-based Computation of Voronoi Diagrams on Large-scale Point-based Surfaces</b><span>Eurographics (short paper)</span></div></li><li><span class="when">2020</span><div><b>A local graph-based structure for processing gigantic aggregated 3D point clouds</b><span>IEEE TVCG</span></div></li><li><span class="when">2018</span><div><b>Out-of-core Resampling of Gigantic Point Clouds</b><span>SGP</span></div></li><li><span class="when">2016</span><div><b>Point cloud compression using depth maps</b><span>Electronic Imaging</span></div></li></ul>
 <p class="more"><a href="https://scholar.google.com/citations?user=fEbApYQAAAAJ" target="_blank">Exhaustive list on Google Scholar</a></p>
 </main>
 </div>

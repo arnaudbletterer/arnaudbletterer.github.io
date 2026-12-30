@@ -86,8 +86,8 @@ steps:
       If you color every spot on the map by its nearest shop, straight dividing lines naturally appear halfway between them. These territories are called **Voronoi cells**. Every point inside a cell is closer to its own shop than to any other shop in town.
     instruction: "Click anywhere on the canvas to insert new generator sites. Watch the cell boundaries dynamically recalculate and adapt."
     intuitive_instruction: "Click anywhere on the canvas to add new shops. Watch the colorful territory boundaries dynamically snap and redraw around your clicks."
-    takeaway: "Standard Voronoi partitioning is **globally dependent**. Adding or moving a single site can affect cell boundaries far away."
-    intuitive_takeaway: "Standard Voronoi territories are globally connected. Adding a single new shop can cause boundary lines to shift and ripple outward."
+    takeaway: "Standard Voronoi partitioning is **globally dependent**. A single new or moved site can reshape all its neighbouring cells, so no cell is final until the nearby sites are known."
+    intuitive_takeaway: "Standard Voronoi territories are globally connected. Adding a single new shop can redraw the territory of every shop around it."
 
   - title: "2. Lloyd's Relaxation (CVT)"
     tab: "Even out"
@@ -103,7 +103,7 @@ steps:
       Lloyd's algorithm gently nudges each shop toward the center of its territory. Over several steps, the shops push apart evenly, settling into a beautifully balanced hexagonal honeycomb pattern, just like honeybees constructing a hive with maximum space and minimum wax.
     instruction: "Click **Even out the cells** to watch the cells relax into a uniform honeycomb partition. Click the canvas to add sites during optimization."
     intuitive_instruction: "Click **Even out the cells**. Watch the irregular polygons smooth out and settle into a calm, uniform honeycomb lattice."
-    takeaway: "Computing centroids requires integrating over entire cells. In a global setting, this creates tight synchronization locks, making parallel processing impossible."
+    takeaway: "Computing centroids requires integrating over entire cells. In a global setting, this makes it hard to process separate pieces independently."
     intuitive_takeaway: "Rebalancing territories requires recalculating every cell. In massive simulations, this creates a major bottleneck: computers cannot easily divide the work because every cell depends on its neighbors."
 
   - title: "3. Partially Explored Domains & The Voronoi Basin"

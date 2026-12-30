@@ -20,7 +20,7 @@ Expert Research Engineer
     <a href="https://www.linkedin.com/in/arnaud-bletterer-5635b671/" target="_blank" class="contact-linkedin"><i class="fa-brands fa-linkedin"></i>LinkedIn</a>
 </div>
 
-I am a curious research engineer and leader with a 12-year track record of bridging the gap between exploration and industrialization. I possess a particular proficiency at identifying and implementing practical, production-ready solutions to complex real-world challenges, with an Occam's razor perspective as often as possible.
+I am a curious research engineer and leader with a 12-year track record of bridging the gap between exploration and industrialization. I possess a particular proficiency in identifying and implementing practical, production-ready solutions to complex real-world challenges, with an Occam's razor perspective as often as possible.
 
 My core philosophy is that research and development must remain directly aligned with final software deliverables, ensuring a seamless and rapid transition from innovation to commercial implementation.
 
@@ -67,7 +67,7 @@ My core philosophy is that research and development must remain directly aligned
 
 <div class="cv-item-card" id="job-4" markdown="1">
 
-<div class="cv-job-head"><h3>Ph.D Student</h3><span class="cv-date">October 2014 - December 2018</span></div>
+<div class="cv-job-head"><h3>PhD Student</h3><span class="cv-date">October 2014 - December 2018</span></div>
 
 <p class="cv-org"><a href="https://www.i3s.unice.fr/en/" target="_blank">I3S Laboratory</a> / <a href="https://www.cintoo.com" target="_blank">Cintoo</a></p>
 
@@ -84,7 +84,7 @@ My core philosophy is that research and development must remain directly aligned
 
 <div class="education-table" markdown="1">
 
-| **Ph.D in Automatic, Signal and Image Processing**, Université Côte d'Azur | `2018` |
+| **PhD in Automatic, Signal and Image Processing**, Université Côte d'Azur | `2018` |
 | **Master in Computer Science**, Université de Strasbourg | `2014` |
 | **Bachelor in Computer Science**, Université de Strasbourg | `2012` |
 
@@ -104,7 +104,7 @@ My core philosophy is that research and development must remain directly aligned
 
 | :--- | :--- |
 | **Computer Vision** | OpenCV |
-| **3D & Geometry** | MeshLab, IGL |
+| **3D & Geometry** | MeshLab, libigl |
 | **Machine Learning** | PyTorch, scikit-learn |
 | **Rendering** | OpenGL, WebGL |
 | **Languages** | Python, C++ |
@@ -137,7 +137,7 @@ Since 2024 I have also published on image processing and machine learning of med
       <div class="pub-year"><code>2025</code></div>
       <div class="pub-title">Objective Assessment of Target Vitiligo Areas by Semiautomatic Analysis of Standardized UV Images</div>
       <div class="pub-authors">Charles Jabour, <ins>Arnaud Bletterer</ins>, Thierry Passeron</div>
-      <div class="pub-venue">JAMA dermatology</div>
+      <div class="pub-venue">JAMA Dermatology</div>
     </div>
   </div>
 
@@ -155,7 +155,7 @@ Since 2024 I have also published on image processing and machine learning of med
       <div class="pub-year"><code>2022</code></div>
       <div class="pub-title">Graph-based Computation of Voronoi Diagrams on Large-scale Point-based Surfaces</div>
       <div class="pub-authors"><ins>Arnaud Bletterer</ins>, Frédéric Payan, and Marc Antonini</div>
-      <div class="pub-venue">Eurographics</div>
+      <div class="pub-venue">Eurographics (short paper)</div>
     </div>
   </div>
 
