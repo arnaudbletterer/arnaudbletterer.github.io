@@ -6,7 +6,6 @@ let noiseLevel = 8;
 let currentShape = 'sinusoid'; // 'sinusoid', 'circle', 'corner'
 
 let rawPoints = []; // Base coordinates [ {id, baseX, baseY, x, y, nx, ny, ...} ]
-let activePoints = []; // Current coordinates matching noise level
 
 let graphEdges = []; // Neighborhood connections for drawing
 let mstEdges = [];   // Minimum Spanning Tree edges
@@ -925,7 +924,7 @@ window.addEventListener('DOMContentLoaded', () => {
       if (coords) {
         let closest = null;
         let minDist = 45;
-        for (let p of activePoints) {
+        for (let p of rawPoints) {
           const dist = Math.hypot(p.x - coords[0], p.y - coords[1]);
           if (dist < minDist) {
             minDist = dist;
