@@ -9,7 +9,7 @@ pdf: true
 
 # Arnaud Bletterer
 
-Research Scientist, Research Team Leader
+Expert Research Engineer
 
 *Computer Graphics, Image/Geometry processing, Machine learning*
 
@@ -20,7 +20,7 @@ Research Scientist, Research Team Leader
     <a href="https://www.linkedin.com/in/arnaud-bletterer-5635b671/" target="_blank" class="contact-linkedin"><i class="fa-brands fa-linkedin"></i>LinkedIn</a>
 </div>
 
-I am a curious research scientist and leader with a 12-year track record of bridging the gap between exploration and industrialization. I possess a particular proficiency at identifying and implementing practical, production-ready solutions to complex real-world challenges, with an Occam's razor perspective as often as possible.
+I am a curious research engineer and leader with a 12-year track record of bridging the gap between exploration and industrialization. I possess a particular proficiency at identifying and implementing practical, production-ready solutions to complex real-world challenges, with an Occam's razor perspective as often as possible.
 
 My core philosophy is that research and development must remain directly aligned with final software deliverables, ensuring a seamless and rapid transition from innovation to commercial implementation.
 
