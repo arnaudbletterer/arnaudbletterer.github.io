@@ -1,0 +1,352 @@
+/* The three demos: a dark stage holding the canvas, its controls and one step of text. */
+*, *::before, *::after { box-sizing: border-box; }
+body.demo-page { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+.demo-head, .demo-stage-inner, .demo-end { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+
+.demo-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.5rem; padding: 1.25rem 0 1rem; }
+.demo-head h1 { margin: 0; font: 800 clamp(1.75rem, 3.6vw, 2.5rem)/1.1 var(--font-title); letter-spacing: -0.02em; }
+.demo-head p { margin: 0; color: var(--text-muted); font-size: 1.05rem; }
+
+.demo-stage { background: var(--stage); color: var(--text); padding: 0.5rem 0 1.5rem; }
+.step-tabs { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0 0 0.75rem; padding: 0; list-style: none; border-bottom: 1px solid var(--border); }
+.step-tabs button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; padding: 0.65rem 0 0.55rem; border-bottom: 3px solid transparent; color: var(--text-muted); font: 600 0.95rem var(--font-title); }
+.step-tabs button span { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 1px solid currentColor; font-size: 0.8rem; }
+.step-tabs button:hover { color: var(--text); }
+.step-tabs button[aria-current] { color: var(--text); border-bottom-color: var(--cell-2); }
+.step-tabs button[aria-current] span { background: var(--cell-2); border-color: var(--cell-2); color: var(--stage); }
+
+.demo-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 1.5rem 2rem; align-items: start; }
+.viz-col { min-width: 0; }
+#stage-caption { margin: 0 0 0.75rem; min-height: 3.2em; font: 600 1.1rem/1.45 var(--font-title); text-wrap: balance; }
+.canvas-wrap { position: relative; margin-inline: auto; width: min(100%, max(440px, (100vh - 330px) * 1.2)); }
+.canvas-wrap > svg { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius); touch-action: pan-y; }
+
+/* The one obvious move, sitting on the canvas. */
+.stage-actions { position: absolute; left: 0.5rem; right: 0.5rem; bottom: 0.75rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; pointer-events: none; }
+.stage-actions > * { pointer-events: auto; }
+
+.control-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem 1.25rem; margin-top: 0.75rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 2.75rem; padding: 0.5rem 1.1rem; border: 1px solid rgba(226, 232, 240, 0.35); border-radius: 999px; background: rgba(10, 16, 32, 0.88); color: var(--text); font: 600 0.95rem var(--font-title); cursor: pointer; }
+.btn:hover { border-color: var(--text); }
+.btn:disabled { opacity: 0.4; cursor: default; }
+.btn-primary, .compare .btn[aria-pressed="true"] { background: var(--cell-2); border-color: var(--cell-2); color: var(--stage); }
+.btn-active { background: var(--cell-3); border-color: var(--cell-3); color: var(--stage); }
+.field { display: flex; flex-wrap: wrap; justify-content: center; max-width: 100%; align-items: center; gap: 0 0.6rem; font-size: 0.9rem; color: var(--text-muted); }
+.field output, .field .val { min-width: 2.75rem; color: var(--text); font-family: var(--font-mono); }
+.field input[type="range"] { width: 8rem; height: 2.75rem; margin: 0; accent-color: var(--cell-2); cursor: pointer; }
+.field select { min-height: 2.75rem; max-width: 100%; padding: 0 0.6rem; border: 1px solid rgba(226, 232, 240, 0.35); border-radius: 0.6rem; background: var(--stage); color: var(--text); font: inherit; }
+.demo-page :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+.step-panel h2 { margin: 0 0 0.75rem; font: 800 1.6rem/1.2 var(--font-title); }
+.step-panel h3 { margin: 1.25rem 0 0.5rem; font: 700 1rem var(--font-title); }
+.step-panel p { margin: 0 0 0.75rem; }
+.step-idea { font-size: 1.1rem; }
+.step-try { margin: 1rem 0; padding-left: 0.9rem; border-left: 3px solid var(--cell-3); }
+.step-more summary { min-height: 2.75rem; display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--primary); font-weight: 600; list-style: none; }
+.step-more summary::-webkit-details-marker { display: none; }
+.step-more summary::before { content: "+"; font: 700 1.3rem var(--font-mono); }
+.step-more[open] summary::before { content: "-"; }
+.step-more { overflow-wrap: anywhere; }
+.step-nav { display: flex; justify-content: space-between; gap: 0.75rem; margin-top: 1.25rem; }
+
+.demo-end { padding: 3rem 0 3.5rem; }
+.demo-end p { margin: 0 0 1rem; max-width: 62ch; }
+.demo-end h2 { margin: 0 0 0.5rem; font: 700 1.2rem var(--font-title); }
+.demo-end a { color: var(--primary); }
+.demo-next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; margin: 2.5rem 0; padding-top: 2.5rem; border-top: 1px solid var(--border); }
+.demo-next > a { display: block; color: inherit; text-decoration: none; }
+.demo-next img { display: block; width: 100%; height: 180px; object-fit: cover; border-radius: var(--radius); background: var(--stage); }
+.demo-next .kind { display: block; margin: 0.9rem 0 0.25rem; color: var(--text-muted); font-size: 0.9rem; }
+.demo-next strong { display: block; font: 800 1.5rem/1.2 var(--font-title); color: var(--primary); }
+.demo-next > a:hover strong { text-decoration: underline; }
+.demo-next .article { align-self: stretch; }
+
+/* Bilateral: the two images side by side, kernel and line profile below. */
+.canvas-wrap.wide { width: 100%; }
+.wide .stage-actions { position: static; margin-top: 0.75rem; }
+.bilateral-canvases-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.canvas-label { margin-bottom: 0.25rem; font: 600 0.9rem var(--font-title); }
+.canvas-container canvas { display: block; width: 100%; height: auto; border-radius: 0.6rem; image-rendering: pixelated; touch-action: pan-y pinch-zoom; }
+.bilateral-profile { display: flex; flex-direction: column; }
+.profile-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; margin-bottom: 0.25rem; font-size: 0.9rem; font-weight: 600; }
+.profile-legend { color: var(--text-muted); font-weight: 500; }
+.profile-legend i { display: inline-block; width: 0.7rem; height: 0.2rem; margin: 0 0.3rem 0.2rem 0.6rem; }
+#canvas-profile { display: block; width: 100%; height: 180px; }
+.file-btn { position: relative; overflow: hidden; }
+.file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.file-btn:focus-within { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+@media (max-width: 900px) {
+  .demo-grid { grid-template-columns: minmax(0, 1fr); }
+  .canvas-wrap { width: 100%; }
+  .demo-next { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .demo-head, .demo-stage-inner, .demo-end { width: calc(100% - 1.5rem); }
+  .demo-head { padding: 0.75rem 0; }
+  .demo-head p { font-size: 1rem; }
+  .step-tabs { flex-wrap: nowrap; justify-content: space-between; gap: 0.5rem; }
+  .step-tabs button { flex-direction: column; gap: 0.2rem; font-size: 0.8rem; }
+  #stage-caption { font-size: 1rem; }
+  .stage-actions { position: static; margin-top: 0.75rem; }
+}
+@media (prefers-reduced-motion: reduce) { .demo-page *, .demo-page *::before { transition: none !important; animation: none !important; } }
+
+/* Math terms: hover pills and tooltips. */
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.4rem 0; font-size: 0.85rem; }
+.katex [class*="math-term-"] { border-radius: 3px; padding: 0.15em; margin: 0 0.04em; }
+.math-tooltip {
+      position: absolute;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left-width: 3.5px;
+      border-radius: 0.65rem;
+      padding: 0.75rem 1rem;
+      box-shadow: var(--shadow-hover);
+      z-index: 100;
+      max-width: min(300px, calc(100vw - 24px));
+      box-sizing: border-box;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--text);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+      pointer-events: none;
+    }
+
+    .math-tooltip.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+/* Color 1: Blue */
+    .katex .math-color-1 {
+      color: rgb(29, 78, 216) !important;
+      background-color: rgba(59, 130, 246, 0.1);
+      box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.35);
+    }
+    [data-theme="dark"] .katex .math-color-1 {
+      color: rgb(147, 197, 253) !important;
+      background-color: rgba(96, 165, 250, 0.15);
+      box-shadow: inset 0 0 0 1px rgba(96, 165, 250, 0.4);
+    }
+    .katex .math-color-1:hover {
+      background-color: rgba(59, 130, 246, 0.22) !important;
+      box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.6) !important;
+    }
+    .math-tooltip[data-color-class="math-color-1"] {
+      --term-color: rgb(29, 78, 216);
+      --term-bg: rgba(59, 130, 246, 0.08);
+      --term-border: rgba(59, 130, 246, 0.15);
+    }
+    [data-theme="dark"] .math-tooltip[data-color-class="math-color-1"] {
+      --term-color: rgb(147, 197, 253);
+      --term-bg: rgba(147, 197, 253, 0.15);
+      --term-border: rgba(147, 197, 253, 0.3);
+    }
+
+    /* Color 2: Purple */
+    .katex .math-color-2 {
+      color: rgb(109, 40, 217) !important;
+      background-color: rgba(139, 92, 246, 0.1);
+      box-shadow: inset 0 0 0 1px rgba(139, 92, 246, 0.35);
+    }
+    [data-theme="dark"] .katex .math-color-2 {
+      color: rgb(196, 181, 253) !important;
+      background-color: rgba(167, 139, 250, 0.15);
+      box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.4);
+    }
+    .katex .math-color-2:hover {
+      background-color: rgba(139, 92, 246, 0.22) !important;
+      box-shadow: inset 0 0 0 1px rgba(139, 92, 246, 0.6) !important;
+    }
+    .math-tooltip[data-color-class="math-color-2"] {
+      --term-color: rgb(109, 40, 217);
+      --term-bg: rgba(139, 92, 246, 0.08);
+      --term-border: rgba(139, 92, 246, 0.15);
+    }
+    [data-theme="dark"] .math-tooltip[data-color-class="math-color-2"] {
+      --term-color: rgb(196, 181, 253);
+      --term-bg: rgba(196, 181, 253, 0.15);
+      --term-border: rgba(196, 181, 253, 0.3);
+    }
+
+    /* Color 3: Green */
+    .katex .math-color-3 {
+      color: rgb(4, 120, 87) !important;
+      background-color: rgba(16, 185, 129, 0.1);
+      box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.35);
+    }
+    [data-theme="dark"] .katex .math-color-3 {
+      color: rgb(110, 231, 183) !important;
+      background-color: rgba(52, 211, 153, 0.15);
+      box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.4);
+    }
+    .katex .math-color-3:hover {
+      background-color: rgba(16, 185, 129, 0.22) !important;
+      box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.6) !important;
+    }
+    .math-tooltip[data-color-class="math-color-3"] {
+      --term-color: rgb(4, 120, 87);
+      --term-bg: rgba(16, 185, 129, 0.08);
+      --term-border: rgba(16, 185, 129, 0.15);
+    }
+    [data-theme="dark"] .math-tooltip[data-color-class="math-color-3"] {
+      --term-color: rgb(74, 222, 128);
+      --term-bg: rgba(74, 222, 128, 0.15);
+      --term-border: rgba(74, 222, 128, 0.3);
+    }
+
+    /* Color 4: Amber */
+    .katex .math-color-4 {
+      color: rgb(180, 83, 9) !important;
+      background-color: rgba(245, 158, 11, 0.1);
+      box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.35);
+    }
+    [data-theme="dark"] .katex .math-color-4 {
+      color: rgb(252, 211, 77) !important;
+      background-color: rgba(251, 191, 36, 0.15);
+      box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.4);
+    }
+    .katex .math-color-4:hover {
+      background-color: rgba(245, 158, 11, 0.22) !important;
+      box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.6) !important;
+    }
+    .math-tooltip[data-color-class="math-color-4"] {
+      --term-color: rgb(180, 83, 9);
+      --term-bg: rgba(245, 158, 11, 0.08);
+      --term-border: rgba(245, 158, 11, 0.15);
+    }
+    [data-theme="dark"] .math-tooltip[data-color-class="math-color-4"] {
+      --term-color: rgb(251, 146, 60);
+      --term-bg: rgba(251, 146, 60, 0.15);
+      --term-border: rgba(251, 146, 60, 0.3);
+    }
+
+    /* Color 5: Pink */
+    .katex .math-color-5 {
+      color: rgb(219, 39, 119) !important;
+      background-color: rgba(219, 39, 119, 0.08);
+      box-shadow: inset 0 0 0 1px rgba(219, 39, 119, 0.2);
+    }
+    [data-theme="dark"] .katex .math-color-5 {
+      color: rgb(244, 114, 182) !important;
+      background-color: rgba(244, 114, 182, 0.15);
+      box-shadow: inset 0 0 0 1px rgba(244, 114, 182, 0.3);
+    }
+    .katex .math-color-5:hover {
+      background-color: rgba(244, 63, 94, 0.22) !important;
+      box-shadow: inset 0 0 0 1px rgba(244, 63, 94, 0.6) !important;
+    }
+    .math-tooltip[data-color-class="math-color-5"] {
+      --term-color: rgb(219, 39, 119);
+      --term-bg: rgba(219, 39, 119, 0.08);
+      --term-border: rgba(219, 39, 119, 0.15);
+    }
+    [data-theme="dark"] .math-tooltip[data-color-class="math-color-5"] {
+      --term-color: rgb(244, 114, 182);
+      --term-bg: rgba(244, 114, 182, 0.15);
+      --term-border: rgba(244, 114, 182, 0.3);
+    }
+
+    /* Color 6: Indigo */
+    .katex .math-color-6 {
+      color: rgb(67, 56, 202) !important;
+      background-color: rgba(99, 102, 241, 0.08);
+      box-shadow: inset 0 0 0 1px rgba(99, 102, 241, 0.2);
+    }
+    [data-theme="dark"] .katex .math-color-6 {
+      color: rgb(165, 180, 252) !important;
+      background-color: rgba(129, 140, 248, 0.15);
+      box-shadow: inset 0 0 0 1px rgba(129, 140, 248, 0.3);
+    }
+    .katex .math-color-6:hover {
+      background-color: rgba(99, 102, 241, 0.22) !important;
+      box-shadow: inset 0 0 0 1px rgba(99, 102, 241, 0.6) !important;
+    }
+    .math-tooltip[data-color-class="math-color-6"] {
+      --term-color: rgb(67, 56, 202);
+      --term-bg: rgba(99, 102, 241, 0.08);
+      --term-border: rgba(99, 102, 241, 0.15);
+    }
+    [data-theme="dark"] .math-tooltip[data-color-class="math-color-6"] {
+      --term-color: rgb(165, 180, 252);
+      --term-bg: rgba(129, 140, 248, 0.15);
+      --term-border: rgba(129, 140, 248, 0.3);
+    }
+
+    /* Color 7: Teal */
+    .katex .math-color-7 {
+      color: rgb(13, 148, 136) !important;
+      background-color: rgba(13, 148, 136, 0.08);
+      box-shadow: inset 0 0 0 1px rgba(13, 148, 136, 0.2);
+    }
+    [data-theme="dark"] .katex .math-color-7 {
+      color: rgb(45, 212, 191) !important;
+      background-color: rgba(45, 212, 191, 0.15);
+      box-shadow: inset 0 0 0 1px rgba(45, 212, 191, 0.3);
+    }
+    .katex .math-color-7:hover {
+      background-color: rgba(13, 148, 136, 0.22) !important;
+      box-shadow: inset 0 0 0 1px rgba(13, 148, 136, 0.6) !important;
+    }
+    .math-tooltip[data-color-class="math-color-7"] {
+      --term-color: rgb(13, 148, 136);
+      --term-bg: rgba(13, 148, 136, 0.08);
+      --term-border: rgba(13, 148, 136, 0.15);
+    }
+    [data-theme="dark"] .math-tooltip[data-color-class="math-color-7"] {
+      --term-color: rgb(45, 212, 191);
+      --term-bg: rgba(45, 212, 191, 0.15);
+      --term-border: rgba(45, 212, 191, 0.3);
+    }
+
+    /* Color 8: Yellow */
+    .katex .math-color-8 {
+      color: rgb(202, 138, 4) !important;
+      background-color: rgba(202, 138, 4, 0.08);
+      box-shadow: inset 0 0 0 1px rgba(202, 138, 4, 0.2);
+    }
+    [data-theme="dark"] .katex .math-color-8 {
+      color: rgb(253, 224, 71) !important;
+      background-color: rgba(253, 224, 71, 0.15);
+      box-shadow: inset 0 0 0 1px rgba(253, 224, 71, 0.3);
+    }
+    .katex .math-color-8:hover {
+      background-color: rgba(202, 138, 4, 0.22) !important;
+      box-shadow: inset 0 0 0 1px rgba(202, 138, 4, 0.6) !important;
+    }
+    .math-tooltip[data-color-class="math-color-8"] {
+      --term-color: rgb(202, 138, 4);
+      --term-bg: rgba(202, 138, 4, 0.08);
+      --term-border: rgba(202, 138, 4, 0.15);
+    }
+    [data-theme="dark"] .math-tooltip[data-color-class="math-color-8"] {
+      --term-color: rgb(253, 224, 71);
+      --term-bg: rgba(253, 224, 71, 0.15);
+      --term-border: rgba(253, 224, 71, 0.3);
+    }
+
+    .math-tooltip-title {
+      font-weight: 700;
+      color: var(--term-color);
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .math-tooltip-term {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.78rem;
+      background-color: var(--term-bg);
+      padding: 0.1rem 0.3rem;
+      border-radius: 4px;
+      border: 1px solid var(--term-border);
+      color: var(--term-color);
+    }
+
+@media (max-width: 600px) { #canvas-profile { height: 110px; } }

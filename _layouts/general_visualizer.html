@@ -61,84 +61,66 @@
   <!-- Font Awesome 6 Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-  <link rel="stylesheet" href="{{ site.baseurl }}/media/visualizer.css">
+  <link rel="stylesheet" href="{{ '/projects/demo.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
   <style>
     {% include theme_tokens.html %}
-    [data-theme] { --primary-hover: #0056b3; }
-    [data-theme="dark"] { --primary-hover: #93c5fd; }
     {% include site_chrome_styles.html %}
-    /* Demos are full width: line the header up with their panels. */
-    .site-header-inner { width: calc(100% - 4rem); padding-block: 0.75rem 0.6rem; }
-    @media (max-width: 768px) { .site-header-inner { width: calc(100% - 1.5rem); } }
   </style>
+  <script src="{{ '/projects/demo.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
 </head>
-<body>
+<body class="demo-page">
 
   {% include site_header.html toggle_id="theme-toggle-btn" %}
-  <div class="demo-title">
-    <h1>{{ page.title }}</h1>
-  </div>
-
-  <!-- Layout Grid -->
-  <div class="main-layout">
-    
-    <!-- Workspace Content Area -->
-    <main class="workspace-content">
-      {{ content }}
-    </main>
-
-    <!-- Sidebar - Didactic Guide -->
-    <aside class="guide-panel">
-      <div class="guide-card">
-        <!-- Perspective Switcher -->
-        <div class="mode-switcher-container">
-          <div class="mode-switcher" role="tablist" aria-label="Reading Perspective">
-            <button type="button" class="mode-btn active" id="mode-btn-intuitive" onclick="setReadingMode('intuitive')" role="tab" aria-selected="true" title="Intuitive explanation with everyday analogies">
-              <i class="fa-solid fa-lightbulb"></i>
-              <span>Intuitive Story</span>
-            </button>
-            <button type="button" class="mode-btn" id="mode-btn-technical" onclick="setReadingMode('technical')" role="tab" aria-selected="false" title="In-depth mathematical equations & derivations">
-              <i class="fa-solid fa-square-root-variable"></i>
-              <span>Mathematical Formulation</span>
-            </button>
+  <main>
+    <div class="demo-head">
+      <h1>{{ page.title }}</h1>
+      <p>{{ page.lede }}</p>
+    </div>
+    <section class="demo-stage" data-theme="dark" aria-label="Interactive demo">
+      <div class="demo-stage-inner">
+        <ol class="step-tabs">
+          {% for step in page.steps %}<li><button type="button" onclick="setStep({{ forloop.index }})"><span>{{ forloop.index }}</span>{{ step.tab }}</button></li>{% endfor %}
+        </ol>
+        <div class="demo-grid">
+          <div class="viz-col">
+{{ content }}
+          </div>
+          <div class="step-panel">
+            <div id="step-container" aria-live="polite"></div>
+            <div class="step-nav">
+              <button type="button" class="btn" id="prev-btn" onclick="prevStep()">Back</button>
+              <button type="button" class="btn" id="next-btn" onclick="nextStep()">Next step</button>
+            </div>
           </div>
         </div>
-
-        <!-- Stepper header -->
-        <div class="stepper">
-          {% for step in page.steps %}
-          <div class="step-dot {% if forloop.first %}active{% endif %}" id="step-dot-{{ forloop.index }}" onclick="setStep({{ forloop.index }}, true)">{{ forloop.index }}</div>
-          {% endfor %}
-        </div>
-
-        <!-- Step content -->
-        <div class="step-content" id="step-container">
-          <!-- Populated by JS -->
-        </div>
-
-        <!-- Stepper Navigation buttons -->
-        <div class="stepper-nav">
-          <button class="btn" id="prev-btn" onclick="prevStep()">← Previous</button>
-          <button class="btn btn-primary" id="next-btn" onclick="nextStep()">Next Step →</button>
-        </div>
-
-        {% if page.real_world_context %}
-        <!-- Real-World Context Card -->
-        <div class="real-world-context-card" id="real-world-context-card">
-          <div class="context-header">
-            <span class="context-badge">
-              <i class="{{ page.real_world_context.icon | default: 'fa-solid fa-sparkles' }}"></i>
-              {{ page.real_world_context.badge }}
-            </span>
-          </div>
-          <h3 class="context-title">{{ page.real_world_context.title | default: 'Why It Matters' }}</h3>
-          <p class="context-summary">{{ page.real_world_context.summary }}</p>
-        </div>
-        {% endif %}
-        {% include demo_links.html %}
       </div>
-    </aside>
-  </div>
+    </section>
+    <section class="demo-end">
+      {% if page.real_world_context %}
+      <h2>{{ page.real_world_context.title }}</h2>
+      <p>{{ page.real_world_context.summary }}</p>
+      {% endif %}
+      {% if page.further %}<p>{{ page.further }}</p>{% endif %}
+      <div class="demo-next">
+        <a href="{{ page.next_demo.url | relative_url }}">
+          <img src="{{ page.next_demo.image | relative_url }}" alt="" loading="lazy" decoding="async">
+          <span class="kind">Next demo</span>
+          <strong>{{ page.next_demo.title }}</strong>
+          <span>{{ page.next_demo.text }}</span>
+        </a>
+        {% assign post = site.posts | where: "url", page.article | first %}
+        {% if post %}
+        <a class="article" href="{{ post.url | relative_url }}">
+          <span class="kind">From the articles</span>
+          <strong>{{ post.title }}</strong>
+          <span>{{ post.description }}</span>
+        </a>
+        {% endif %}
+      </div>
+      <p>Working on a vision or 3D problem? <a href="mailto:arnaud.bletterer@gmail.com">Write to me</a>.</p>
+    </section>
+  </main>
+  {% include footer.html %}
 
   <!-- Custom Scripts specified in frontmatter -->
   {% for script in page.custom_scripts %}
@@ -146,344 +128,21 @@
   {% endfor %}
 
   <script>
-    // Theme Management
-    const themeToggleBtn = document.getElementById('theme-toggle-btn');
-    if (themeToggleBtn) {
-      themeToggleBtn.addEventListener('click', () => {
-        const current = document.documentElement.getAttribute('data-theme');
-        const next = current === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem('theme', next);
-        
-        // Let workspace scripts react to theme change
-        if (typeof onThemeChange === 'function') {
-          onThemeChange(next);
-        }
-      });
-    }
-
-    // Reset body transition/opacity on page show (handles bfcache / browser Back and Forward navigation)
-    window.addEventListener('pageshow', () => {
-      document.body.style.opacity = '1';
-      document.body.style.transform = 'none';
-      document.body.style.transition = '';
-    });
-
-    // Markdown compiler with basic support for LaTeX math formulas ($...$ and $$...$$)
-    function parseMarkdownWithMath(mdString) {
-      if (!mdString) return '';
-      let text = mdString;
-      
-      // Temporary block math placeholders
-      const blockMath = [];
-      text = text.replace(/\$\$([\s\S]*?)\$\$/g, (match, math) => {
-        blockMath.push(math);
-        return `BLOCKMATHPLACEHOLDER${blockMath.length - 1}BLOCK`;
-      });
-      
-      // Temporary inline math placeholders
-      const inlineMath = [];
-      text = text.replace(/\$([\s\S]*?)\$/g, (match, math) => {
-        inlineMath.push(math);
-        return `INLINEMATHPLACEHOLDER${inlineMath.length - 1}INLINE`;
-      });
-      
-      // Compile Markdown using marked
-      let html = marked.parse ? marked.parse(text) : marked(text);
-      
-      // Restore block math
-      html = html.replace(/BLOCKMATHPLACEHOLDER(\d+)BLOCK/g, (match, idx) => {
-        return `$$${blockMath[parseInt(idx)]}$$`;
-      });
-      
-      // Restore inline math
-      html = html.replace(/INLINEMATHPLACEHOLDER(\d+)INLINE/g, (match, idx) => {
-        return `$${inlineMath[parseInt(idx)]}$`;
-      });
-      
-      return html;
-    }
-
-    // Load steps data
-    const stepsData = {
-      {% for step in page.steps %}
-      {{ forloop.index }}: {
-        title: {{ step.title | jsonify }},
-        description: {{ step.description | jsonify }},
-        instruction: {{ step.instruction | jsonify }},
-        takeaway: {{ step.takeaway | jsonify }},
-        caption: {{ step.caption | jsonify }},
-        intuitive_title: {{ step.intuitive_title | default: step.title | jsonify }},
-        intuitive_description: {{ step.intuitive_description | default: step.description | jsonify }},
-        intuitive_instruction: {{ step.intuitive_instruction | default: step.instruction | jsonify }},
-        intuitive_takeaway: {{ step.intuitive_takeaway | default: step.takeaway | jsonify }}
-      },
-      {% endfor %}
-    };
-
+    const stepsData = {{ page.steps | jsonify }};
     let currentStep = 1;
-    const totalSteps = {{ page.steps | size }};
-    let currentMode = localStorage.getItem('didactic_mode') || 'intuitive';
 
-    function updateModeButtons() {
-      const btnIntuitive = document.getElementById('mode-btn-intuitive');
-      const btnTechnical = document.getElementById('mode-btn-technical');
-      if (btnIntuitive && btnTechnical) {
-        if (currentMode === 'intuitive') {
-          btnIntuitive.classList.add('active');
-          btnIntuitive.setAttribute('aria-selected', 'true');
-          btnTechnical.classList.remove('active');
-          btnTechnical.setAttribute('aria-selected', 'false');
-        } else {
-          btnTechnical.classList.add('active');
-          btnTechnical.setAttribute('aria-selected', 'true');
-          btnIntuitive.classList.remove('active');
-          btnIntuitive.setAttribute('aria-selected', 'false');
-        }
-      }
+    function setStep(n) {
+      currentStep = n;
+      Demo.renderStep(stepsData[n - 1], n, stepsData.length);
+      if (typeof onStepChange === 'function') onStepChange(n);
     }
+    function nextStep() { setStep(currentStep === stepsData.length ? 1 : currentStep + 1); }
+    function prevStep() { setStep(Math.max(1, currentStep - 1)); }
 
-    function setReadingMode(mode) {
-      if (mode !== 'intuitive' && mode !== 'technical') return;
-      currentMode = mode;
-      localStorage.setItem('didactic_mode', mode);
-      updateModeButtons();
-      renderStep(false);
-    }
-
-    function renderStep(runHook = false) {
-      const step = stepsData[currentStep];
-      const container = document.getElementById('step-container');
-      document.getElementById('stage-caption').textContent = step.caption;
-      
-      const isIntuitive = (currentMode === 'intuitive');
-      const title = isIntuitive && step.intuitive_title ? step.intuitive_title : step.title;
-      const desc = isIntuitive && step.intuitive_description ? step.intuitive_description : step.description;
-      const inst = isIntuitive && step.intuitive_instruction ? step.intuitive_instruction : step.instruction;
-      const takeaway = isIntuitive && step.intuitive_takeaway ? step.intuitive_takeaway : step.takeaway;
-
-      const htmlDesc = parseMarkdownWithMath(desc);
-      const htmlInst = parseMarkdownWithMath(inst);
-      const htmlTakeaway = parseMarkdownWithMath(takeaway);
-      
-      // Update Stepper Dots
-      for (let i = 1; i <= totalSteps; i++) {
-        const dot = document.getElementById(`step-dot-${i}`);
-        if (dot) {
-          dot.classList.remove('active', 'completed');
-          if (i === currentStep) {
-            dot.classList.add('active');
-          } else if (i < currentStep) {
-            dot.classList.add('completed');
-          }
-        }
-      }
-      
-      container.innerHTML = `
-        <h2>${title}</h2>
-        <div class="step-description">${htmlDesc}</div>
-        <div class="callout-box callout-action">
-          ${htmlInst}
-        </div>
-        <div class="callout-box callout-takeaway">
-          ${htmlTakeaway}
-        </div>
-      `;
-
-      // KaTeX rendering
-      if (typeof renderMathInElement !== 'undefined') {
-        renderMathInElement(container, {
-          delimiters: [
-            {left: "$$", right: "$$", display: true},
-            {left: "$", right: "$", display: false}
-          ],
-          trust: true,
-          strict: false
-        });
-      }
-
-      // Update Nav Buttons
-      const prevBtn = document.getElementById('prev-btn');
-      const nextBtn = document.getElementById('next-btn');
-      if (prevBtn) {
-        prevBtn.disabled = (currentStep === 1);
-        prevBtn.style.visibility = (currentStep === 1) ? 'hidden' : 'visible';
-      }
-      if (nextBtn) {
-        nextBtn.disabled = (currentStep === totalSteps);
-        nextBtn.style.visibility = (currentStep === totalSteps) ? 'hidden' : 'visible';
-      }
-
-      // Fire hook for canvas script only when explicitly requested
-      if (runHook && typeof onStepChange === 'function') {
-        onStepChange(currentStep);
-      }
-    }
-
-    function setStep(step, fromUserNav = false) {
-      if (step < 1 || step > totalSteps) return;
-      currentStep = step;
-      renderStep(true);
-    }
-
-    function prevStep() {
-      setStep(currentStep - 1, true);
-    }
-
-    function nextStep() {
-      setStep(currentStep + 1, true);
-    }
-
-    const mathTermsDb = {{ page.math_terms | jsonify }};
-
-    let currentHoveredTerm = null;
-    const tooltipEl = document.createElement("div");
-    tooltipEl.id = "math-tooltip";
-    tooltipEl.className = "math-tooltip";
-    document.body.appendChild(tooltipEl);
-
-    const stepContainer = document.getElementById("step-container");
-
-    function handleTooltipTrigger(clientX, clientY) {
-      const mathTermEls = stepContainer.querySelectorAll('[class*="math-term-"]');
-      let found = null;
-
-      for (const el of mathTermEls) {
-        const rect = el.getBoundingClientRect();
-        if (
-          clientX >= rect.left - 4 &&
-          clientX <= rect.right + 4 &&
-          clientY >= rect.top - 4 &&
-          clientY <= rect.bottom + 4
-        ) {
-          found = el;
-          break;
-        }
-      }
-
-      if (found === currentHoveredTerm) return;
-      currentHoveredTerm = found;
-
-      if (!found) {
-        tooltipEl.classList.remove("visible");
-        tooltipEl.removeAttribute("data-color-class");
-        return;
-      }
-
-      let termClass = null;
-      let colorClass = null;
-      for (const cls of found.classList) {
-        if (cls.startsWith("math-term-")) {
-          termClass = cls;
-        } else if (cls.startsWith("math-color-")) {
-          colorClass = cls;
-        }
-      }
-      if (!termClass || !mathTermsDb || !mathTermsDb[termClass]) {
-        tooltipEl.classList.remove("visible");
-        tooltipEl.removeAttribute("data-color-class");
-        return;
-      }
-
-      const termData = mathTermsDb[termClass];
-
-      tooltipEl.innerHTML = `
-        <div class="math-tooltip-title">
-          <span>${termData.title}</span>
-          <span class="math-tooltip-term" id="tooltip-term-render"></span>
-        </div>
-        <div class="math-tooltip-desc" id="tooltip-desc-render">${termData.desc}</div>
-      `;
-
-      if (typeof katex !== 'undefined') {
-        katex.render(termData.term, tooltipEl.querySelector('#tooltip-term-render'), {
-          throwOnError: false, trust: true, strict: false
-        });
-        if (typeof renderMathInElement !== 'undefined') {
-          renderMathInElement(tooltipEl.querySelector('#tooltip-desc-render'), {
-            delimiters: [{left: "$", right: "$", display: false}],
-            trust: true, strict: false
-          });
-        }
-      }
-
-      const rect = found.getBoundingClientRect();
-      const scrollX = window.pageXOffset || document.documentElement.scrollLeft;
-      const scrollY = window.pageYOffset || document.documentElement.scrollTop;
-      const margin = 10;
-
-      tooltipEl.style.transform = "none";
-      tooltipEl.style.left = "0px";
-      tooltipEl.style.top  = "0px";
-      const tipW = tooltipEl.offsetWidth;
-      const tipH = tooltipEl.offsetHeight;
-
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-
-      let centerX = rect.left + rect.width / 2 + scrollX;
-      const minCX = scrollX + margin + tipW / 2;
-      const maxCX = scrollX + vw - margin - tipW / 2;
-      centerX = Math.max(minCX, Math.min(maxCX, centerX));
-
-      let finalTop, transformStr;
-      if (rect.top - tipH - 12 < margin) {
-        finalTop = rect.bottom + 8 + scrollY;
-        transformStr = "translate(-50%, 0)";
-      } else {
-        finalTop = rect.top - 12 + scrollY;
-        transformStr = "translate(-50%, -100%)";
-      }
-
-      const screenBottom = scrollY + vh - margin;
-      if (finalTop + tipH > screenBottom) {
-        finalTop = screenBottom - tipH;
-      }
-
-      tooltipEl.style.left      = centerX + "px";
-      tooltipEl.style.top       = finalTop + "px";
-      tooltipEl.style.transform = transformStr;
-      tooltipEl.dataset.termClass = termClass;
-      if (colorClass) {
-        tooltipEl.setAttribute("data-color-class", colorClass);
-      } else {
-        tooltipEl.removeAttribute("data-color-class");
-      }
-      tooltipEl.classList.add("visible");
-    }
-
-    document.addEventListener("mousemove", (e) => {
-      handleTooltipTrigger(e.clientX, e.clientY);
-    });
-
-    document.addEventListener("touchstart", (e) => {
-      if (e.touches.length > 0) {
-        const touch = e.touches[0];
-        handleTooltipTrigger(touch.clientX, touch.clientY);
-      }
-    }, { passive: true });
-
-    stepContainer.addEventListener("mouseleave", () => {
-      currentHoveredTerm = null;
-      tooltipEl.classList.remove("visible");
-      tooltipEl.removeAttribute("data-color-class");
-    });
-
-
-    // Initialize
     window.addEventListener('DOMContentLoaded', () => {
-      updateModeButtons();
-      renderStep(true);
-      if (typeof renderMathInElement !== 'undefined') {
-        renderMathInElement(document.body, {
-          delimiters: [
-            {left: "$$", right: "$$", display: true},
-            {left: "$", right: "$", display: false}
-          ],
-          trust: true,
-          strict: false
-        });
-      }
+      Demo.init({{ page.math_terms | jsonify }});
+  if (window.renderMathInElement) renderMathInElement(document.querySelector('.control-bar'), { delimiters: [{left: '$', right: '$', display: false}] });
+      setStep(1);
     });
   </script>
 </body>

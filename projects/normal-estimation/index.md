@@ -10,6 +10,13 @@ real_world_context:
 custom_scripts:
   - "https://d3js.org/d3.v4.min.js"
   - "main.js"
+lede: "A scan is only dots. Find the surface they came from, and which side of it is out."
+next_demo:
+  url: "/projects/bilateral-filter/"
+  title: "The Bilateral Filter"
+  text: "Remove noise from an image without blurring its edges."
+  image: "/media/bilateral_teaser.jpg"
+article: "/2026/08/03/leading-rd-teams-without-losing-technical-edge.html"
 math_terms:
   math-term-ni:
     title: 'Neighborhood'
@@ -53,6 +60,7 @@ math_terms:
     desc: 'Eigenvalue representing variance in the normal direction. Near 0 for thin clean surfaces, increases with noise.'
 steps:
   - title: "1. Local Neighborhoods"
+    tab: "Neighbours"
     caption: "A scan is only dots: the circle shows which neighbours a dot uses to work out the surface around it."
     intuitive_title: "1. Gathering Your Neighbors"
     description: >
@@ -63,12 +71,13 @@ steps:
       A single dot floating in empty space tells you nothing about the surface it belongs to. Is it a flat road? A curved car fender? A steep wall?
 
       To figure out the slope of the ground beneath your feet, you look at the handful of pebbles immediately touching your shoe. By grouping each point with its closest neighbors, we create a local community of points that reveals the underlying surface.
-    instruction: "🎮 **Play:** Move over the canvas, or drag a finger, to see the local neighborhood connection graph (colored lines) update in real-time around your cursor."
-    intuitive_instruction: "🎮 **What to try:** Move your pointer or finger across the canvas. Notice the colored lines connecting neighboring dots within the circle. Adjust the **Search Radius** slider to grow or shrink this neighborhood."
-    takeaway: '💡 **Key Insight:** Choosing the neighborhood size ($\htmlClass{math-term-epsilon math-color-4}{\epsilon}$) is a fundamental scale problem: if too small, noise dominates; if too large, fine geometric details and sharp corners are smoothed out.'
-    intuitive_takeaway: "💡 **The Big Idea:** Scale matters. If your search circle is too small, sensor noise creates confusion. If it is too big, sharp corners and subtle curves get blurred away."
+    instruction: "Move over the canvas, or drag a finger, to see the local neighborhood connection graph (colored lines) update in real-time around your cursor."
+    intuitive_instruction: "Move your pointer or finger across the canvas. Notice the colored lines connecting neighboring dots within the circle. Adjust the **Search Radius** slider to grow or shrink this neighborhood."
+    takeaway: 'Choosing the neighborhood size ($\htmlClass{math-term-epsilon math-color-4}{\epsilon}$) is a fundamental scale problem: if too small, noise dominates; if too large, fine geometric details and sharp corners are smoothed out.'
+    intuitive_takeaway: "Scale matters. If your search circle is too small, sensor noise creates confusion. If it is too big, sharp corners and subtle curves get blurred away."
 
   - title: "2. Principal Component Analysis (PCA)"
+    tab: "Direction"
     caption: "Each dot can find the surface direction, but not which side is out, so the arrows disagree."
     intuitive_title: "2. Balancing a Flat Coin"
     description: >
@@ -83,12 +92,13 @@ steps:
       Imagine resting a flat coin on those pebbles. The coin naturally balances along the surface. An arrow pointing straight out of the coin (called the 'normal') tells us which way is perpendicular to the ground!
 
       However, mathematics has a blind spot: the math only knows the coin's orientation, not which side is up or down. Half of your arrows might point out into the sky, while the other half mistakenly point down into the ground!
-    instruction: '🎮 **Play:** Move over points. The colored ellipse shows the local covariance PCA distribution, and the line shows the estimated normal. Notice that the normal direction ($\pm\mathbf{n}$) is mathematically ambiguous.'
-    intuitive_instruction: "🎮 **What to try:** Move your pointer or finger over points along the wave. The colored oval shows how the neighbor cluster spreads, and the line shows the estimated tilt. Notice how arrows on adjacent points often point in opposite directions!"
-    takeaway: "💡 **Key Insight:** Standard PCA only gives a normal *line*, not a *vector*. Normals estimated independently at each point are randomly oriented inward or outward."
-    intuitive_takeaway: "💡 **The Big Idea:** Independent estimates only give you a tilt line, not a definitive outward arrow. Raw 3D scans start with a chaotic mix of inward and outward pointing vectors."
+    instruction: 'Move over points. The colored ellipse shows the local covariance PCA distribution, and the line shows the estimated normal. Notice that the normal direction ($\pm\mathbf{n}$) is mathematically ambiguous.'
+    intuitive_instruction: "Move your pointer or finger over points along the wave. The colored oval shows how the neighbor cluster spreads, and the line shows the estimated tilt. Notice how arrows on adjacent points often point in opposite directions!"
+    takeaway: "Standard PCA only gives a normal *line*, not a *vector*. Normals estimated independently at each point are randomly oriented inward or outward."
+    intuitive_takeaway: "Independent estimates only give you a tilt line, not a definitive outward arrow. Raw 3D scans start with a chaotic mix of inward and outward pointing vectors."
 
   - title: "3. Minimum Spanning Tree (MST) Orientation Propagation"
+    tab: "Agree"
     caption: "Press Make the arrows agree: each dot copies its neighbour until all arrows point the same way."
     intuitive_title: "3. The Stadium Wave"
     description: >
@@ -101,16 +111,15 @@ steps:
       If a 3D model has arrows pointing randomly inward and outward, lighting looks corrupt and self-driving cars cannot tell where obstacles begin. We need all arrows to agree.
 
       Think of a stadium wave: you look at the person next to you and match their movement. We connect all points into a smooth tree and propagate outward. Starting from one known point, each point tells its neighbor: *'Match my direction!'* If the neighbor points the opposite way, it flips over.
-    instruction: "🎮 **Play:** Click **Make the arrows agree** to watch orientation propagate along the tree edges, flipping all unaligned normals into a consistent, unified outward direction."
-    intuitive_instruction: "🎮 **What to try:** Click **Make the arrows agree**. Watch the wave spread smoothly along the connected path, flipping every upside-down arrow until the entire shape points outward consistently."
-    takeaway: '💡 **Key Insight:** Minimizing $1 - |\htmlClass{math-term-dot math-color-2}{\mathbf{n}_i \cdot \mathbf{n}_j}|$ ensures we propagate orientations along flat regions first, avoiding propagation across sharp folds or noisy seams where orientations can break.'
-    intuitive_takeaway: "💡 **The Big Idea:** By spreading alignment across smooth regions first, the algorithm ensures that complex 3D meshes (for video games, medical scans, or autonomous cars) are rendered seamlessly without being inside-out."
+    instruction: "Click **Make the arrows agree** to watch orientation propagate along the tree edges, flipping all unaligned normals into a consistent, unified outward direction."
+    intuitive_instruction: "Click **Make the arrows agree**. Watch the wave spread smoothly along the connected path, flipping every upside-down arrow until the entire shape points outward consistently."
+    takeaway: 'Minimizing $1 - |\htmlClass{math-term-dot math-color-2}{\mathbf{n}_i \cdot \mathbf{n}_j}|$ ensures we propagate orientations along flat regions first, avoiding propagation across sharp folds or noisy seams where orientations can break.'
+    intuitive_takeaway: "By spreading alignment across smooth regions first, the algorithm ensures that complex 3D meshes (for video games, medical scans, or autonomous cars) are rendered seamlessly without being inside-out."
 ---
 
-<div class="stage">
-  <p class="stage-caption" id="stage-caption" aria-live="polite"></p>
-  <div class="svg-container">
-      <svg width="600" height="350" viewBox="0 75 600 350" id="normal_svg">
+<p id="stage-caption" aria-live="polite"></p>
+<div class="canvas-wrap">
+      <svg width="600" height="400" viewBox="0 50 600 400" id="normal_svg" tabindex="0" role="application" aria-label="Point cloud. Arrow keys move from point to point.">
         <!-- SVG content groups -->
         <g id="edges-group"></g>
         <g id="mst-group"></g>
@@ -119,30 +128,20 @@ steps:
         <g id="normals-group"></g>
         <g id="overlay-group"></g>
       </svg>
-  </div>
+<div class="stage-actions">
+  <button type="button" class="btn btn-primary" id="btn-mst-run">Make the arrows agree</button>
+  <button type="button" class="btn btn-secondary" onclick="randomizeNormals()" id="btn-scramble">Scramble</button>
 </div>
-
-<div class="stage-controls">
-  <div class="action-row">
-    <button type="button" class="btn btn-primary" id="btn-mst-run">Make the arrows agree</button>
-    <button type="button" class="btn btn-secondary" onclick="randomizeNormals()" id="btn-scramble">Scramble</button>
-    <button type="button" class="btn btn-secondary" onclick="resetDemo()">Reset</button>
-  </div>
-  <div class="control-grid">
-    <div id="group-slider-epsilon">
-      <div class="control-label"><label for="slider-epsilon">Search radius ($\epsilon$)</label><span id="val-epsilon">45px</span></div>
-      <input type="range" id="slider-epsilon" min="20" max="90" value="45">
-    </div>
-    <div id="group-slider-noise">
-      <div class="control-label"><label for="slider-noise">Point noise</label><span id="val-noise">Medium</span></div>
-      <input type="range" id="slider-noise" min="0" max="20" value="8">
-    </div>
-  </div>
-  <div class="action-row action-row-quiet">
-    <select id="shape-select" class="btn" aria-label="Shape">
+</div>
+<div class="control-bar">
+  <div class="field" id="group-slider-epsilon"><label for="slider-epsilon">Search radius ($\epsilon$)</label><input type="range" id="slider-epsilon" min="20" max="90" value="45"><span class="val" id="val-epsilon">45px</span></div>
+  <div class="field" id="group-slider-noise"><label for="slider-noise">Point noise</label><input type="range" id="slider-noise" min="0" max="20" value="8"><span class="val" id="val-noise">Medium</span></div>
+  <div class="field">
+    <select id="shape-select" aria-label="Shape">
       <option value="sinusoid">Wavy Sine Surface</option>
       <option value="circle">Closed Circle (Loop)</option>
       <option value="corner">Sharp 90° Corner</option>
     </select>
   </div>
+  <button type="button" class="btn" onclick="resetDemo()">Reset</button>
 </div>
