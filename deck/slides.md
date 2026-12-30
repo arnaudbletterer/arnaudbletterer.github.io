@@ -177,7 +177,7 @@ class: ab-stage
 
 <div class="opening end">
 <Avatar :size="130" />
-<div class="name">Compare notes.</div>
+<div class="name">Thank you.</div>
 <Contact />
 <p class="made">Slides made with <a href="https://arnaudbletterer.github.io/nimbledeck/" target="_blank">Nimbledeck</a></p>
 </div>
