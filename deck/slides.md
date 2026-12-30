@@ -43,11 +43,9 @@ class: ab-stage
 ---
 
 <div class="quote">
-<div>
-<blockquote>Bernard of Chartres used to compare us to dwarfs perched on the shoulders of giants. He pointed out that we see more and farther than our predecessors, not because we have keener vision or greater height, but because we are <em>lifted up and borne aloft</em> on their gigantic stature.</blockquote>
+<p class="quote-head">On the shoulders<br>of <em>giants</em>.</p>
+<blockquote>Bernard of Chartres used to compare us to dwarfs perched on the shoulders of giants. He pointed out that we see more and farther than our predecessors, not because we have keener vision or greater height, but because we are lifted up and borne aloft on their gigantic stature.</blockquote>
 <div class="by">Bernard of Chartres, recorded by John of Salisbury in <i>Metalogicon</i>, 1159</div>
-</div>
-<img src="./assets/giants.svg" alt="A small figure on a giant's shoulder sees over a wall that blocks the giant's view">
 </div>
 
 ---
