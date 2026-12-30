@@ -10,22 +10,19 @@
 @font-face { font-family: "Fira Code"; font-weight: 400; font-display: swap; src: url("/fonts/fira-code-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Fira Code"; font-weight: 600; font-display: swap; src: url("/fonts/fira-code-latin-600-normal.woff2") format("woff2"); }
 
-/* Same colours and layout as the resume page (_includes/resume_screen.html): dark navy only for the opening, the
-   quote and the closing slide, light pages elsewhere, blue only, headings in a left rail, hairlines instead of boxes. */
-:root[data-nd-variant="plain"] {
-  --nd-scheme: light;
-  --nd-bg: #f8f9fc; --nd-ink: #1a1d2e; --nd-muted: #64748b; --nd-accent: #0041aa; --nd-accent-2: #2a7fd8;
-  --nd-surface: #ffffff; --nd-line: #d9e3f3; --nd-node-border: #0041aa;
+/* Same colours and layout as the resume page (_includes/poster_styles.html): one dark navy stage throughout,
+   blue only, headings in a left rail, hairlines instead of boxes. */
+:root[data-nd-variant="plain"],
+:root.dark[data-nd-variant="plain"] {
+  --nd-scheme: dark;
+  --nd-bg: #0a1020; --nd-ink: #eef3ff; --nd-muted: #a7b4cc; --nd-accent: #7db8ff; --nd-accent-2: #2a7fd8;
+  --nd-surface: #111a30; --nd-line: #2b4a75; --nd-node-border: #7db8ff;
   --nd-cover-bg: #0a1020; --nd-cover-fg: #e2e8f0;
   --nd-font-body: "Inter", system-ui, sans-serif;
   --nd-font-display: "Montserrat", "Inter", system-ui, sans-serif;
   --nd-font-mono: "Fira Code", ui-monospace, monospace;
   --nd-gradient: linear-gradient(90deg, #2a7fd8, #2a7fd8);
   --ramp-1: #2b4a75; --ramp-2: #2f66a8; --ramp-3: #2a7fd8; --ramp-4: #5cb0ff;
-}
-:root.dark[data-nd-variant="plain"] {
-  --nd-scheme: dark;
-  --nd-bg: #0f1117; --nd-ink: #e2e8f0; --nd-muted: #94a3b8; --nd-accent: #60a5fa; --nd-surface: #181c2a; --nd-line: #232b44; --nd-node-border: #60a5fa;
 }
 :root[data-nd-variant="plain"] .ab-stage {
   --nd-ink: #e2e8f0; --nd-muted: #94a3b8; --nd-accent: #60a5fa; --nd-surface: #181c2a; --nd-line: #232b44; --nd-bg: #0a1020;
@@ -42,7 +39,7 @@
 .page { display: grid; grid-template-columns: 300px minmax(0, 1fr); column-gap: 56px; height: 100%; padding: 80px 72px 72px; box-sizing: border-box; }
 .page header { border-top: 3px solid var(--ramp-2); padding-top: 18px; align-self: start; }
 .page main { border-top: 1px solid var(--nd-line); padding-top: 22px; min-height: 0; height: 100%; box-sizing: border-box; }
-.title { font: 700 38px/1.2 var(--nd-font-display); letter-spacing: -0.02em; }
+.title { font: 700 46px/1.08 var(--nd-font-display); letter-spacing: -0.035em; }
 .page .note { margin-top: 16px; font-size: 18px; color: var(--nd-muted); }
 .lead { font-size: 30px; font-weight: 600; }
 .when { color: var(--nd-muted); font-family: var(--nd-font-mono); font-size: 17px; white-space: nowrap; }
@@ -86,7 +83,7 @@
 .opening { height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 36px; padding: 0 96px; }
 .who { display: flex; align-items: center; gap: 44px; }
 .ab-avatar, .ab-avatar img { width: var(--ab-size); height: var(--ab-size); border-radius: 50%; object-fit: cover; flex: none; }
-.name { font: 700 68px/1.15 var(--nd-font-display); letter-spacing: -0.02em; }
+.name { font: 700 92px/1.04 var(--nd-font-display); letter-spacing: -0.035em; }
 .role-line { font-size: 28px; font-weight: 600; margin-top: 8px; } .fields { color: var(--nd-muted); font-size: 21px; }
 .ab-links { display: flex; flex-wrap: wrap; gap: 10px; }
 .ab-link { display: inline-flex; align-items: center; gap: 8px; padding: 6px 18px; border: 1px solid var(--nd-line); border-radius: 999px; font-size: 17px; color: var(--nd-ink) !important; }
