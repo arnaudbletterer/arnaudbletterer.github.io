@@ -59,7 +59,7 @@
   <meta name="twitter:image" content="{{ site.url }}/media/og/home.png?v=2" />
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="{{ site.url }}/profile.jpg" />
+  <link rel="icon" type="image/jpeg" href="{{ '/profile.jpg' | relative_url }}" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -85,6 +85,17 @@
 
   <style>
     {% include theme_tokens.html %}
+    {% include site_chrome_styles.html %}
+    {% include stage_styles.html %}
+    .play { margin-top: 4rem; }
+    .play h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 0.5rem; }
+    .play .stage-inner > p { color: var(--text-muted); margin: 0 0 2rem; }
+    .play ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem; }
+    .play a { display: block; color: var(--text); text-decoration: none; font: 600 1.15rem/1.35 var(--font-title); }
+    .play img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--border); background: #fff; margin-bottom: 0.75rem; transition: transform 0.2s ease; }
+    .play a:hover img { transform: translateY(-4px); }
+    .play a:hover span { text-decoration: underline; text-underline-offset: 0.2em; }
+    @media (prefers-reduced-motion: reduce) { .play img { transition: none; } .play a:hover img { transform: none; } }
 
     :root {
     }
@@ -99,15 +110,6 @@
     a { color: var(--primary); text-underline-offset: 0.2em; }
     h1, h2, h3 { font-family: var(--font-title); letter-spacing: -0.02em; line-height: 1.2; text-wrap: balance; }
 
-    #theme-toggle {
-      position: absolute; top: 1.25rem; right: 1.25rem; z-index: 10;
-      width: 2.5rem; height: 2.5rem; border-radius: 50%;
-      border: 1px solid var(--border); background: var(--bg-card); color: var(--primary);
-      cursor: pointer; box-shadow: var(--shadow); font-size: 1.1rem;
-    }
-    .sun-icon { display: none; }
-    [data-theme="dark"] .sun-icon { display: inline-block; }
-    [data-theme="dark"] .moon-icon { display: none; }
 
     .wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
 
@@ -191,10 +193,7 @@
 </head>
 <body>
 
-  <button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
-    <i class="fa-solid fa-sun sun-icon"></i>
-    <i class="fa-solid fa-moon moon-icon"></i>
-  </button>
+  {% include site_header.html %}
 
   <main>
     <section class="hero wrap" aria-label="Introduction">
@@ -283,6 +282,18 @@
       </article>
 
       <p class="also">Also on this site: an interactive guide to <a href="{{ '/projects/bilateral-filter/' | relative_url }}">the bilateral filter</a>, or how to remove noise without blurring edges.</p>
+    </section>
+
+    <section class="stage play" aria-labelledby="play-title">
+      <div class="stage-inner">
+        <h2 id="play-title">Play with the demos</h2>
+        <p>Three interactive demos, running in your browser.</p>
+        <ul>
+          <li><a href="{{ '/projects/partial-voronoi/' | relative_url }}"><img src="{{ '/media/voronoi_teaser.png' | relative_url }}" alt="" loading="lazy"><span>Partial Voronoi Diagrams</span></a></li>
+          <li><a href="{{ '/projects/bilateral-filter/' | relative_url }}"><img src="{{ '/media/bilateral_teaser.jpg' | relative_url }}" alt="" loading="lazy"><span>The Bilateral Filter</span></a></li>
+          <li><a href="{{ '/projects/normal-estimation/' | relative_url }}"><img src="{{ '/media/normals_teaser.jpg' | relative_url }}" alt="" loading="lazy"><span>Point Cloud Normal Estimation</span></a></li>
+        </ul>
+      </div>
     </section>
 
     <section class="block wrap" aria-labelledby="about-title">
