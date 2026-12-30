@@ -1,0 +1,14 @@
+<nav class="demo-links" aria-label="More from this site">
+  <p class="demo-links-title">Keep exploring</p>
+  {% unless page.url contains 'partial-voronoi' %}<a href="/projects/partial-voronoi/">Demo: Partial Voronoi Diagrams</a>{% endunless %}
+  {% unless page.url contains 'bilateral-filter' %}<a href="/projects/bilateral-filter/">Demo: The Bilateral Filter</a>{% endunless %}
+  {% unless page.url contains 'normal-estimation' %}<a href="/projects/normal-estimation/">Demo: Point Cloud Normal Estimation</a>{% endunless %}
+  <a href="/articles.html">All articles</a>
+  <a href="mailto:arnaud.bletterer@gmail.com">Working on a vision or 3D problem? Get in touch</a>
+</nav>
+<style>
+  .demo-links { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.85rem; }
+  .demo-links-title { font-weight: 600; color: var(--text-muted); text-transform: uppercase; font-size: 0.72rem; margin: 0; }
+  .demo-links a { color: var(--primary); text-decoration: none; }
+  .demo-links a:hover { text-decoration: underline; }
+</style>
