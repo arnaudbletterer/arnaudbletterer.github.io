@@ -87,12 +87,12 @@
     {% include theme_tokens.html %}
 
     :root {
-      --cell-1: #0041aa; --cell-2: #d9480f; --cell-3: #0b8a6a;
-      --cell-4: #8b3fc4; --cell-5: #a66a00; --cell-6: #c2255c;
+      --cell-1: #1e90ff; --cell-2: #ff6a00; --cell-3: #00d68f;
+      --cell-4: #b14dff; --cell-5: #ffd000; --cell-6: #ff2d75;
+      --stage: #0a1020; --cell-idle: #56678a;
     }
     [data-theme="dark"] {
-      --cell-1: #60a5fa; --cell-2: #fb923c; --cell-3: #34d399;
-      --cell-4: #c084fc; --cell-5: #fbbf24; --cell-6: #f472b6;
+
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -124,7 +124,8 @@
     .hero-actions .primary:hover { box-shadow: var(--shadow-hover-btn); }
     .hero-actions a:not(.primary) { font-weight: 500; }
     .cloud { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
-    #hero-cloud { width: 100%; height: min(66vh, 600px); touch-action: pan-y; cursor: crosshair; }
+    #hero-cloud { width: 100%; height: min(66vh, 600px); touch-action: pan-y; cursor: crosshair;
+      border-radius: 18px; background: radial-gradient(ellipse at 50% 40%, #1b2a4d, var(--stage) 75%); }
     .cloud-note { font-size: 0.82rem; color: var(--text-muted); text-align: center; }
     .cloud-controls { display: flex; justify-content: center; gap: 0.5rem; }
     .cloud-controls button {

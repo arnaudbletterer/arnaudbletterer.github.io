@@ -19,8 +19,12 @@
 
   function sampleArch(count) {
     const points = [];
+    const normals = [];
     const jitter = () => (random() - 0.5) * 0.025;
-    const add = (x, y, z) => points.push([x + jitter(), y + jitter(), z + jitter()]);
+    const add = (x, y, z, ...normal) => {
+      points.push([x + jitter(), y + jitter(), z + jitter()]);
+      normals.push(normal);
+    };
     const TAU = Math.PI * 2;
     // Share of the points per part: columns, arch, capitals, ground.
     const columns = Math.round(count * 0.34);
@@ -32,28 +36,30 @@
       const angle = random() * TAU;
       const height = random();
       const radius = 0.2 - 0.04 * height + 0.012 * Math.cos(angle * 12); // fluting
-      add(side * 0.8 + radius * Math.cos(angle), -0.9 + height * 1.15, radius * Math.sin(angle));
+      add(side * 0.8 + radius * Math.cos(angle), -0.9 + height * 1.15, radius * Math.sin(angle), Math.cos(angle), 0, Math.sin(angle));
     }
     for (let i = 0; i < arch; i++) {
       const angle = random() * Math.PI;
       const face = i % 4;
       const radius = face === 0 ? 0.62 : face === 1 ? 0.98 : 0.62 + random() * 0.36;
       const depth = face === 2 ? -0.18 : face === 3 ? 0.18 : (random() - 0.5) * 0.36;
-      add(radius * Math.cos(angle), 0.36 + radius * Math.sin(angle), depth);
+      const out = face === 0 ? -1 : 1;
+      const normal = face < 2 ? [out * Math.cos(angle), out * Math.sin(angle), 0] : [0, 0, 1];
+      add(radius * Math.cos(angle), 0.36 + radius * Math.sin(angle), depth, ...normal);
     }
     for (let i = 0; i < capitals; i++) {
       const side = i % 2 ? 1 : -1;
       const along = (random() - 0.5) * 0.46;
       const up = 0.25 + random() * 0.11;
-      if (i % 4 < 2) add(side * 0.8 + along, up, (i % 8 < 4 ? 1 : -1) * 0.23);
-      else add(side * 0.8 + along, 0.36, (random() - 0.5) * 0.46);
+      if (i % 4 < 2) add(side * 0.8 + along, up, (i % 8 < 4 ? 1 : -1) * 0.23, 0, 0, 1);
+      else add(side * 0.8 + along, 0.36, (random() - 0.5) * 0.46, 0, 1, 0);
     }
     while (points.length < count) {
       const radius = Math.sqrt(random()) * 1.45;
       const angle = random() * TAU;
-      add(radius * Math.cos(angle), -0.9, radius * Math.sin(angle) * 0.62);
+      add(radius * Math.cos(angle), -0.9, radius * Math.sin(angle) * 0.62, 0, 1, 0);
     }
-    return points;
+    return { points, normals };
   }
 
   // Brute force: a few thousand points take a few milliseconds.
@@ -142,7 +148,7 @@
     return seeds;
   }
 
-  const points = sampleArch(window.innerWidth < 700 ? 2000 : 3200);
+  const { points, normals } = sampleArch(window.innerWidth < 700 ? 3200 : 6000);
   const graph = neighbourGraph(points);
   const projected = points.map(() => [0, 0, 0]);
   const order = points.map((_, i) => i);
@@ -173,15 +179,37 @@
     setSeeds(seeds.concat(point), true);
   }
 
+  const SHADES = 8;
+  const SPRITE = 24;
+
+  // Far or unlit points fade towards the stage colour but stay opaque.
+  function sprite(color, light) {
+    const tile = document.createElement('canvas');
+    tile.width = tile.height = SPRITE;
+    const pen = tile.getContext('2d');
+    pen.beginPath();
+    pen.arc(SPRITE / 2, SPRITE / 2, SPRITE / 2 - 1, 0, Math.PI * 2);
+    pen.fillStyle = color;
+    pen.fill();
+    pen.globalAlpha = Math.abs(light);
+    pen.fillStyle = light < 0 ? colors.stage : '#ffffff';
+    pen.fill();
+    return tile;
+  }
+
+  const shades = color => Array.from({ length: SHADES }, (_, level) => {
+    const t = level / (SHADES - 1);
+    return sprite(color, t < 0.75 ? -(0.75 - t) * 0.85 : (t - 0.75) * 1.3);
+  });
+
   function readColors() {
     const style = getComputedStyle(canvas);
     const read = name => style.getPropertyValue(name).trim();
-    colors = {
-      cells: [1, 2, 3, 4, 5, 6].map(n => read(`--cell-${n}`)),
-      idle: read('--text-muted'),
-      edge: read('--text'),
-      ring: read('--bg'),
-    };
+    colors = { stage: read('--stage') };
+    colors.cells = [1, 2, 3, 4, 5, 6].map(n => read(`--cell-${n}`));
+    colors.sprites = colors.cells.map(shades);
+    colors.idle = shades(read('--cell-idle'));
+    colors.wave = shades('#ffffff');
   }
 
   function resize() {
@@ -193,6 +221,8 @@
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     requestDraw();
   }
+
+  const facing = new Float32Array(points.length);
 
   function project(time) {
     const angle = yaw + Math.sin(drift * 0.25) * 0.35;
@@ -220,6 +250,11 @@
       projected[i][0] = sx;
       projected[i][1] = sy;
       projected[i][2] = rz;
+      // Lambert light from the upper left, following the surface as it turns.
+      const [nx, ny, nz] = normals[i];
+      const lx = nx * cos + nz * sin;
+      const lz = nz * cos - nx * sin;
+      facing[i] = Math.abs(-0.45 * lx + 0.6 * ny + 0.66 * lz);
     });
   }
 
@@ -228,6 +263,7 @@
     order.sort((a, b) => projected[a][2] - projected[b][2]);
     ctx.clearRect(0, 0, width, height);
     const shown = i => (field.distance[i] <= front ? field.label[i] : previous[i]);
+    const unit = Math.max(0.8, Math.min(width, height) / 520);
     for (const i of order) {
       const [x, y, z] = projected[i];
       const near = Math.min(1, Math.max(0, (z + 1.2) / 2.4));
@@ -236,20 +272,28 @@
       for (const j of graph[i].keys()) {
         if (shown(j) !== label) { boundary = true; break; }
       }
-      const size = 1.4 + near * 2.2;
-      ctx.globalAlpha = 0.25 + near * 0.75;
-      ctx.fillStyle = boundary ? colors.edge : label < 0 ? colors.idle : colors.cells[label % colors.cells.length];
-      ctx.fillRect(x - size / 2, y - size / 2, size, size);
+      // The growth front glows, so the eye can follow each cell as it spreads.
+      const wave = front - field.distance[i];
+      const growing = wave >= 0 && wave < 0.09;
+      const set = growing ? colors.wave : label < 0 ? colors.idle : colors.sprites[label % colors.sprites.length];
+      const light = Math.min(1, 0.15 + near * 0.45 + facing[i] * 0.5);
+      // Cell borders are dark seams between the colours.
+      const size = (3 + near * 3) * unit * (growing ? 1.35 : boundary ? 0.55 : 1);
+      const level = boundary && !growing ? 0 : Math.round(light * (SHADES - 1));
+      ctx.drawImage(set[level], x - size / 2, y - size / 2, size, size);
     }
-    ctx.globalAlpha = 1;
     seeds.forEach((point, seed) => {
       const [x, y] = projected[point];
+      const color = colors.cells[seed % colors.cells.length];
       ctx.beginPath();
-      ctx.arc(x, y, 5.5, 0, Math.PI * 2);
-      ctx.fillStyle = colors.cells[seed % colors.cells.length];
+      ctx.arc(x, y, 8 * unit, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 18;
       ctx.fill();
-      ctx.lineWidth = 2.5;
-      ctx.strokeStyle = colors.ring;
+      ctx.shadowBlur = 0;
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#ffffff';
       ctx.stroke();
     });
   }
@@ -262,7 +306,7 @@
     last = time;
     if (animating()) {
       if (!drag && !pointer) drift += elapsed;
-      front += elapsed * 0.9;
+      front += elapsed * 0.6;
     }
     draw(time);
     if (animating()) requestDraw();
