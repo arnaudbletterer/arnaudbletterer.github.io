@@ -4,44 +4,45 @@ body.demo-page { margin: 0; background: var(--bg); color: var(--text); font: 1re
 .demo-head, .demo-stage-inner, .demo-end { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
 
 .demo-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.5rem; padding: 1.25rem 0 1rem; }
+.demo-head { --text: #eef3ff; --text-muted: #a7b4cc; width: auto; margin: 0; padding-inline: max(1.25rem, (100% - 1080px) / 2); background: var(--stage); color: var(--text); }
 .demo-head h1 { margin: 0; font: 800 clamp(1.75rem, 3.6vw, 2.5rem)/1.1 var(--font-title); letter-spacing: -0.02em; }
 .demo-head p { margin: 0; color: var(--text-muted); font-size: 1.05rem; }
 
 .demo-stage { background: var(--stage); color: var(--text); padding: 0.5rem 0 1.5rem; }
 .step-tabs { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0 0 0.75rem; padding: 0; list-style: none; border-bottom: 1px solid var(--border); }
 .step-tabs button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; padding: 0.65rem 0 0.55rem; border-bottom: 3px solid transparent; color: var(--text-muted); font: 600 0.95rem var(--font-title); }
-.step-tabs button span { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 1px solid currentColor; font-size: 0.8rem; }
+.step-tabs button span { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border: 2px solid currentColor; font-size: 0.8rem; }
 .step-tabs button:hover { color: var(--text); }
-.step-tabs button[aria-current] { color: var(--text); border-bottom-color: var(--cell-2); }
-.step-tabs button[aria-current] span { background: var(--cell-2); border-color: var(--cell-2); color: var(--stage); }
+.step-tabs button[aria-current] { color: var(--text); border-bottom-color: var(--primary); }
+.step-tabs button[aria-current] span { background: var(--primary); border-color: var(--primary); color: var(--stage); }
 
 .demo-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 1.5rem 2rem; align-items: start; }
 .viz-col { min-width: 0; }
 #stage-caption { margin: 0 0 0.75rem; min-height: 3.2em; font: 600 1.1rem/1.45 var(--font-title); text-wrap: balance; }
 .canvas-wrap { position: relative; margin-inline: auto; width: min(100%, max(440px, (100vh - 330px) * 1.2)); }
-.canvas-wrap > svg { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius); touch-action: pan-y; }
+.canvas-wrap > svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
 
 /* The one obvious move, sitting on the canvas. */
 .stage-actions { position: absolute; left: 0.5rem; right: 0.5rem; bottom: 0.75rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; pointer-events: none; }
 .stage-actions > * { pointer-events: auto; }
 
 .control-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem 1.25rem; margin-top: 0.75rem; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 2.75rem; padding: 0.5rem 1.1rem; border: 1px solid rgba(226, 232, 240, 0.35); border-radius: 999px; background: rgba(10, 16, 32, 0.88); color: var(--text); font: 600 0.95rem var(--font-title); cursor: pointer; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 2.75rem; padding: 0.5rem 1.1rem; border: 1px solid rgba(238, 243, 255, 0.35); border-radius: 999px; background: rgba(10, 16, 32, 0.88); color: var(--text); font: 600 0.95rem var(--font-title); cursor: pointer; }
 .btn:hover { border-color: var(--text); }
 .btn:disabled { opacity: 0.4; cursor: default; }
-.btn-primary, .compare .btn[aria-pressed="true"] { background: var(--cell-2); border-color: var(--cell-2); color: var(--stage); }
-.btn-active { background: var(--cell-3); border-color: var(--cell-3); color: var(--stage); }
+.btn-primary, .compare .btn[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--stage); }
+.btn-active { background: var(--text); border-color: var(--text); color: var(--stage); }
 .field { display: flex; flex-wrap: wrap; justify-content: center; max-width: 100%; align-items: center; gap: 0 0.6rem; font-size: 0.9rem; color: var(--text-muted); }
 .field output, .field .val { min-width: 2.75rem; color: var(--text); font-family: var(--font-mono); }
-.field input[type="range"] { width: 8rem; height: 2.75rem; margin: 0; accent-color: var(--cell-2); cursor: pointer; }
-.field select { min-height: 2.75rem; max-width: 100%; padding: 0 0.6rem; border: 1px solid rgba(226, 232, 240, 0.35); border-radius: 0.6rem; background: var(--stage); color: var(--text); font: inherit; }
+.field input[type="range"] { width: 8rem; height: 2.75rem; margin: 0; accent-color: var(--primary); cursor: pointer; }
+.field select { min-height: 2.75rem; max-width: 100%; padding: 0 0.6rem; border: 1px solid rgba(238, 243, 255, 0.35); border-radius: 999px; background: var(--stage); color: var(--text); font: inherit; }
 .demo-page :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
 .step-panel h2 { margin: 0 0 0.75rem; font: 800 1.6rem/1.2 var(--font-title); }
 .step-panel h3 { margin: 1.25rem 0 0.5rem; font: 700 1rem var(--font-title); }
 .step-panel p { margin: 0 0 0.75rem; }
 .step-idea { font-size: 1.1rem; }
-.step-try { margin: 1rem 0; padding-left: 0.9rem; border-left: 3px solid var(--cell-3); }
+.step-panel .step-try { margin: 1rem 0; padding: 0.9rem 1rem; background: #101a33; }
 .step-more summary { min-height: 2.75rem; display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--primary); font-weight: 600; list-style: none; }
 .step-more summary::-webkit-details-marker { display: none; }
 .step-more summary::before { content: "+"; font: 700 1.3rem var(--font-mono); }
@@ -53,9 +54,9 @@ body.demo-page { margin: 0; background: var(--bg); color: var(--text); font: 1re
 .demo-end p { margin: 0 0 1rem; max-width: 62ch; }
 .demo-end h2 { margin: 0 0 0.5rem; font: 700 1.2rem var(--font-title); }
 .demo-end a { color: var(--primary); }
-.demo-next { margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--border); }
+.demo-next { margin-top: 2.5rem; padding-top: 2.5rem; border-top: 2px solid var(--rule, var(--border)); }
 .demo-next > a { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 1.25rem; align-items: center; max-width: 640px; color: inherit; text-decoration: none; }
-.demo-next img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); background: var(--stage); }
+.demo-next img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--stage); }
 .demo-next .next-copy span { display: block; }
 .demo-next .kind { margin-bottom: 0.25rem; color: var(--text-muted); font-size: 0.9rem; }
 .demo-next strong { display: block; font: 800 1.35rem/1.25 var(--font-title); color: var(--primary); }
@@ -67,7 +68,7 @@ body.demo-page { margin: 0; background: var(--bg); color: var(--text); font: 1re
 .wide .stage-actions { position: static; margin-top: 0.75rem; }
 .bilateral-canvases-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
 .canvas-label { margin-bottom: 0.25rem; font: 600 0.9rem var(--font-title); }
-.canvas-container canvas { display: block; width: 100%; height: auto; border-radius: 0.6rem; image-rendering: pixelated; touch-action: pan-y pinch-zoom; }
+.canvas-container canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; touch-action: pan-y pinch-zoom; }
 .bilateral-profile { display: flex; flex-direction: column; }
 .profile-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; margin-bottom: 0.25rem; font-size: 0.9rem; font-weight: 600; }
 .profile-legend { color: var(--text-muted); font-weight: 500; }
@@ -83,7 +84,7 @@ body.demo-page { margin: 0; background: var(--bg); color: var(--text); font: 1re
 }
 @media (max-width: 600px) {
   .demo-head, .demo-stage-inner, .demo-end { width: calc(100% - 1.5rem); }
-  .demo-head { padding: 0.75rem 0; }
+  .demo-head { width: auto; padding: 0.75rem; }
   .demo-head p { font-size: 1rem; }
   .step-tabs { flex-wrap: nowrap; justify-content: space-between; gap: 0.5rem; }
   .step-tabs button { flex-direction: column; gap: 0.2rem; font-size: 0.8rem; }
@@ -98,11 +99,8 @@ body.demo-page { margin: 0; background: var(--bg); color: var(--text); font: 1re
 .math-tooltip {
       position: absolute;
       background-color: var(--bg-card);
-      border: 1px solid var(--border);
-      border-left-width: 3.5px;
-      border-radius: 0.65rem;
+      border: 2px solid var(--border);
       padding: 0.75rem 1rem;
-      box-shadow: var(--shadow-hover);
       z-index: 100;
       max-width: min(300px, calc(100vw - 24px));
       box-sizing: border-box;
