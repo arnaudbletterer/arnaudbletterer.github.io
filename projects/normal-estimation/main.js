@@ -54,7 +54,7 @@ function initMarkers() {
     .attr("orient", "auto")
     .append("svg:path")
     .attr("d", "M 0 1 L 10 5 L 0 9 z")
-    .attr("fill", "var(--primary)");
+    .attr("fill", "var(--cell-1)");
 }
 
 // Generate point cloud coordinates based on shape preset
@@ -578,10 +578,10 @@ function runMSTPropagation() {
 
 // Main visual drawing system using D3
 function redraw() {
-  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-  const activeColor = isDark ? "#60a5fa" : "#0041aa";
-  const normalColor = isDark ? "#e2e8f0" : "#475569";
-  const edgeColor = isDark ? "rgba(96, 165, 250, 0.15)" : "rgba(0, 65, 170, 0.1)";
+  // The stage is dark in both themes
+  const activeColor = "var(--cell-1)";
+  const normalColor = "#e2e8f0";
+  const edgeColor = "rgba(96, 165, 250, 0.25)";
 
   // 1. Draw Neighborhood Edges (Step 1)
   if (activeStep === 1) {
@@ -651,10 +651,10 @@ function redraw() {
               }
             }
           }
-          if (activeTraverse) return "var(--primary)";
+          if (activeTraverse) return "var(--cell-1)";
           if (orientedEdge) return "rgba(16, 185, 129, 0.7)"; // Green oriented edge
         }
-        return isDark ? "rgba(255, 255, 255, 0.15)" : "rgba(0, 0, 0, 0.12)";
+        return "rgba(255, 255, 255, 0.15)";
       })
       .attr("stroke-width", d => {
         if (isPropagating) {
@@ -712,8 +712,8 @@ function redraw() {
         }
         return "M" + pts.join("L") + "Z";
       })
-      .attr("fill", "rgba(16, 185, 129, 0.08)")
-      .attr("stroke", "rgb(16, 185, 129)")
+      .attr("fill", "rgba(52, 211, 153, 0.1)")
+      .attr("stroke", "var(--cell-3)")
       .attr("stroke-width", 2.2)
       .attr("stroke-dasharray", "4,3");
       
@@ -736,10 +736,10 @@ function redraw() {
       .attr("stroke", d => {
         if (activeStep === 3) {
           if (d.oriented) return "#10b981"; // Oriented = green
-          return "#ef4444"; // Unoriented = red
+          return "var(--cell-6)"; // Unoriented
         }
         if (hoveredPoint !== null && d.id === hoveredPoint.id) {
-          return "var(--primary)";
+          return "var(--cell-1)";
         }
         return normalColor;
       })
@@ -770,14 +770,14 @@ function redraw() {
       return 4.5;
     })
     .attr("fill", d => {
-      if (hoveredPoint !== null && d.id === hoveredPoint.id) return "var(--primary)";
+      if (hoveredPoint !== null && d.id === hoveredPoint.id) return "var(--cell-1)";
       if (activeStep === 3) {
         if (d.oriented) return "#10b981"; // Oriented = green
-        return "#ef4444"; // Unoriented = red
+        return "var(--cell-6)"; // Unoriented
       }
       return normalColor;
     })
-    .attr("stroke", isDark ? "#1e293b" : "#ffffff")
+    .attr("stroke", "var(--stage)")
     .attr("stroke-width", 1.5)
     .on("mouseover touchstart", function(d) {
       if (d3.event && d3.event.type === 'touchstart') {
@@ -951,6 +951,16 @@ window.addEventListener('DOMContentLoaded', () => {
         redraw();
       }
     }
+  });
+
+  // Keyboard probe: arrows walk the points
+  svg.on("keydown", function() {
+    const move = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[d3.event.key];
+    if (!move) return;
+    d3.event.preventDefault();
+    const i = rawPoints.indexOf(hoveredPoint);
+    hoveredPoint = rawPoints[i < 0 ? 0 : (i + move + rawPoints.length) % rawPoints.length];
+    redraw();
   });
 
   // Load first step view state

@@ -380,7 +380,7 @@ function updateSVGOverlay() {
     guideLineInput.setAttribute('stroke', isHovering ? 'rgba(239, 68, 68, 0.65)' : 'rgba(239, 68, 68, 0.35)');
   }
   if (guideLineOutput) {
-    const primaryColor = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() || '#0041aa';
+    const primaryColor = getComputedStyle(canvasProfile).getPropertyValue('--primary').trim() || '#0041aa';
     let primaryStroke = primaryColor;
     if (primaryColor.startsWith('rgb')) {
       primaryStroke = primaryColor.replace('rgb', 'rgba').replace(')', isHovering ? ', 0.65)' : ', 0.35)');
@@ -430,7 +430,7 @@ function drawIntensityProfile() {
 
   // Draw light/dark labels
   ctxProfile.font = '500 10px Inter, sans-serif';
-  ctxProfile.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text-muted');
+  ctxProfile.fillStyle = getComputedStyle(canvasProfile).getPropertyValue('--text-muted');
   ctxProfile.fillText('Light', 4, 9);
   ctxProfile.fillText('Dark', 4, rect.height - 2);
   
@@ -442,7 +442,7 @@ function drawIntensityProfile() {
   const getY = (val) => rect.height - 13 - (val * scaleY);
   
   // 1. Draw Noisy Input slice profile (Solid Red matching legend and input guide line)
-  ctxProfile.strokeStyle = '#ef4444';
+  ctxProfile.strokeStyle = getComputedStyle(canvasProfile).getPropertyValue('--cell-6').trim();
   ctxProfile.lineWidth = 1.2;
   ctxProfile.beginPath();
   for (let x = 0; x < width; x++) {
@@ -459,8 +459,7 @@ function drawIntensityProfile() {
   ctxProfile.stroke();
   
   // 2. Draw Filtered slice profile (Theme-aware to ensure high contrast)
-  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-  const activeColor = isDark ? '#60a5fa' : '#1d4ed8';
+  const activeColor = getComputedStyle(canvasProfile).getPropertyValue('--cell-1').trim();
   
   ctxProfile.strokeStyle = activeColor;
   ctxProfile.lineWidth = 2.5;
@@ -729,6 +728,22 @@ window.addEventListener('DOMContentLoaded', () => {
     canv.addEventListener('touchcancel', handleMouseLeave);
   });
   
+  // Keyboard probe on the input image
+  canvasInput.addEventListener('keydown', (e) => {
+    const step = e.shiftKey ? 10 : 3;
+    const move = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+    if (!move) return;
+    e.preventDefault();
+    mouseX = Math.max(0, Math.min(width - 1, mouseX + move[0]));
+    mouseY = Math.max(0, Math.min(height - 1, mouseY + move[1]));
+    isHovering = true;
+    drawInputCanvas();
+    updateKernelCanvas();
+    drawIntensityProfile();
+    updateSVGOverlay();
+  });
+  canvasInput.addEventListener('blur', handleMouseLeave);
+
   // Attach sliders
   const sliderS = document.getElementById('slider-sigma-s');
   const sliderR = document.getElementById('slider-sigma-r');

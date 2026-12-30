@@ -62,110 +62,83 @@
   <!-- Font Awesome 6 Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-  <link rel="stylesheet" href="{{ site.baseurl }}/media/visualizer.css">
+  <link rel="stylesheet" href="{{ '/projects/demo.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
   <style>
     {% include theme_tokens.html %}
-    [data-theme] { --primary-hover: #0056b3; }
-    [data-theme="dark"] { --primary-hover: #93c5fd; }
     {% include site_chrome_styles.html %}
-    /* Demos are full width: line the header up with their panels. */
-    .site-header-inner { width: calc(100% - 4rem); padding-block: 0.75rem 0.6rem; }
-    @media (max-width: 768px) { .site-header-inner { width: calc(100% - 1.5rem); } }
   </style>
+  <script src="{{ '/projects/demo.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
 </head>
-<body>
+<body class="demo-page">
 
   {% include site_header.html toggle_id="theme-toggle-btn" %}
-  <div class="demo-title">
-    <h1>{{ page.title }}</h1>
-  </div>
-
-  <!-- Layout Grid -->
-  <div class="main-layout">
-    
-    <!-- Workspace Content Area -->
-    <main class="workspace-content">
-
-      <div class="stage">
-        <p class="stage-caption" id="stage-caption" aria-live="polite"></p>
-        <div class="svg-container">
-          <svg width="600" height="500" viewBox="0 0 600 500" id="main_svg">
-            <defs>
-              <clipPath id="clip-known-domain">
-                <path id="clip-known-path" />
-              </clipPath>
-            </defs>
-          </svg>
-        </div>
-      </div>
-
-      <div class="stage-controls">
-        <div class="action-row" id="stage-actions"></div>
-        <div class="action-row action-row-quiet">
-          <button class="btn btn-secondary" onclick="clearCanvasUI()">Reset</button>
-          <button class="btn btn-secondary" onclick="exportMainSVG()">Export SVG</button>
-        </div>
-      </div>
-    </main>
-
-    <!-- Sidebar - Didactic Guide -->
-    <aside class="guide-panel">
-      <div class="guide-card">
-        <!-- Perspective Switcher -->
-        <div class="mode-switcher-container">
-          <div class="mode-switcher" role="tablist" aria-label="Reading Perspective">
-            <button type="button" class="mode-btn active" id="mode-btn-intuitive" onclick="setReadingMode('intuitive')" role="tab" aria-selected="true" title="Intuitive explanation with everyday analogies">
-              <i class="fa-solid fa-lightbulb"></i>
-              <span>Intuitive Story</span>
-            </button>
-            <button type="button" class="mode-btn" id="mode-btn-technical" onclick="setReadingMode('technical')" role="tab" aria-selected="false" title="In-depth mathematical equations & derivations">
-              <i class="fa-solid fa-square-root-variable"></i>
-              <span>Mathematical Formulation</span>
-            </button>
+  <main>
+    <div class="demo-head">
+      <h1>{{ page.title }}</h1>
+      <p>{{ page.lede }}</p>
+    </div>
+    <section class="demo-stage" data-theme="dark" aria-label="Interactive demo">
+      <div class="demo-stage-inner">
+        <ol class="step-tabs">
+          {% for step in page.steps %}<li><button type="button" onclick="setStep({{ forloop.index }})"><span>{{ forloop.index }}</span>{{ step.tab }}</button></li>{% endfor %}
+        </ol>
+        <div class="demo-grid">
+          <div class="viz-col">
+            <p id="stage-caption" aria-live="polite"></p>
+            <div class="canvas-wrap">
+              <svg width="600" height="500" viewBox="0 0 600 500" id="main_svg" tabindex="0" role="application" aria-label="Voronoi canvas. Click or tap to place or pick a site. With the keyboard, move the cursor with the arrow keys and press Enter.">
+                <defs>
+                  <clipPath id="clip-known-domain">
+                    <path id="clip-known-path" />
+                  </clipPath>
+                </defs>
+              </svg>
+              <div class="stage-actions" id="stage-actions"></div>
+            </div>
+            <div class="control-bar">
+              <button type="button" class="btn" onclick="clearCanvasUI()">Reset</button>
+              <button type="button" class="btn" onclick="exportMainSVG()">Export SVG</button>
+            </div>
+          </div>
+          <div class="step-panel">
+            <div id="step-container" aria-live="polite"></div>
+            <div class="step-nav">
+              <button type="button" class="btn" id="prev-btn" onclick="prevStep()">Back</button>
+              <button type="button" class="btn" id="next-btn" onclick="nextStep()">Next step</button>
+            </div>
           </div>
         </div>
-
-        <!-- Stepper header -->
-        <div class="stepper">
-          <div class="step-dot active" id="step-dot-1" onclick="setStep(1, true)">1</div>
-          <div class="step-dot" id="step-dot-2" onclick="setStep(2, true)">2</div>
-          <div class="step-dot" id="step-dot-3" onclick="setStep(3, true)">3</div>
-          <div class="step-dot" id="step-dot-4" onclick="setStep(4, true)">4</div>
-        </div>
-
-        <!-- Step content -->
-        <div class="step-content" id="step-container">
-          <!-- Populated by JS -->
-        </div>
-
-        <!-- Stepper Navigation buttons -->
-        <div class="stepper-nav">
-          <button class="btn" id="prev-btn" onclick="prevStep()">← Previous</button>
-          <button class="btn btn-primary" id="next-btn" onclick="nextStep()">Next Step →</button>
-        </div>
-
-        {% if page.real_world_context %}
-        <!-- Real-World Context Card -->
-        <div class="real-world-context-card" id="real-world-context-card">
-          <div class="context-header">
-            <span class="context-badge">
-              <i class="{{ page.real_world_context.icon | default: 'fa-solid fa-sparkles' }}"></i>
-              {{ page.real_world_context.badge }}
-            </span>
-          </div>
-          <h3 class="context-title">{{ page.real_world_context.title | default: 'Why It Matters' }}</h3>
-          <p class="context-summary">{{ page.real_world_context.summary }}</p>
-        </div>
+      </div>
+    </section>
+    <section class="demo-end">
+      {% if page.real_world_context %}
+      <h2>{{ page.real_world_context.title }}</h2>
+      <p>{{ page.real_world_context.summary }}</p>
+      {% endif %}
+      {% if page.further %}<p>{{ page.further }}</p>{% endif %}
+      <div class="demo-next">
+        <a href="{{ page.next_demo.url | relative_url }}">
+          <img src="{{ page.next_demo.image | relative_url }}" alt="" loading="lazy" decoding="async">
+          <span class="kind">Next demo</span>
+          <strong>{{ page.next_demo.title }}</strong>
+          <span>{{ page.next_demo.text }}</span>
+        </a>
+        {% assign post = site.posts | where: "url", page.article | first %}
+        {% if post %}
+        <a class="article" href="{{ post.url | relative_url }}">
+          <span class="kind">From the articles</span>
+          <strong>{{ post.title }}</strong>
+          <span>{{ post.description }}</span>
+        </a>
         {% endif %}
-
-        <p class="go-further">This demo comes from research in my doctoral thesis on graph-based processing of massive point clouds (in French). <a href="https://theses.hal.science/tel-02099777" target="_blank" rel="noopener">Read the thesis</a></p>
-        {% include demo_links.html %}
       </div>
-    </aside>
-  </div>
+      <p>Working on a vision or 3D problem? <a href="mailto:arnaud.bletterer@gmail.com">Write to me</a>.</p>
+    </section>
+  </main>
+  {% include footer.html %}
 
   <!-- D3.js v4 CDN -->
-  <script src="https://d3js.org/d3.v4.min.js"></script>
+<script src="https://d3js.org/d3.v4.min.js"></script>
 
   <!-- Original JS Scripts -->
   <script src="voronoi.js"></script>
@@ -174,47 +147,6 @@
   <script src="main.js"></script>
 
   <script>
-    // Theme Management Click Listener
-    const themeToggleBtn = document.getElementById('theme-toggle-btn');
-    if (themeToggleBtn) {
-      themeToggleBtn.addEventListener('click', () => {
-        const current = document.documentElement.getAttribute('data-theme');
-        const target = current === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', target);
-        localStorage.setItem('theme', target);
-      });
-    }
-
-    // Reset body transition/opacity on page show (handles bfcache / browser Back and Forward navigation)
-    window.addEventListener('pageshow', () => {
-      document.body.style.opacity = '1';
-      document.body.style.transform = 'none';
-      document.body.style.transition = '';
-    });
-
-    // Page-exit transition: fade body out before navigating away
-    document.addEventListener('click', (e) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const a = e.target.closest('a[href]');
-      if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
-      const href = a.getAttribute('href');
-      if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('javascript:')) return;
-      
-      try {
-        const url = new URL(href, window.location.href);
-        if (url.origin !== window.location.origin) return;
-        if (url.pathname === window.location.pathname && url.search === window.location.search) return;
-      } catch (err) {
-        return;
-      }
-
-      e.preventDefault();
-      document.body.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
-      document.body.style.opacity = '0';
-      document.body.style.transform = 'translateY(-8px)';
-      setTimeout(() => { window.location.href = href; }, 260);
-    });
-
     // Define the wobbly center-domain boundary
     function isInsideKnownDomain(p) {
       const dx = p[0] - 300;
@@ -346,38 +278,6 @@
       recomputeCellColors();
     }
 
-    // Safely parse Markdown while protecting Math blocks ($$...$$ and $...$) from being mangled by Marked
-    function parseMarkdownWithMath(text) {
-      const mathBlocks = [];
-      let placeholderCounter = 0;
-      
-      // Match block math ($$ ... $$)
-      let processedText = text.replace(/\$\$([\s\S]+?)\$\$/g, (match, math) => {
-        const placeholder = `MATHBLOCKPLACEHOLDER${placeholderCounter++}`;
-        mathBlocks.push({ placeholder, math, isBlock: true });
-        return placeholder;
-      });
-      
-      // Match inline math ($ ... $)
-      processedText = processedText.replace(/\$([^$\n]+?)\$/g, (match, math) => {
-        const placeholder = `MATHBLOCKPLACEHOLDER${placeholderCounter++}`;
-        mathBlocks.push({ placeholder, math, isBlock: false });
-        return placeholder;
-      });
-      
-      // Parse markdown text using marked.js
-      let html = marked.parse(processedText);
-      
-      // Put the pristine math blocks back
-      for (const block of mathBlocks) {
-        const delimiter = block.isBlock ? "$$" : "$";
-        const mathHtml = delimiter + block.math + delimiter;
-        html = html.replace(block.placeholder, () => mathHtml);
-      }
-      
-      return html;
-    }
-
     // Didactic Guide Steps Content (Loaded from markdown front-matter variables via Jekyll Liquid)
     const stepsData = {
       {% for step in page.steps %}
@@ -417,54 +317,12 @@
     };
 
     let currentStep = 1;
-    let currentMode = localStorage.getItem('didactic_mode') || 'intuitive';
-
-    function updateModeButtons() {
-      const btnIntuitive = document.getElementById('mode-btn-intuitive');
-      const btnTechnical = document.getElementById('mode-btn-technical');
-      if (btnIntuitive && btnTechnical) {
-        if (currentMode === 'intuitive') {
-          btnIntuitive.classList.add('active');
-          btnIntuitive.setAttribute('aria-selected', 'true');
-          btnTechnical.classList.remove('active');
-          btnTechnical.setAttribute('aria-selected', 'false');
-        } else {
-          btnTechnical.classList.add('active');
-          btnTechnical.setAttribute('aria-selected', 'true');
-          btnIntuitive.classList.remove('active');
-          btnIntuitive.setAttribute('aria-selected', 'false');
-        }
-      }
-    }
-
-    function setReadingMode(mode) {
-      if (mode !== 'intuitive' && mode !== 'technical') return;
-      currentMode = mode;
-      localStorage.setItem('didactic_mode', mode);
-      updateModeButtons();
-      renderStep(false);
-    }
 
     function renderStep(runInit = true) {
-      const step = stepsData[currentStep];
-      const container = document.getElementById('step-container');
-      document.getElementById('stage-caption').textContent = step.caption;
-      
-      const isIntuitive = (currentMode === 'intuitive');
-      const title = isIntuitive && step.intuitive_title ? step.intuitive_title : step.title;
-      const desc = isIntuitive && step.intuitive_description ? step.intuitive_description : step.description;
-      const inst = isIntuitive && step.intuitive_instruction ? step.intuitive_instruction : step.instruction;
-      const takeaway = isIntuitive && step.intuitive_takeaway ? step.intuitive_takeaway : step.takeaway;
-
-      // Parse markdown to HTML using our safe markdown-math compiler
-      const htmlDesc = parseMarkdownWithMath(desc);
-      const htmlInst = parseMarkdownWithMath(inst);
-      const htmlTakeaway = parseMarkdownWithMath(takeaway);
-      
       // Actions for this step, the first one is the suggested move
-      const relaxBtn = '<button class="btn btn-primary" id="relax-btn-ui" onclick="toggleRelaxationUI()">Even out the cells</button>';
-      const addSites = '<button class="btn" onclick="addSamplePoints()">Add random sites</button>';
-      const addExplored = (cls) => `<button class="${cls}" onclick="addLeftSamplePoints()">Add explored sites</button>`;
+      const relaxBtn = '<button type="button" class="btn btn-primary" id="relax-btn-ui" onclick="toggleRelaxationUI()">Even out the cells</button>';
+      const addSites = '<button type="button" class="btn" onclick="addSamplePoints()">Add random sites</button>';
+      const addExplored = (cls) => `<button type="button" class="${cls}" onclick="addLeftSamplePoints()">Add explored sites</button>`;
       document.getElementById('stage-actions').innerHTML = {
         1: relaxBtn + addSites,
         2: relaxBtn + addSites,
@@ -472,53 +330,11 @@
         4: relaxBtn + addExplored('btn')
       }[currentStep];
       syncRelaxationButtonText();
-
-      // Render content HTML
-      container.innerHTML = `
-        <h2>${title}</h2>
-        <div class="step-description">${htmlDesc}</div>
-        <div class="callout-box callout-action">
-          ${htmlInst}
-        </div>
-        <div class="callout-box callout-takeaway">
-          ${htmlTakeaway}
-        </div>
-      `;
-
-      // Auto-render KaTeX math formulas with trust: true enabled to allow custom HTML classes
-      if (typeof renderMathInElement !== 'undefined') {
-        renderMathInElement(container, {
-          delimiters: [
-            {left: "$$", right: "$$", display: true},
-            {left: "$", right: "$", display: false}
-          ],
-          trust: true,
-          strict: false
-        });
-      }
-
-      // Update stepper dots
-      for (let i = 1; i <= 4; i++) {
-        const dot = document.getElementById(`step-dot-${i}`);
-        dot.className = "step-dot";
-        if (i === currentStep) {
-          dot.classList.add('active');
-        } else if (i < currentStep) {
-          dot.classList.add('completed');
-        }
-      }
-
-      // Update nav buttons
-      document.getElementById('prev-btn').disabled = (currentStep === 1);
-      if (currentStep === 4) {
-        document.getElementById('next-btn').innerText = "Finish / Restart";
-      } else {
-        document.getElementById('next-btn').innerText = "Next Step →";
-      }
+      Demo.renderStep(stepsData[currentStep], currentStep, 4);
 
       // Run step init only on step change or first load
-      if (runInit && typeof step.init === 'function') {
-        step.init();
+      if (runInit) {
+        stepsData[currentStep].init();
         syncRelaxationButtonText();
       }
     }
@@ -531,7 +347,7 @@
     // Next step click handler
     function nextStep() {
       if (currentStep < 4) {
-        setStep(currentStep + 1, true);
+        setStep(currentStep + 1);
       } else {
         clearCanvasUI();
         setStep(1, true);
@@ -665,7 +481,10 @@
 
     // Overridden clicked function to correctly select cells inside the wobbly domain
     window.clicked = function() {
-      const coords = d3.mouse(document.getElementById("main_svg"));
+      actAt(d3.mouse(document.getElementById("main_svg")));
+    };
+
+    function actAt(coords) {
       
       // Restrict actions to the explored domain in Step 3 & 4
       if (currentStep >= 3 && !isInsideKnownDomain(coords)) {
@@ -697,7 +516,30 @@
       }
       redraw();
       syncRelaxationButtonText();
-    };
+    }
+
+    // Keyboard cursor: arrows move it (Shift for larger steps), Enter or Space acts there.
+    const keyCursor = [300, 250];
+    const cursorMark = d3.select("#main_svg").append("circle")
+      .attr("class", "key-cursor").attr("r", 9).attr("fill", "none")
+      .attr("stroke", "#fff").attr("stroke-width", 2.5)
+      .style("pointer-events", "none").style("display", "none");
+
+    d3.select("#main_svg")
+      .on("keydown", function() {
+        const step = d3.event.shiftKey ? 40 : 10;
+        const move = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[d3.event.key];
+        if (!move && d3.event.key !== "Enter" && d3.event.key !== " ") return;
+        d3.event.preventDefault();
+        if (move) {
+          keyCursor[0] = Math.max(0, Math.min(600, keyCursor[0] + move[0]));
+          keyCursor[1] = Math.max(0, Math.min(500, keyCursor[1] + move[1]));
+        } else {
+          actAt(keyCursor.slice());
+        }
+        cursorMark.style("display", null).attr("cx", keyCursor[0]).attr("cy", keyCursor[1]).raise();
+      })
+      .on("blur", () => cursorMark.style("display", "none"));
 
     // Re-bind click event to run our updated clicked function
     d3.select("#main_svg").on("click", window.clicked);
@@ -828,7 +670,7 @@
         last_cell_hovered = cell_index;
         const currentPath = cachedPolyPaths[cell_index];
         if (currentPath) {
-          currentPath.style.filter = "brightness(0.9) saturate(1.15)";
+          currentPath.style.filter = "brightness(1.2)";
         }
       }
     };
@@ -894,7 +736,7 @@
     function recomputeCellColors() {
       cellFillColors = [];
       for (let i = 0; i < sites.length; i++) {
-        cellFillColors.push("hsl(" + sites_color[i] + ", 85%, 75%)");
+        cellFillColors.push("var(--cell-" + (1 + Math.floor(sites_color[i] / 60) % 6) + ")");
       }
     }
 
@@ -976,13 +818,13 @@
           .merge(paths)
           .attr("d", function(d) { return d ? "M" + d.join("L") + "Z" : null; })
           .attr("stroke", function(d, i) {
-            return i < sites.length ? "var(--cell-stroke)" : "none";
+            return i < sites.length ? "var(--stage)" : "none";
           })
           .attr("stroke-width", function(d, i) {
-            return i < sites.length ? "0.5px" : "0";
+            return i < sites.length ? "1.5px" : "0";
           })
           .attr("fill", function(d, i) {
-            return i < sites.length ? cellFillColors[i] : "var(--boundary-fill)";
+            return i < sites.length ? cellFillColors[i] : "var(--stage)";
           })
           .attr("clip-path", enableBoundaryClipping ? "url(#clip-known-domain)" : null);
 
@@ -996,9 +838,15 @@
           .merge(circles)
           .attr("cx", function(d) { return d[0]; })
           .attr("cy", function(d) { return d[1]; })
-          .attr("stroke", "var(--cell-stroke)")
+          .attr("stroke", "var(--stage)")
           .attr("fill", "#ffffff")
           .attr("stroke-width", "1.5px");
+      }
+
+      // Step 3 dims the other cells so the selected one and its disks stand out
+      const spotlight = currentStep === 3 && last_cell_selected !== -1;
+      for (let i = 0; i < sites.length && i < polyNodes.length; i++) {
+        polyNodes[i].setAttribute("fill-opacity", spotlight && i !== last_cell_selected ? 0.35 : 1);
       }
 
       // Cache the newly created DOM nodes for fast-path during relaxation
@@ -1017,24 +865,17 @@
           // Draw solid dark Unexplored Domain overlay covering everything outside the wobbly boundary
           fog.append("path")
             .attr("d", "M0,0 L600,0 L600,500 L0,500 Z " + getBoundaryPathString())
-            .attr("fill", "rgba(15, 23, 42, 0.85)")
+            .attr("fill", "rgba(10, 16, 32, 0.85)")
             .attr("fill-rule", "evenodd");
             
           // Draw dashed delimitation boundary line
           fog.append("path")
             .attr("d", getBoundaryPathString())
-            .attr("stroke", "#ef4444")
-            .attr("stroke-width", "1.5")
+            .attr("stroke", "var(--cell-6)")
+            .attr("stroke-width", "2")
             .attr("stroke-dasharray", "4,4")
             .attr("fill", "none");
             
-          fog.append("text")
-            .attr("x", 480)
-            .attr("y", 60)
-            .attr("text-anchor", "middle")
-            .attr("fill", "#ef4444")
-            .attr("font-size", "0.85rem")
-            .attr("font-weight", "bold");
         }
       } else {
         fog.remove();
@@ -1092,7 +933,7 @@
           .attr("cx", cell[i][0])
           .attr("cy", cell[i][1])
           .attr("r", 3)
-          .attr("fill", "#1e293b")
+          .attr("fill", "#ffffff")
           .attr("stroke", "none")
           .style("pointer-events", "none");
       }
@@ -1100,8 +941,8 @@
       // Draw basin disks
       for (var i = 0; i < diskData.length; ++i) {
         var d = diskData[i];
-        var fill = d.intersects ? "rgba(239, 68, 68, 0.06)" : "rgba(34, 197, 94, 0.06)";
-        var stroke = d.intersects ? "#ef4444" : "#22c55e";
+        var fill = d.intersects ? "rgba(255, 45, 117, 0.08)" : "rgba(0, 214, 143, 0.08)";
+        var stroke = d.intersects ? "var(--cell-6)" : "var(--cell-3)";
         
         basinGroup.append("circle")
           .attr("cx", d.vertex[0])
@@ -1109,9 +950,9 @@
           .attr("r", d.radius)
           .attr("fill", fill)
           .attr("stroke", stroke)
-          .attr("stroke-width", "1.5px")
-          .attr("stroke-dasharray", "4,4")
-          .attr("opacity", 0.85);
+          .attr("stroke-width", "2.5px")
+          .attr("stroke-dasharray", "6,4")
+          .style("pointer-events", "none");
       }
       
     }
@@ -1217,165 +1058,8 @@
     mockSecondarySvg.innerHTML = '<svg id="secondary_svg" width="10" height="10" style="display:none;"></svg>';
     document.body.appendChild(mockSecondarySvg);
 
-    updateModeButtons();
+    Demo.init({{ page.math_terms | jsonify }});
     renderStep(true);
-
-    // --- Interactive Mathematical Tooltips Handler ---
-    
-    // Dictionary of mathematical terms explanation for didactic tooltips
-    const mathTermsDb = {{ page.math_terms | jsonify }};
-
-    // Create the tooltip element
-    const tooltipEl = document.createElement("div");
-    tooltipEl.id = "math-tooltip";
-    tooltipEl.className = "math-tooltip";
-    document.body.appendChild(tooltipEl);
-
-    // stepContainer is used for mousemove-based tooltip detection below
-    const stepContainer = document.getElementById("step-container");
-
-    // Use mousemove + getBoundingClientRect instead of mouseover/mouseout.
-    // This correctly detects hover over the FULL visual bounding box of each
-    // math term, including subscripts and denominators that overflow their
-    // KaTeX vlist containers and cannot be reliably detected via DOM bubbling.
-    let currentHoveredTerm = null;
-
-    function handleTooltipTrigger(clientX, clientY) {
-      // Query all math-term elements in the step container
-      const mathTermEls = stepContainer.querySelectorAll('[class*="math-term-"]');
-      let found = null;
-
-      for (const el of mathTermEls) {
-        const rect = el.getBoundingClientRect();
-        // Add a small padding (4px) around each rect to make small targets easier to hit
-        if (
-          clientX >= rect.left - 4 &&
-          clientX <= rect.right + 4 &&
-          clientY >= rect.top - 4 &&
-          clientY <= rect.bottom + 4
-        ) {
-          found = el;
-          break;
-        }
-      }
-
-      if (found === currentHoveredTerm) return; // No change
-      currentHoveredTerm = found;
-
-      if (!found) {
-        tooltipEl.classList.remove("visible");
-        tooltipEl.removeAttribute("data-color-class");
-        return;
-      }
-
-      // Extract the math-term and math-color classes
-      let termClass = null;
-      let colorClass = null;
-      for (const cls of found.classList) {
-        if (cls.startsWith("math-term-")) {
-          termClass = cls;
-        } else if (cls.startsWith("math-color-")) {
-          colorClass = cls;
-        }
-      }
-      if (!termClass || !mathTermsDb || !mathTermsDb[termClass]) {
-        tooltipEl.classList.remove("visible");
-        tooltipEl.removeAttribute("data-color-class");
-        return;
-      }
-
-      const termData = mathTermsDb[termClass];
-
-      // Set tooltip contents
-      tooltipEl.innerHTML = `
-        <div class="math-tooltip-title">
-          <span>${termData.title}</span>
-          <span class="math-tooltip-term" id="tooltip-term-render"></span>
-        </div>
-        <div class="math-tooltip-desc" id="tooltip-desc-render">${termData.desc}</div>
-      `;
-
-      if (typeof katex !== 'undefined') {
-        katex.render(termData.term, tooltipEl.querySelector('#tooltip-term-render'), {
-          throwOnError: false, trust: true, strict: false
-        });
-        if (typeof renderMathInElement !== 'undefined') {
-          renderMathInElement(tooltipEl.querySelector('#tooltip-desc-render'), {
-            delimiters: [{left: "$", right: "$", display: false}],
-            trust: true, strict: false
-          });
-        }
-      }
-
-      // Position tooltip: measure actual size synchronously (works on hidden elements)
-      // then compute the clamped position before making it visible — no timing race.
-      const rect = found.getBoundingClientRect();
-      const scrollX = window.pageXOffset || document.documentElement.scrollLeft;
-      const scrollY = window.pageYOffset || document.documentElement.scrollTop;
-      const margin = 10; // px gap from each viewport edge
-
-      // Reset to a neutral state so offsetWidth/offsetHeight reflect the real content size
-      tooltipEl.style.transform = "none";
-      tooltipEl.style.left = "0px";
-      tooltipEl.style.top  = "0px";
-      const tipW = tooltipEl.offsetWidth;
-      const tipH = tooltipEl.offsetHeight;
-
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-
-      // --- Horizontal: clamp the center point so neither edge escapes ---
-      let centerX = rect.left + rect.width / 2 + scrollX;
-      const minCX = scrollX + margin + tipW / 2;
-      const maxCX = scrollX + vw - margin - tipW / 2;
-      centerX = Math.max(minCX, Math.min(maxCX, centerX));
-
-      // --- Vertical: show above by default, flip below if clipped at top ---
-      let finalTop, transformStr;
-      if (rect.top - tipH - 12 < margin) {
-        // Not enough room above — show below the element
-        finalTop = rect.bottom + 8 + scrollY;
-        transformStr = "translate(-50%, 0)";
-      } else {
-        finalTop = rect.top - 12 + scrollY;
-        transformStr = "translate(-50%, -100%)";
-      }
-
-      // Clamp bottom (short screens)
-      const screenBottom = scrollY + vh - margin;
-      if (finalTop + tipH > screenBottom) {
-        finalTop = screenBottom - tipH;
-      }
-
-      tooltipEl.style.left      = centerX + "px";
-      tooltipEl.style.top       = finalTop + "px";
-      tooltipEl.style.transform = transformStr;
-      tooltipEl.dataset.termClass = termClass;
-      if (colorClass) {
-        tooltipEl.setAttribute("data-color-class", colorClass);
-      } else {
-        tooltipEl.removeAttribute("data-color-class");
-      }
-      tooltipEl.classList.add("visible");
-    }
-
-    document.addEventListener("mousemove", (e) => {
-      handleTooltipTrigger(e.clientX, e.clientY);
-    });
-
-    document.addEventListener("touchstart", (e) => {
-      if (e.touches.length > 0) {
-        const touch = e.touches[0];
-        handleTooltipTrigger(touch.clientX, touch.clientY);
-      }
-    }, { passive: true });
-
-    // Hide tooltip when mouse leaves the step container entirely
-    stepContainer.addEventListener("mouseleave", () => {
-      currentHoveredTerm = null;
-      tooltipEl.classList.remove("visible");
-      tooltipEl.removeAttribute("data-color-class");
-    });
   </script>
 </body>
 </html>
