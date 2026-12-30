@@ -629,6 +629,7 @@ function handleImageUpload(event) {
     loadImageToCanvas(e.target.result, true);
   };
   reader.readAsDataURL(file);
+  event.target.value = ''; // so that picking the same file again still fires change
 }
 
 function onPresetChange(preset) {
