@@ -73,7 +73,8 @@
   text-align: center;
   padding: 1.5rem 1rem 2.5rem;
 }
-.site-footer a { color: var(--primary); text-decoration: none; }
+.site-footer a { color: var(--primary); text-decoration: underline; text-underline-offset: 0.2em; }
+  @media (max-width: 600px) { html a.wide-only { display: none; } }
 
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
   outline: 2px solid var(--primary);
@@ -82,7 +83,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 /* On narrow screens the contents button sits bottom right, clear of the header. */
 @media (max-width: 1279px) {
-  html #nav-toggle { top: auto; bottom: 1rem; right: 1rem; }
+  html #nav-toggle.is-early { visibility: hidden; }
+    html #nav-toggle { top: auto; bottom: 1rem; right: 1rem; }
 }
 
 /* Start the contents sidebar below the header. */

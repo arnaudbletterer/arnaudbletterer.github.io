@@ -241,7 +241,7 @@
 
     html section.hero.wrap { display: flex; flex-direction: column; min-height: 0; padding-block: 0.5rem 2.5rem; }
     html .hero .cloud { order: 0; align-self: stretch; margin: 0 calc(-1 * var(--gutter)) 1.5rem; }
-    html .hero .hero-lead, html .hero .hero-actions { order: 1; }
+    
     html .hero #hero-cloud { height: 34svh; }
     html .hero h1 { font-size: clamp(2.6rem, 12vw, 4.5rem); margin-bottom: 1.25rem; }
 
@@ -250,7 +250,7 @@
     html ul.grid > li:not([hidden]) { grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: 0.25rem; }
   }
   @media (max-width: 600px) {
-    html .article-next .next-card { grid-template-columns: minmax(0, 1fr); }
+    html .article-next .next-card { grid-template-columns: 96px minmax(0, 1fr); gap: 0.75rem; }
   }
 }
 
