@@ -151,7 +151,7 @@ steps:
 <div class="canvas-wrap wide">
 <div class="bilateral-canvases-grid">
     <div id="col-canvas-input" class="bilateral-col">
-      <div class="canvas-label">Noisy input: move over it</div>
+      <div class="canvas-label">Noisy input</div>
       <div class="canvas-container" style="position: relative;">
         <canvas id="canvas-input" tabindex="0" aria-label="Noisy input. Move the probe with the arrow keys." width="150" height="125"></canvas>
         <svg id="svg-overlay-input" viewBox="0 0 150 125" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2;">
