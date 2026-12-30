@@ -104,7 +104,7 @@ layout: full
 ---
 
 <div class="page">
-<header><div class="title">From temple to brick</div><p class="note">A whole temple site, one monument and its courtyard, then single bricks. Figure from my PhD thesis.</p></header>
+<header><div class="title">From temple to brick</div><p class="note">A whole temple site, one monument and its courtyard, then single bricks. Figure from my PhD thesis. Acquisition courtesy of the CyArk/Google Open Heritage Program.</p></header>
 <main>
 <img class="figure" :src="scales" alt="A scanned temple site shown at three scales: the whole site, one monument and its courtyard, and the individual bricks as evenly spread points" />
 </main>
