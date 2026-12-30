@@ -2,7 +2,7 @@
    their own grid cell, so no letter ever sits on a shape.
    Include last in a layout. Screen only: print stays as it was. */
 @media screen {
-  :root { --rule: #c9d6ec; --gutter: max(1.25rem, (100vw - 1400px) / 2); }
+  :root { --radius: 0; --rule: #c9d6ec; --gutter: max(1.25rem, (100vw - 1400px) / 2); }
   [data-theme="dark"] {
     --bg: #0a1020;
     --bg-card: #111a30;
@@ -84,6 +84,52 @@
   html .post-nav-card { background: none; border: 0; border-top: 2px solid var(--rule); border-radius: 0; padding-inline: 0; }
   html .post-nav-title { font-family: var(--font-title); font-size: 1.25rem; line-height: 1.25; }
   html .author-card-name { font-size: 1.6rem; }
+
+  /* Article body: flat tiles and 2px rules, no boxes, side bars or shadows. */
+  html .article-content > blockquote:has(strong:first-child):not(.pull-quote),
+  html .article-content .dia, html .article-content .code-card, html .article-content .mermaid-card {
+    --text: #eef3ff; --text-muted: #a7b4cc; --primary: #7db8ff; --bg-card: #1c2b4f;
+    --primary-soft: #1c2b4f; --border: #2b4a75;
+    background: #101a33;
+    color: var(--text);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  html .article-content > blockquote:has(strong:first-child):not(.pull-quote) { padding: 1.5rem 1.75rem; }
+  html .article-content > blockquote:has(strong:first-child):not(.pull-quote) :is(strong, b) { color: #fff; }
+  html .article-content > blockquote:has(strong:first-child):not(.pull-quote) :not(pre) > code { background: var(--bg-card); }
+  html .article-content > blockquote.pull-quote,
+  html .article-content > blockquote:not(:has(strong:first-child)) {
+    border-block: 2px solid var(--rule);
+    max-width: none;
+    font: 700 clamp(1.3rem, 2.6vw, 1.75rem)/1.35 var(--font-title);
+    font-style: normal;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  html .article-content :not(pre) > code { border: 0; border-radius: 0; }
+  html .article-content .code-card-header { background: #1c2b4f; border: 0; color: #a7b4cc; }
+  html .article-content .code-card pre, html .article-content .code-card code { background: transparent; color: #eef3ff; }
+  html .article-content .table-wrapper { background: none; border: 0; border-block: 2px solid var(--rule); box-shadow: none; }
+  html .article-content th { background: none; border-bottom: 2px solid var(--rule); }
+  html .article-content :is(th, td) { border-color: var(--rule); }
+  html .article-content :is(th, td):first-child { padding-left: 0; }
+  html .article-content > hr, html .article-end-divider { height: 0; background: none; border: 0; border-top: 2px solid var(--rule); }
+  html .article-content .dia { padding: 1.5rem; }
+  html .dia .n rect { rx: 0; }
+  html .dia .n rect, html .dia .n polygon { fill: #1c2b4f; stroke: none; }
+  html .dia .n.solid rect { fill: #7db8ff; }
+  html .dia .n.solid .t, html .dia .n.solid .s { fill: var(--stage); }
+  html .dia .n.gate rect, html .dia .n.gate polygon { stroke: #eef3ff; stroke-width: 3; }
+  html .dia .n.muted rect { fill: none; stroke: var(--text-muted); stroke-width: 1.5; }
+
+  /* Table of contents */
+  html #nav-toggle { border-radius: 0; box-shadow: none; }
+  html #section-toc .toc-inner { background: var(--bg); border: 0; border-radius: 0; box-shadow: none; }
+  html #section-toc .toc-link { border-radius: 0; }
+  @media (min-width: 1280px) { html #section-toc .toc-inner { border-left: 2px solid var(--rule); } }
+  @media (max-width: 1279px) { html #section-toc .toc-inner { border-bottom: 2px solid var(--rule); } }
 
   /* ── Articles list ── */
   html main > .wrap { width: auto; padding-inline: var(--gutter); }

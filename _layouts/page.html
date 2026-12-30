@@ -1256,24 +1256,24 @@ Read the full article by Arnaud Bletterer:
     function renderMermaidDiagrams() {
       if (typeof mermaid === 'undefined') return;
       if (typeof mermaid === 'undefined') return;
-      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       mermaid.initialize({
         startOnLoad: false,
         theme: 'base',
         themeVariables: {
           fontFamily: "'Inter', system-ui, sans-serif",
           fontSize: '14px',
-          primaryColor: isDark ? '#1e2638' : '#edf3fc',
-          primaryTextColor: isDark ? '#f1f5f9' : '#0f172a',
-          primaryBorderColor: isDark ? '#3b82f6' : '#0041aa',
-          lineColor: isDark ? '#60a5fa' : '#0041aa',
-          secondaryColor: isDark ? '#181c2a' : '#ffffff',
-          tertiaryColor: isDark ? '#0f1117' : '#f8f9fc',
-          edgeLabelBackground: isDark ? '#181c2a' : '#ffffff',
-          nodeBorder: isDark ? '#3b82f6' : '#0041aa',
-          clusterBkg: isDark ? 'rgba(24, 28, 42, 0.6)' : 'rgba(237, 243, 252, 0.6)',
-          clusterBorder: isDark ? 'rgba(96, 165, 250, 0.3)' : 'rgba(0, 65, 170, 0.25)',
-          titleColor: isDark ? '#93c5fd' : '#0041aa'
+          primaryColor: '#1c2b4f',
+          primaryTextColor: '#eef3ff',
+          primaryBorderColor: '#1c2b4f',
+          lineColor: '#7db8ff',
+          secondaryColor: '#101a33',
+          tertiaryColor: '#101a33',
+          textColor: '#eef3ff',
+          edgeLabelBackground: '#101a33',
+          nodeBorder: '#1c2b4f',
+          clusterBkg: '#101a33',
+          clusterBorder: '#2b4a75',
+          titleColor: '#7db8ff'
         },
         flowchart: {
           curve: 'basis',
