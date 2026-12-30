@@ -121,10 +121,10 @@ steps:
 
       How can a robot trust its local map without knowing what lies hidden in the dark?
 
-      This is the core insight of Arnaud's doctoral research: we draw a 'safety bubble' (the Basin) around a cell. If the entire bubble fits safely inside our visible area, we are **100% mathematically guaranteed** that whatever is lurking in the unseen darkness can never alter that cell!
+      This is the core insight of my doctoral work: we draw a 'safety bubble' (the Basin) around a cell. The cell is **provably correct when the safety envelope lies inside the known region**: whatever is lurking in the unseen darkness can never alter it!
     instruction: "Click on a cell in the central known region to view its Basin (dashed circles). The union of these disks forms a safety envelope."
     intuitive_instruction: "Click on any cell in the bright center. Dashed green circles appear around its corners. If all circles stay inside the bright area, the cell is safe. If a red circle spills into the dark fog, unseen points outside could change its shape."
-    takeaway: "If the safety envelope (Basin) of a cell lies entirely within our known region, the cell's shape is **mathematically guaranteed** to be correct, regardless of what sites might exist in the unknown region."
+    takeaway: "A cell's shape is **provably correct when the safety envelope** (Basin) **lies inside the known region**, regardless of what sites might exist in the unknown region."
     intuitive_takeaway: "You do not need to scan the entire world to trust your local map. The safety bubble proves when local information is already complete and final."
 
   - title: "4. Domain Barrier & Parallel Relaxation"
@@ -139,5 +139,5 @@ steps:
     instruction: "Click **Even out the cells**. Watch the cells relax while staying clear of the wall: the gap is what remains uncertain."
     intuitive_instruction: "Click **Even out the cells**. Notice that the cells never touch the wobbly border: that strip still belongs to the unknown."
     takeaway: "Treating the border as a wall of virtual sites keeps every cell inside what is certain, so separate pieces can run Lloyd's relaxation in parallel without exchanging data."
-    intuitive_takeaway: "Decoupling territory optimization allows massive geometry datasets, from city scale 3D LiDAR to millions of biological cells, to be processed in parallel at lightning speed."
+    intuitive_takeaway: "Decoupling territory optimization allows massive geometry datasets, from city scale 3D LiDAR to millions of biological cells, to be processed in parallel."
 ---
