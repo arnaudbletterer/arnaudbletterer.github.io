@@ -40,8 +40,7 @@
       if (storedTheme) {
         document.documentElement.setAttribute('data-theme', storedTheme);
       } else {
-        const userPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.setAttribute('data-theme', userPrefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', 'dark');
       }
     })();
   </script>
@@ -66,6 +65,7 @@
   <style>
     {% include theme_tokens.html %}
     {% include site_chrome_styles.html %}
+    {% include poster_styles.html %}
   </style>
   <script src="{{ '/projects/demo.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
 </head>

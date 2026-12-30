@@ -18,7 +18,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
   <script>
     (function () {
-      const t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      const t = localStorage.getItem('theme') || 'dark';
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
@@ -29,6 +29,7 @@
     {% include flow_styles.html %}
     *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.6; }
+    {% include poster_styles.html %}
   </style>
   {% if site.umami_id %}<script defer src="https://cloud.umami.is/script.js" data-website-id="{{ site.umami_id }}"></script>{% endif %}
 </head>

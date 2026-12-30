@@ -97,8 +97,7 @@
       if (stored) {
         document.documentElement.setAttribute('data-theme', stored);
       } else {
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', 'dark');
       }
     })();
   </script>
@@ -999,6 +998,7 @@
     }
     .author-card-links a.author-link-pill:hover { background: none; color: var(--primary); text-decoration-thickness: 2px; }
     #reading-progress { box-shadow: none; }
+    {% include poster_styles.html %}
   </style>
 </head>
 <body>
@@ -1030,7 +1030,7 @@
     <img class="article-art" src="{{ '/media/covers/' | append: page.slug | append: '.svg' | relative_url }}" width="400" height="300" alt="">
     <div class="stage-inner">
       <p class="article-topics">{% for h in page.highlights %}<span class="topic" data-topic="{{ h | split: ' ' | last | downcase }}">{{ h | split: ' ' | last }}</span>{% endfor %}</p>
-      <h1 class="article-title">{{ page.title }}</h1>
+      <h1 class="article-title{% if page.title.size > 55 %} is-long{% endif %}">{{ page.title }}</h1>
       <p class="article-subtitle">{{ page.subtitle }}</p>
       <p class="article-meta-row"><a href="{{ '/' | relative_url }}" class="article-author-link">{{ page.author | default: site.author | default: 'Arnaud Bletterer' }}</a><span>{{ page.date | date: "%B %-d, %Y" }}</span><span>{{ read_time }} min read</span></p>
     </div>
