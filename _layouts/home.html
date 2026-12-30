@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <title>Arnaud Bletterer | Research Scientist & Team Leader</title>
-  <meta name="description" content="Arnaud Bletterer — Research Scientist, Research Team Leader. Specializing in Computer Graphics, Image/Geometry Processing, and Machine Learning." />
+  <meta name="description" content="Arnaud Bletterer turns computer vision and 3D geometry research into software that ships. Selected work, interactive demos and articles." />
   <meta name="keywords" content="Arnaud Bletterer, Research Scientist, Computer Graphics, Image Processing, Geometry Processing, Machine Learning, Portfolio" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
@@ -254,6 +254,9 @@
 
     {% include card_styles.html %}
 
+    @media (min-width: 800px) { .work-grid { grid-template-columns: repeat(3, 1fr); } }
+    .hero-link.hero-link-primary { background: var(--primary); border-color: var(--primary); color: var(--bg); }
+
     /* ── Footer ─────────────────────────────────────────────────────────── */
     .site-footer {
       font-size: 0.78rem;
@@ -281,28 +284,7 @@
       .home-wrapper { animation: page-fade-in 0.4s ease both; }
     }
 
-    /* ── Resume Summary Grid ── */
-    .resume-summary-grid {
-      width: 100%;
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 2rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 2rem;
-      box-shadow: var(--shadow);
-      margin-bottom: 1rem;
-    }
-
     /* ── Responsive ─────────────────────────────────────────────────────── */
-    @media (max-width: 768px) {
-      .resume-summary-grid {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-        padding: 1.5rem;
-      }
-    }
     @media (max-width: 600px) {
       body { padding: 2rem 1rem; }
       .cards-grid { grid-template-columns: 1fr; }
@@ -328,17 +310,17 @@
         <p class="hero-title">Research Scientist &amp; Team Leader</p>
       </div>
       <p class="hero-tagline">
-        Computer Graphics &middot; Image/Geometry Processing &middot; Machine Learning<br>
-        Bridging the gap between exploration and industrialization.
+        I turn computer vision and 3D geometry research into software that ships:
+        from algorithms for gigantic point clouds to 3D reconstruction used daily in clinics.
       </p>
       <nav class="hero-links" aria-label="Contact links">
+        <a href="mailto:arnaud.bletterer@gmail.com" class="hero-link hero-link-primary">
+          <i class="fa-regular fa-envelope" style="font-size:0.85rem;"></i>
+          Get in touch
+        </a>
         <a href="resume.html" class="hero-link">
           <i class="fa-regular fa-file-lines" style="font-size:0.85rem;"></i>
           Resume
-        </a>
-        <a href="mailto:arnaud.bletterer@gmail.com" class="hero-link" target="_blank">
-          <i class="fa-regular fa-envelope" style="font-size:0.85rem;"></i>
-          Mail
         </a>
         <a href="https://www.linkedin.com/in/arnaud-bletterer-5635b671/" class="hero-link" target="_blank">
           <i class="fa-brands fa-linkedin" style="font-size:0.85rem;"></i>
@@ -363,81 +345,35 @@
       </nav>
     </section>
 
-    <!-- ── Resume Summary Section ── -->
-    <p class="section-label" id="resume-section">Professional Profile</p>
-    
-    <a href="resume.html" class="section-card resume-summary-grid" style="text-decoration: none; color: inherit;">
-      <!-- Left Column: Employment -->
-      <div style="display: flex; flex-direction: column; gap: 1.5rem;">
-        <h2 style="font-size: 1.3rem; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 0.5rem; margin: 0;">
-          <i class="fa-solid fa-briefcase" style="font-size:1.1rem;"></i>
-          Selected Employment
-        </h2>
-        
-        <div style="display: flex; flex-direction: column; gap: 1.25rem;">
-          <div>
-            <div style="display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.25rem;">
-              <span>Since July 2026</span>
-              <span>Expert Research Engineer</span>
-            </div>
-            <h3 style="font-size: 1.05rem; font-weight: 700; margin: 0 0 0.25rem 0;">Quartier Latin</h3>
-            <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Leading core technical research, algorithm design, and high-performance pipelines for advanced computer vision systems.</p>
-          </div>
-          
-          <div>
-            <div style="display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.25rem;">
-              <span>March 2023 - June 2026</span>
-              <span>Research Team Leader &amp; Engineer</span>
-            </div>
-            <h3 style="font-size: 1.05rem; font-weight: 700; margin: 0 0 0.25rem 0;">QuantifiCare &amp; Quartier Latin</h3>
-            <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Led and mentored a research team of 7. Professionalized workflows, automated validation pipelines, and supervised clinical research publications.</p>
-          </div>
+    <!-- ── Selected Work ── -->
+    <p class="section-label" id="work-section">Selected Work</p>
 
-          <div>
-            <div style="display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.25rem;">
-              <span>Dec 2018 - March 2023</span>
-              <span>Research Engineer</span>
-            </div>
-            <h3 style="font-size: 1.05rem; font-weight: 700; margin: 0 0 0.25rem 0;">QuantifiCare</h3>
-            <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Validated and industrialized robust and autonomous multi-view 3D reconstruction algorithms for daily clinical software products.</p>
-          </div>
+    <div class="cards-grid work-grid">
+      <a href="resume.html#employment" class="section-card">
+        <div class="card-body">
+          <span class="card-tag">3D Reconstruction</span>
+          <h2 class="card-title">Multi-view 3D in daily clinical use</h2>
+          <p class="card-desc">Industrialized a reconstruction algorithm robust to camera decalibration, and built autonomous face stitching.</p>
+          <span class="card-cta">See the role <i class="fa-solid fa-arrow-right"></i></span>
         </div>
-      </div>
-      
-      <!-- Right Column: Skills & Education -->
-      <div style="display: flex; flex-direction: column; gap: 1.5rem;">
-        <div>
-          <h2 style="font-size: 1.3rem; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 0.5rem; margin: 0 0 1rem 0;">
-            <i class="fa-solid fa-layer-group" style="font-size:1.1rem;"></i>
-            Core Skills
-          </h2>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
-            <span style="font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: var(--primary-soft); border: 1px solid var(--border); color: var(--primary);">Computer Vision</span>
-            <span style="font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: var(--primary-soft); border: 1px solid var(--border); color: var(--primary);">3D &amp; Geometry</span>
-            <span style="font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: var(--primary-soft); border: 1px solid var(--border); color: var(--primary);">Machine Learning</span>
-            <span style="font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: var(--primary-soft); border: 1px solid var(--border); color: var(--primary);">Python</span>
-            <span style="font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: var(--primary-soft); border: 1px solid var(--border); color: var(--primary);">C++</span>
-            <span style="font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: var(--primary-soft); border: 1px solid var(--border); color: var(--primary);">WebGL</span>
-          </div>
+      </a>
+      <a href="https://theses.hal.science/tel-02099777" class="section-card" target="_blank">
+        <div class="card-body">
+          <span class="card-tag">Point Clouds</span>
+          <h2 class="card-title">Processing gigantic LiDAR scans</h2>
+          <p class="card-desc">Graph-based compression and out-of-core resampling of massive terrestrial LiDAR point clouds. PhD work, published at SGP and in IEEE TVCG.</p>
+          <span class="card-cta">Read the thesis <i class="fa-solid fa-arrow-right"></i></span>
         </div>
-
-        <div>
-          <h2 style="font-size: 1.3rem; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 0.5rem; margin: 0 0 1rem 0;">
-            <i class="fa-solid fa-graduation-cap" style="font-size:1.1rem;"></i>
-            Education
-          </h2>
-          <div style="font-size: 0.88rem; line-height: 1.5;">
-            <strong>Ph.D in Signal &amp; Image Processing</strong><br>
-            <span style="color: var(--text-muted); font-size: 0.8rem;">Université Côte d'Azur (2018)</span>
-          </div>
+      </a>
+      <a href="resume.html#employment" class="section-card">
+        <div class="card-body">
+          <span class="card-tag">Leadership</span>
+          <h2 class="card-title">Leading a research team</h2>
+          <p class="card-desc">Led and mentored up to 7 researchers, tied their work to production deliverables and introduced automated validation pipelines for image processing and AI.</p>
+          <span class="card-cta">See the role <i class="fa-solid fa-arrow-right"></i></span>
         </div>
-
-        <span class="card-cta" style="margin-top: auto; align-self: flex-start;">
-          View Full CV &amp; Publications
-          <i class="fa-solid fa-arrow-right"></i>
-        </span>
-      </div>
-    </a>
+      </a>
+    </div>
 
     <!-- ── Visual Demonstrations (Interactive Guides) ── -->
     <p class="section-label" id="visual-demonstrations-section">Visual Demonstrations</p>
@@ -490,7 +426,7 @@
     <p class="section-label" id="articles-section">Articles</p>
     
     <div class="articles-grid">
-      {% for post in site.posts limit: 6 %}
+      {% for post in site.posts limit: 4 %}
       <a href="{{ post.url | relative_url }}" class="section-card">
         <div class="card-body">
           <span class="card-tag">Article</span>
@@ -521,11 +457,18 @@
       {% endfor %}
     </div>
 
-    {% if site.posts.size > 6 %}
+    {% if site.posts.size > 4 %}
     <a href="articles.html" class="hero-link" style="align-self: center; margin-top: 2rem; padding: 0.5rem 1.25rem;">
       See all articles ({{ site.posts.size }}) →
     </a>
     {% endif %}
+
+    <!-- ── Contact ── -->
+    <p class="section-label" id="contact-section">Contact</p>
+    <p class="hero-tagline" style="text-align:center;">
+      Hiring, or stuck on a vision or 3D geometry problem?
+      <a href="mailto:arnaud.bletterer@gmail.com" style="color:var(--primary);">Write to me</a>.
+    </p>
 
     <!-- ── Footer ── -->
     {% include footer.html %}
