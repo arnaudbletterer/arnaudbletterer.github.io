@@ -139,7 +139,8 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       Demo.init({{ page.math_terms | jsonify }});
-  if (window.renderMathInElement) renderMathInElement(document.querySelector('.control-bar'), { delimiters: [{left: '$', right: '$', display: false}] });
+  const bar = document.querySelector('.control-bar');
+  if (bar && window.renderMathInElement) renderMathInElement(bar, { delimiters: [{left: '$', right: '$', display: false}] });
       setStep(1);
     });
   </script>

@@ -56,51 +56,82 @@ const BA = (() => {
     return { R, t: apply(R, eye).map((v) => -v), f: FOCAL };
   }
 
-  // A torus knot tube: recognisable from any side, and it hides half of itself from each camera.
-  function knot() {
-    const curve = (u) => {
-      const r = 0.72 + 0.28 * Math.cos(3 * u);
-      return [r * Math.cos(2 * u), 0.42 * Math.sin(3 * u), r * Math.sin(2 * u)];
-    };
-    const points = [], normals = [], rings = 60, sides = 4;
-    for (let i = 0; i < rings; i++) {
-      const u = (i / rings) * 2 * Math.PI;
-      const tangent = normalize(sub(curve(u + 1e-4), curve(u - 1e-4)));
-      const a = normalize(cross(tangent, [0, 1, 0]));
-      const b = cross(tangent, a);
-      for (let j = 0; j < sides; j++) {
-        const v = ((j + (i % 2) / 2) / sides) * 2 * Math.PI;
-        const n = [0, 1, 2].map((k) => Math.cos(v) * a[k] + Math.sin(v) * b[k]);
-        points.push(curve(u).map((c, k) => c + 0.16 * n[k]));
-        normals.push(n);
+  // A little house, sampled along its edges: anyone can tell when it is crooked.
+  // Points to draw lines between, and the walls and roof to fill.
+  function house() {
+    const points = [], normals = [], lines = [], faces = [], ids = new Map();
+
+    // A polyline on a surface of normal n: returns the indices of its points, shared at corners.
+    function trace(corners, n, part) {
+      const along = [];
+      for (let c = 0; c + 1 < corners.length; c++) {
+        const a = corners[c], b = corners[c + 1];
+        const count = Math.max(1, Math.round(Math.hypot(...sub(b, a)) / 0.17));
+        for (let i = c ? 1 : 0; i <= count; i++) {
+          const X = a.map((v, k) => v + (b[k] - v) * i / count);
+          const key = X.map((v) => v.toFixed(3)).join();
+          if (!ids.has(key)) {
+            ids.set(key, points.push(X) - 1);
+            normals.push([]);
+          }
+          const p = ids.get(key);
+          normals[p].push(n);
+          if (along.length) lines.push({ a: along[along.length - 1], b: p, part });
+          along.push(p);
+        }
       }
+      return along;
     }
-    return { points, normals };
+    const face = (corners, n, part) => faces.push({ part, around: trace([...corners, corners[0]], n, part) });
+
+    const x = 0.85, z = 0.65, floor = -0.7, eaves = 0.15, ridge = 0.8;
+    for (const s of [-1, 1]) {
+      face([[-x, floor, s * z], [x, floor, s * z], [x, eaves, s * z], [-x, eaves, s * z]], [0, 0, s], 'wall');
+      face([[s * x, floor, -z], [s * x, floor, z], [s * x, eaves, z], [s * x, ridge, 0], [s * x, eaves, -z]], [s, 0, 0], 'wall');
+      face([[-x, eaves, s * z], [x, eaves, s * z], [x, ridge, 0], [-x, ridge, 0]], normalize([0, z, s * (ridge - eaves)]), 'roof');
+      // A window on each side wall, two on the back.
+      face([[s * x, -0.4, -0.22], [s * x, -0.4, 0.22], [s * x, -0.05, 0.22], [s * x, -0.05, -0.22]], [s, 0, 0], 'glass');
+      face([[s * 0.55 - 0.18, -0.4, -z], [s * 0.55 + 0.18, -0.4, -z], [s * 0.55 + 0.18, -0.05, -z], [s * 0.55 - 0.18, -0.05, -z]], [0, 0, -1], 'glass');
+    }
+    face([[-0.5, floor, z], [-0.15, floor, z], [-0.15, -0.1, z], [-0.5, -0.1, z]], [0, 0, 1], 'door');
+    face([[0.2, -0.4, z], [0.6, -0.4, z], [0.6, -0.05, z], [0.2, -0.05, z]], [0, 0, 1], 'glass');
+    return { points, normals, lines, faces };
   }
 
   // Ground truth and the "photos": which camera sees which point, at which pixel.
   function createScene({ cameras = 12, noise = 0.5, seed = 7 } = {}) {
     const rand = random(seed);
-    const { points, normals } = knot();
+    const { points, normals, lines, faces } = house();
     const truth = [];
     for (let i = 0; i < cameras; i++) {
-      const a = (i / cameras) * 2 * Math.PI;
+      const a = (i / cameras) * 2 * Math.PI + 0.13;
       truth.push(lookAt([4 * Math.cos(a), i % 2 ? 2 : 0.7, 4 * Math.sin(a)], [0, 0, 0]));
     }
+    // A point is seen if the camera faces one of the surfaces it lies on.
     const views = points.map((X, p) => truth
-      .map((cam, c) => ({ c, facing: dot(normals[p], normalize(sub(center(cam), X))) }))
+      .map((cam, c) => {
+        const ray = normalize(sub(center(cam), X));
+        return { c, facing: Math.max(...normals[p].map((n) => dot(n, ray))) };
+      })
       .filter((view) => view.facing > 0.1));
     // A point seen by fewer than three cameras cannot be checked, so it is not reconstructed.
     const kept = points.map((X, p) => p).filter((p) => views[p].length >= 3);
+    const index = new Map(kept.map((p, i) => [p, i]));
     const observations = [];
-    kept.forEach((p, index) => {
+    kept.forEach((p, i) => {
       for (const { c } of views[p]) {
         const pixel = project(truth[c], points[p]);
         const u = pixel[0] + noise * gaussian(rand), v = pixel[1] + noise * gaussian(rand);
-        observations.push({ c, p: index, u, v, good: true });
+        observations.push({ c, p: i, u, v, good: true });
       }
     });
-    return { truth, points: kept.map((p) => points[p]), observations };
+    return {
+      truth,
+      points: kept.map((p) => points[p]),
+      observations,
+      lines: lines.filter((l) => index.has(l.a) && index.has(l.b)).map((l) => ({ ...l, a: index.get(l.a), b: index.get(l.b) })),
+      faces: faces.map((f) => ({ ...f, around: f.around.filter((p) => index.has(p)).map((p) => index.get(p)) }))
+    };
   }
 
   // Replaces a share of the observations with wrong matches: a pixel that belongs to nothing.

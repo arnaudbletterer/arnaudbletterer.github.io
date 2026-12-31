@@ -361,19 +361,32 @@ body.demo-page { margin: 0; background: var(--bg); color: var(--text); font: 1re
   .step-panel .step-try { display: none; }
 }
 
-/* Bundle adjustment: the 3D scene, then its photo, error curve and matrix. */
-.ba-scene { display: block; width: 100%; height: clamp(280px, calc(100vh - 560px), 520px); touch-action: pan-y; cursor: grab; }
+/* Bundle adjustment: the 3D model beside one photo, the twelve photos, then the expert panels. */
+.ba-top, .ba-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.ba-top figure, .ba-panels figure { margin: 0; min-width: 0; }
+.ba-top figcaption, .ba-panels figcaption { margin-bottom: 0.25rem; font: 600 0.85rem var(--font-title); }
+.ba-scene, .ba-photo { display: block; width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--stage-line); border-radius: 0.5rem; }
+.ba-scene { touch-action: pan-y; cursor: grab; }
 .ba-scene:active { cursor: grabbing; }
-.ba-scene.short { height: 240px; }
-.ba-readout { margin: 0.25rem 0 0.75rem; text-align: center; font: 0.8rem var(--font-mono); color: var(--text-muted); }
-.ba-panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
-.ba-panels figure { margin: 0; min-width: 0; }
-.ba-panels figcaption { display: flex; align-items: center; gap: 0.4rem; min-height: 1.6rem; margin-bottom: 0.25rem; font: 600 0.8rem var(--font-title); }
-.ba-panels select { background: var(--stage); color: var(--text); border: 1px solid var(--stage-line); border-radius: 0.3rem; }
+.ba-legend { margin: 0.4rem 0 0; text-align: center; font-size: 0.85rem; color: var(--text-muted); }
+.ba-legend span::before { content: ""; display: inline-block; width: 1.4em; margin: 0 0.35em; vertical-align: middle; border-top: 2px solid; }
+.ba-key-real::before { border-top-style: dashed !important; }
+.ba-key-seen { color: var(--text); }
+.ba-key-guess { color: var(--cell-2); }
+.ba-key-guess::before { border-top-style: dashed !important; }
+.ba-verdict { min-height: 1.5em; margin: 0.5rem 0 0; text-align: center; font: 600 1.05rem var(--font-title); }
+.ba-verdict.right { color: var(--cell-3); }
+[data-theme="light"] .ba-verdict.right { color: #00734a; }
+.ba-top ~ .stage-actions .btn[hidden], .ba-legend[hidden] { display: none; }
+.ba-thumbs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.4rem; margin-top: 0.75rem; }
+.ba-thumbs button { padding: 0; border: 1px solid var(--stage-line); border-radius: 0.4rem; background: none; cursor: pointer; }
+.ba-thumbs button[aria-pressed="true"] { border-color: var(--cell-2); box-shadow: 0 0 0 1px var(--cell-2); }
+.ba-thumbs canvas { display: block; width: 100%; aspect-ratio: 4 / 3; }
+.ba-hood { margin-top: 1rem; }
+.ba-hood summary { min-height: 2.75rem; cursor: pointer; font: 600 0.95rem var(--font-title); line-height: 2.75rem; }
+.ba-stats { margin: 0 0 0.75rem; font: 0.8rem var(--font-mono); color: var(--text-muted); }
 .ba-panels canvas { display: block; width: 100%; aspect-ratio: 4 / 3; }
-.field input[type="checkbox"] { width: 1.1rem; height: 1.1rem; accent-color: var(--primary); }
-label.field { min-height: 2.75rem; cursor: pointer; }
 @media (max-width: 600px) {
-  .ba-scene { height: 300px; }
-  .ba-panels { grid-template-columns: minmax(0, 1fr); }
+  .ba-top, .ba-panels { grid-template-columns: minmax(0, 1fr); }
+  .ba-thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
