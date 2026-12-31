@@ -6,20 +6,23 @@ permalink: /404.html
 ---
 <style>
   .lost { --text: var(--stage-text); --text-muted: var(--stage-muted); --primary: var(--stage-primary); background: var(--stage); color: var(--text); padding: 2rem var(--gutter) 3rem; border-bottom: 2px solid #2b4a75; }
-  .lost h1 { margin: 0; font: 700 clamp(3rem, 9vw, 7rem)/1 var(--font-title); }
-  .lost p { margin: 1rem 0 0; color: var(--text-muted); font-size: 1.2rem; }
-  .lost nav { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
-  .lost a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.5rem 1.25rem; border: 1px solid var(--stage-line); border-radius: 999px; color: var(--text); font: 600 0.95rem var(--font-title); text-decoration: none; }
+  .lost h1 { margin: 0; font: 700 clamp(2rem, 5vw, 3.5rem)/1.1 var(--font-title); }
+  .lost p { max-width: 36rem; margin: 1rem auto 0; color: var(--text-muted); font-size: 1.1rem; }
+  .lost { display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - 11rem); text-align: center; }
+  .lost nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 2rem; }
+  .lost a, .lost button { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.5rem 1.25rem; border: 1px solid var(--stage-line); border-radius: 999px; background: none; color: var(--text); font: 600 0.95rem var(--font-title); text-decoration: none; cursor: pointer; }
   .lost a:first-child { background: var(--primary); border-color: var(--primary); color: var(--stage); }
-  .lost a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-  .lost-art { display: block; width: 100%; max-width: 24rem; height: auto; margin-top: 3rem; }
+  .lost a:focus-visible, .lost button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  #lost-cloud { display: block; width: 100%; max-width: 56rem; height: clamp(11rem, min(38vw, 46svh), 24rem); margin: 0 auto 1.5rem; cursor: crosshair; touch-action: manipulation; }
 </style>
 <section class="lost">
-  <h1>Page not found</h1>
-  <p>Error 404: there is nothing at this address.</p>
+  <canvas id="lost-cloud" role="img" aria-label="The number 404 as a coloured point cloud"></canvas>
+  <h1>This page was never scanned</h1>
+  <p>Error 404: no data at this address. Tap the points to drop a seed and watch the territories change.</p>
   <nav aria-label="Where to go">
     <a href="{{ '/' | relative_url }}">Home</a>
     <a href="{{ '/articles.html' | relative_url }}">All articles</a>
+    <button type="button" id="lost-seed">Add a seed</button>
   </nav>
-  <img class="lost-art" src="{{ '/media/covers/the-translation-problem.svg' | relative_url }}" alt="">
 </section>
+<script src="{{ '/media/lost-cloud.js' | relative_url }}" defer></script>
