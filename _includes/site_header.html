@@ -3,6 +3,7 @@
     <a class="site-name" href="{{ '/' | relative_url }}">Arnaud Bletterer</a>
     <nav class="site-nav" aria-label="Site">
       <a href="{{ '/' | relative_url }}#work">Work</a>
+      <a href="{{ '/demos.html' | relative_url }}"{% if include.current == 'demos' %} aria-current="page"{% elsif include.current == 'demo' %} aria-current="true"{% endif %}>Demos</a>
       <a href="{{ '/articles.html' | relative_url }}"{% if include.current == 'articles' %} aria-current="page"{% endif %}>Articles</a>
       <a href="{{ '/resume.html' | relative_url }}"{% if include.current == 'resume' %} aria-current="page"{% endif %}>Resume</a>
     </nav>

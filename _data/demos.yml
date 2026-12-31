@@ -1,0 +1,17 @@
+# Every interactive demo, read by demos.html and the home page.
+- url: /projects/partial-voronoi/
+  title: Partial Voronoi Diagrams
+  image: /media/voronoi_teaser.png
+  summary: Split a 3D surface into regions, one around each point you place.
+- url: /projects/bilateral-filter/
+  title: The Bilateral Filter
+  image: /media/bilateral_teaser.jpg
+  summary: Smooth away the noise in a picture while keeping its edges sharp.
+- url: /projects/normal-estimation/
+  title: Point Cloud Normal Estimation
+  image: /media/normals_teaser.jpg
+  summary: Work out which way a surface faces when all you have is a cloud of points.
+- url: /projects/bundle-adjustment/
+  title: Bundle Adjustment
+  image: /media/bundle_teaser.jpg
+  summary: See how flat photos taken from several places become a 3D model.

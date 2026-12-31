@@ -10,7 +10,7 @@
   <meta property="og:title" content="{{ page.title | escape }}">
   <meta property="og:description" content="{{ page.description | escape }}">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-  <meta property="og:image" content="{{ site.url }}/media/og/articles.png?v=3">
+  <meta property="og:image" content="{{ site.url }}{{ page.image | default: '/media/og/articles.png?v=3' }}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/jpeg" href="{{ '/profile.jpg' | relative_url }}">
   <link rel="alternate" type="application/rss+xml" href="{{ '/feed.xml' | relative_url }}" title="Arnaud Bletterer">
@@ -35,7 +35,7 @@
   {% include motion.html %}
 </head>
 <body>
-  {% if page.url == '/articles.html' %}{% assign nav = 'articles' %}{% endif %}{% include site_header.html current=nav %}
+  {% if page.url == '/articles.html' %}{% assign nav = 'articles' %}{% endif %}{% if page.url == '/demos.html' %}{% assign nav = 'demos' %}{% endif %}{% include site_header.html current=nav %}
   <main>
     {{ content }}
   </main>

@@ -1,0 +1,35 @@
+---
+layout: list
+title: "Visual Demos"
+description: "Interactive visual demonstrations of 3D geometry, computer vision and image processing by Arnaud Bletterer, running in your browser."
+image: /media/bundle_teaser.jpg
+---
+
+<style>
+  .demos { width: min(1080px, 100% - 2.5rem); margin: 0 auto 4rem; }
+  .demos ul { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 2.5rem 1.5rem; }
+  .demos li { position: relative; }
+  .demos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--border); background: #fff; }
+  .demos h2 { font: 600 1.3rem/1.3 var(--font-title); margin: 0.75rem 0 0.4rem; }
+  .demos h2 a { color: var(--text); text-decoration: none; }
+  /* The whole card follows the title link. */
+  .demos h2 a::after { content: ""; position: absolute; inset: 0; }
+  .demos li:hover h2 a { text-decoration: underline; text-underline-offset: 0.2em; }
+  .demos p { margin: 0; color: var(--text-muted); }
+</style>
+
+<div class="demos">
+  <div class="list-head">
+    <h1>{{ page.title }}</h1>
+    <p>Ideas from my work that you can play with, right in your browser.</p>
+  </div>
+  <ul>
+    {% for demo in site.data.demos %}
+    <li>
+      <img src="{{ demo.image | relative_url }}" alt="">
+      <h2><a href="{{ demo.url | relative_url }}">{{ demo.title }}</a></h2>
+      <p>{{ demo.summary }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</div>

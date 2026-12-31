@@ -271,12 +271,11 @@
     <section class="stage play" aria-labelledby="play-title">
       <div class="stage-inner">
         <h2 id="play-title">Play with the demos</h2>
-        <p>Four interactive demos, running in your browser.</p>
+        <p>Interactive demos, running in your browser.</p>
         <ul>
-          <li><a href="{{ '/projects/partial-voronoi/' | relative_url }}"><img src="{{ '/media/voronoi_teaser.png' | relative_url }}" alt="" loading="lazy"><span>Partial Voronoi Diagrams</span></a></li>
-          <li><a href="{{ '/projects/bilateral-filter/' | relative_url }}"><img src="{{ '/media/bilateral_teaser.jpg' | relative_url }}" alt="" loading="lazy"><span>The Bilateral Filter</span></a></li>
-          <li><a href="{{ '/projects/normal-estimation/' | relative_url }}"><img src="{{ '/media/normals_teaser.jpg' | relative_url }}" alt="" loading="lazy"><span>Point Cloud Normal Estimation</span></a></li>
-          <li><a href="{{ '/projects/bundle-adjustment/' | relative_url }}"><img src="{{ '/media/bundle_teaser.jpg' | relative_url }}" alt="" loading="lazy"><span>Bundle Adjustment</span></a></li>
+          {% for demo in site.data.demos %}
+          <li><a href="{{ demo.url | relative_url }}"><img src="{{ demo.image | relative_url }}" alt="" loading="lazy"><span>{{ demo.title }}</span></a></li>
+          {% endfor %}
         </ul>
       </div>
     </section>
