@@ -28,7 +28,7 @@
   <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
   {% if page.image %}{% assign card = page.image %}{% elsif page.collection == "posts" %}{% assign card = "/media/og/" | append: page.slug | append: ".png" %}{% else %}{% assign card = "/media/og/home.png" %}{% endif %}
   {% assign card = card | append: "?v=3" %}{% comment %}Bump to make social sites refetch cards.{% endcomment %}
-  <meta property="og:image" content="{{ card | absolute_url }}?v=3" />
+  <meta property="og:image" content="{{ card | absolute_url }}" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
@@ -36,7 +36,7 @@
   <meta name="twitter:creator" content="@abletterer" />
   <meta name="twitter:title" content="{{ page.title }} | Arnaud Bletterer" />
   <meta name="twitter:description" content="{{ page.description | default: 'R&D Philosophy & Principles: bridging the gap between exploration and industrialization.' }}" />
-  <meta name="twitter:image" content="{{ card | absolute_url }}?v=3" />
+  <meta name="twitter:image" content="{{ card | absolute_url }}" />
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="{{ '/profile.jpg' | relative_url }}" />
