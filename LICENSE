@@ -1,6 +1,28 @@
+This repository holds both the code of the site and its content. They are
+licensed differently.
+
+Content: all rights reserved
+----------------------------
+
+Copyright (c) 2023-2026 Arnaud Bletterer
+
+The articles, CV, text, images, illustrations and videos in this repository may
+not be copied, modified or redistributed without written permission.
+
+Fonts
+-----
+
+The fonts in media/fonts/ belong to their authors and keep their own license,
+the SIL Open Font License 1.1 (https://openfontlicense.org).
+
+Code: MIT License
+-----------------
+
+The layouts, includes, stylesheets and scripts are licensed as follows.
+
 The MIT License (MIT)
 
-Copyright (c) 2015 Eliseo Papa
+Copyright (c) 2023-2026 Arnaud Bletterer
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
